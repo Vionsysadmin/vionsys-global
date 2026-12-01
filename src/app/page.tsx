@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollHud } from "@/components/ui/ScrollHud";
 import { Hero } from "@/components/sections/Hero";
 import { Statement } from "@/components/sections/Statement";
 import { Services } from "@/components/sections/Services";
@@ -8,13 +9,14 @@ import { ClientsShowcase } from "@/components/sections/ClientsShowcase";
 import { AgencyStory } from "@/components/sections/AgencyStory";
 import { FirmGlimpse } from "@/components/sections/FirmGlimpse";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { FAQ } from "@/components/sections/FAQ";
 import { CTA } from "@/components/sections/CTA";
 
 export default function Home() {
   return (
     <>
       <Header />
-      <main id="main-content" className="flex-1 bg-black">
+      <main id="main-content" className="flex-1 bg-[#f7f8f9]">
         {/* 1. Hero Section */}
         <Hero />
 
@@ -39,10 +41,14 @@ export default function Home() {
         {/* 8. Client Testimonials */}
         <Testimonials />
 
-        {/* 9. Pre-Footer Call to Action */}
+        {/* 9. Questions Worth Asking (FAQ) */}
+        <FAQ />
+
+        {/* 10. Pre-Footer Call to Action */}
         <CTA />
       </main>
       <Footer />
+      <ScrollHud total={10} />
     </>
   );
 }

@@ -1,43 +1,47 @@
 import Link from "next/link";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function CTA() {
   return (
-    <section className="py-24 sm:py-32 bg-black border-t border-white/10 relative overflow-hidden">
+    <section className="py-24 sm:py-32 bg-[radial-gradient(ellipse_at_top,_#ecfeff_0%,_#f7f8f9_55%,_#eef2f6_100%)] border-t border-[#dce2e5] relative overflow-hidden">
       {/* Background Lighting */}
       <div className="glow-orb-cyan top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px]" />
-      <div className="absolute inset-0 bg-ny7-grid opacity-20 pointer-events-none" />
+      <div className="absolute inset-0 bg-ny7-grid opacity-45 pointer-events-none" />
 
-      <div className="container-ny7 relative z-10 text-center max-w-4xl mx-auto space-y-8">
+      <Reveal className="container-ny7 relative z-10 text-center max-w-4xl mx-auto space-y-8">
         <div className="ny7-tag justify-center">
-          <span className="w-8 h-px bg-[#00fffc]" />
-          <span>READY TO LEAD IN YOUR INDUSTRY?</span>
-          <span className="w-8 h-px bg-[#00fffc]" />
+          <span className="w-8 h-px bg-[#0e7490]" />
+          <span>[START A CONVERSATION]</span>
+          <span className="w-8 h-px bg-[#0e7490]" />
         </div>
 
         <h2 className="ny7-h2 text-balance leading-tight">
-          Let Vionsys Digital help you build the digital foundation for growth. Contact us today to schedule a free strategy session.
+          Most companies have marketing.{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0e7490] via-[#0d9488] to-[#2563eb]">
+            Very few have a brand.
+          </span>
         </h2>
 
         <p className="ny7-body text-balance max-w-2xl mx-auto text-sm sm:text-base">
-          Whether you need a complete website redesign, SEO dominance, or an elevated brand identity, our VIONSYS team is ready to deliver.
+          If you want to be in the second group, start here.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <Link href="/contact" className="btn-ny7-primary w-full sm:w-auto">
-            <span>GET STARTED</span>
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <Link href="/contact" className="btn-ny7-primary group w-full sm:w-auto">
+            <span>START A CONVERSATION</span>
+            <svg className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </Link>
 
-          <a href="tel:+919223001982" className="btn-ny7-secondary w-full sm:w-auto">
-            <svg className="h-4 w-4 text-[#00fffc]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          <a href="mailto:info@vionsysglobal.com" className="btn-ny7-secondary w-full sm:w-auto">
+            <svg className="h-4 w-4 text-[#165b6d]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            <span>CALL +91 9223001982</span>
+            <span>INFO@VIONSYSGLOBAL.COM</span>
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -29,19 +29,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-semibold transition-all duration-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+      "inline-flex items-center justify-center font-semibold uppercase tracking-[0.12em] transition-[color,background-color,border-color,opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] chamfer-sm focus:outline-none focus:ring-2 focus:ring-[#165b6d] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
     const variants = {
       primary:
-        "bg-primary text-white hover:bg-primary-light hover:shadow-lg hover:shadow-primary/20 focus:ring-accent",
+        "bg-[#165b6d] text-white hover:bg-[#112d38] hover:shadow-[0_12px_28px_rgba(22,91,109,0.25)]",
       secondary:
-        "bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-white focus:ring-accent",
+        "bg-white text-[#112d38] border border-[#dce2e5] hover:border-[#165b6d] hover:text-[#165b6d]",
       accent:
-        "bg-accent text-primary hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/30 focus:ring-accent",
+        "bg-[#165b6d] text-white hover:bg-[#114756] hover:shadow-[0_12px_28px_rgba(22,91,109,0.3)]",
       outline:
-        "bg-transparent text-foreground border-2 border-border hover:bg-secondary focus:ring-accent",
+        "bg-transparent text-[#112d38] border border-[#dce2e5] hover:bg-[#eef2f4]",
       ghost:
-        "bg-transparent text-foreground hover:bg-secondary focus:ring-accent",
+        "bg-transparent text-[#112d38] hover:bg-[#eef2f4]",
     };
 
     const sizes = {

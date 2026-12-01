@@ -3,37 +3,37 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Vionsys Digital | Website Design Agency for Bold Brands & Digital Growth",
-    template: "%s | Vionsys Digital",
+    default: "Vionsys Global | B2B Brand Strategy & Marketing Agency",
+    template: "%s | Vionsys Global",
   },
   description:
-    "Vionsys Digital is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
+    "Vionsys Global is a B2B brand strategy and marketing agency working with founders and CMOs in the USA, UAE, UK, and Australia. Brand First. Growth Always.",
   keywords: [
-    "website design agency",
-    "Vionsys Digital",
-    "branding agency",
-    "digital marketing",
-    "SEO services",
-    "website maintenance",
-    "custom software",
-    "enterprise web design",
+    "Vionsys Global",
+    "B2B brand strategy agency",
+    "brand identity",
+    "brand strategy",
+    "generative engine optimisation",
+    "GEO",
+    "B2B marketing agency",
+    "AI search optimisation",
   ],
-  authors: [{ name: "Vionsys Digital" }],
-  creator: "Vionsys Digital",
-  publisher: "Vionsys Digital",
+  authors: [{ name: "Vionsys Global" }],
+  creator: "Vionsys Global",
+  publisher: "Vionsys Global",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://vionsysglobal.com",
-    siteName: "Vionsys Digital",
-    title: "Vionsys Digital | Website Design Agency for Bold Brands & Digital Growth",
+    siteName: "Vionsys Global",
+    title: "Vionsys Global | B2B Brand Strategy & Marketing Agency",
     description:
-      "Vionsys Digital is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
+      "Vionsys Global is a B2B brand strategy and marketing agency working with founders and CMOs in the USA, UAE, UK, and Australia. Brand First. Growth Always.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#f7f8f9",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -45,16 +45,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full bg-black text-white antialiased">
+    <html lang="en" className="h-full bg-[#f7f8f9] text-[#112d38] antialiased">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-black text-[#d6dcdc] font-sans selection:bg-[#00fffc] selection:text-black">
+      <body className="min-h-full flex flex-col bg-[#f7f8f9] text-[#4b5e66] font-sans selection:bg-[#165b6d] selection:text-white">
         {children}
       </body>
     </html>

@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #0d0d11;
-  --card-hover: #14141a;
-  --primary: #ffffff;
-  --accent-cyan: #00fffc;
-  --accent-blue: #116dff;
-  --accent-blue-deep: #0088cb;
-  --muted: #939393;
-  --border: #222226;
-  --border-highlight: #333338;
+  --background: #f7f8f9;
+  --foreground: #112d38;
+  --card: #ffffff;
+  --card-hover: #f2f5f7;
+  --primary: #112d38;
+  --primary-light: #1c4454;
+  --accent: #165b6d;
+  --accent-hover: #114756;
+  --accent-cyan: #165b6d;
+  --accent-blue: #3f7184;
+  --accent-blue-deep: #112d38;
+  --secondary: #eef2f4;
+  --muted: #4b5e66;
+  --border: #dce2e5;
+  --border-highlight: #7ba6b8;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-smooth: cubic-bezier(0.45, 0, 0.15, 1);
 }
 
 @theme inline {
@@ -20,14 +26,20 @@
   --color-card: var(--card);
   --color-card-hover: var(--card-hover);
   --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-cyan: var(--accent-cyan);
   --color-accent-blue: var(--accent-blue);
   --color-accent-blue-deep: var(--accent-blue-deep);
+  --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-border-highlight: var(--border-highlight);
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-smooth: cubic-bezier(0.45, 0, 0.15, 1);
 }
 
 * {
@@ -36,110 +48,174 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #f7f8f9;
+  color: #112d38;
 }
 
 body {
-  background-color: #000000;
-  color: #d6dcdc;
+  background-color: #f7f8f9;
+  color: #4b5e66;
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar - Stellar Launch */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #eceff1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
+  background: #b8c6cc;
+  border-radius: 2px;
+  transition: background-color 0.35s var(--ease-smooth);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00fffc;
+  background: #165b6d;
 }
 
 /* Container */
-.container-ny7 {
+.container-ny7,
+.container-custom {
   @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
 }
 
-/* Typography styles matching NY7 */
+/* Chamfered geometry utilities (Stellar Launch signature 45° clipped corners) */
+.chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.chamfer-md {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+.chamfer-trapezoid {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 20px 100%);
+}
+
+/* Razor-sharp 1px bordered chamfered container (preserves border on 45° diagonal cuts) */
+.chamfer-frame {
+  position: relative;
+  background-color: #dce2e5;
+  padding: 1px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  transition: background-color 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
+}
+
+.chamfer-frame:hover {
+  background: linear-gradient(135deg, #0891b2 0%, #0d9488 55%, #d97706 100%);
+}
+
+.chamfer-frame-inner {
+  background-color: #ffffff;
+  clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 17px, 100% 100%, 17px 100%, 0 calc(100% - 17px));
+  height: 100%;
+  width: 100%;
+}
+
+.chamfer-tab-frame {
+  background-color: #dce2e5;
+  padding: 0 1px 1px 1px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 20px 100%);
+}
+
+.chamfer-tab-inner {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 19px) 100%, 19px 100%);
+}
+
+/* Typography styles - Stellar Launch */
 .ny7-tag {
-  @apply text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#00fffc] inline-flex items-center gap-2;
+  @apply text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#0e7490] inline-flex items-center gap-2.5;
 }
 
 .ny7-h1 {
-  @apply font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white leading-[1.08];
+  @apply font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[#112d38] leading-[1.06];
   font-family: var(--font-display), sans-serif;
 }
 
 .ny7-h2 {
-  @apply font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-white leading-[1.15];
+  @apply font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-[#112d38] leading-[1.14];
   font-family: var(--font-display), sans-serif;
 }
 
 .ny7-h3 {
-  @apply font-bold text-xl sm:text-2xl text-white tracking-wide uppercase;
+  @apply font-bold text-xl sm:text-2xl text-[#112d38] tracking-wide uppercase;
   font-family: var(--font-display), sans-serif;
 }
 
 .ny7-body {
-  @apply text-[#d6dcdc] text-base sm:text-lg leading-relaxed;
+  @apply text-[#4b5e66] text-base sm:text-lg leading-relaxed;
 }
 
-/* Buttons */
+/* Buttons - Stellar Launch Chamfered Petrol Teal */
 .btn-ny7-primary {
-  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider text-black bg-[#00fffc] hover:bg-white rounded-full transition-all duration-300 shadow-[0_0_25px_rgba(0,255,252,0.35)] hover:shadow-[0_0_35px_rgba(255,255,255,0.5)] active:scale-95;
+  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white bg-gradient-to-r from-[#165b6d] via-[#0e7490] to-[#0d9488] hover:from-[#112d38] hover:via-[#165b6d] hover:to-[#0e7490] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_8px_24px_rgba(14,116,144,0.28)] hover:shadow-[0_14px_32px_rgba(17,45,56,0.3)] hover:-translate-y-0.5 active:scale-[0.98];
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
 
 .btn-ny7-secondary {
-  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider text-white bg-transparent border border-white/20 hover:border-[#00fffc] hover:text-[#00fffc] rounded-full transition-all duration-300 active:scale-95;
+  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#112d38] bg-white border border-[#dce2e5] hover:border-[#0e7490] hover:text-[#0e7490] hover:bg-[#f0fdfa] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_2px_10px_rgba(17,45,56,0.04)];
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
 
 .btn-ny7-outline {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#00fffc] bg-[#00fffc]/5 border border-[#00fffc]/30 hover:bg-[#00fffc] hover:text-black rounded-full transition-all duration-300;
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#0e7490] bg-white border border-[#bae6fd] hover:bg-gradient-to-r hover:from-[#165b6d] hover:to-[#0d9488] hover:text-white hover:border-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98];
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
 }
 
-/* Card style */
+/* Card style - Stellar Launch crisp white + hairline border */
 .ny7-card {
-  @apply bg-[#0c0c10] border border-[#202025] hover:border-[#00fffc]/40 rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden;
+  @apply bg-white border border-[#dce2e5] hover:border-[#7ba6b8] p-6 sm:p-8 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] relative overflow-hidden shadow-[0_2px_18px_rgba(17,45,56,0.03)];
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 }
 
 .ny7-card-glow:hover {
-  box-shadow: 0 0 35px rgba(0, 255, 252, 0.12);
+  box-shadow: 0 14px 36px rgba(17, 45, 56, 0.08);
 }
 
-/* Grid pattern */
-.bg-ny7-grid {
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+.card-hover {
+  @apply transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(17,45,56,0.08)] hover:border-[#7ba6b8];
+}
+
+.section-padding {
+  @apply py-20 sm:py-28;
+}
+
+.text-gradient {
+  @apply text-transparent bg-clip-text bg-gradient-to-r from-[#112d38] via-[#165b6d] to-[#3f7184];
+}
+
+/* Architectural hairline grid pattern */
+.bg-ny7-grid,
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(17, 45, 56, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 45, 56, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Glow orbs */
+/* Subtle cool-mist & warm-amber atmospheric washes */
 .glow-orb-cyan {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(0, 255, 252, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-  filter: blur(50px);
+  background: radial-gradient(circle, rgba(14, 165, 164, 0.22) 0%, rgba(14, 116, 144, 0.08) 45%, rgba(247, 248, 249, 0) 72%);
+  filter: blur(55px);
   pointer-events: none;
 }
 
 .glow-orb-blue {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(17, 109, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-  filter: blur(60px);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(217, 119, 6, 0.08) 45%, rgba(247, 248, 249, 0) 72%);
+  filter: blur(65px);
   pointer-events: none;
 }
 
@@ -157,4 +233,53 @@ body {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Smooth entrance animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.45s var(--ease-smooth) both;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s var(--ease-smooth) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-fade-in,
+  .animate-fade-up {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

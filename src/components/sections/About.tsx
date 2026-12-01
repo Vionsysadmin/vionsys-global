@@ -100,7 +100,7 @@ export function About() {
           )}
         >
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-6">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
             About Vionsys Global
           </span>
           <h2
@@ -170,7 +170,7 @@ export function About() {
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center p-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                    <div className="text-center p-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-[transform,opacity] duration-300">
                       <div className="font-display font-semibold text-white text-lg mb-1">{member.name}</div>
                       <div className="text-accent text-sm font-medium">{member.role}</div>
                     </div>

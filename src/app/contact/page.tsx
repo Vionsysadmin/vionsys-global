@@ -23,7 +23,7 @@ export default function ContactPage() {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto text-center mb-16">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-6">
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
                 Get in Touch
               </span>
               <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-primary mb-6">
@@ -85,7 +85,7 @@ export default function ContactPage() {
                         href={item.href}
                         target={item.href.startsWith("http") ? "_blank" : undefined}
                         rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="flex items-start gap-4 p-4 rounded-xl bg-secondary/50 hover:bg-secondary transition-all duration-300"
+                        className="flex items-start gap-4 p-4 rounded-xl bg-secondary/50 hover:bg-secondary transition-[background-color] duration-300"
                       >
                         <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center">
                           {item.icon}

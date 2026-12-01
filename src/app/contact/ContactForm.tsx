@@ -88,7 +88,7 @@ export function ContactForm() {
                     value={formData[field.name] || ""}
                     onChange={handleChange}
                     required={field.required}
-                    className="w-full px-4 py-3 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-[border-color,box-shadow] duration-200"
                   >
                     <option value="" disabled>
                       Select {field.label.toLowerCase()}
@@ -106,7 +106,7 @@ export function ContactForm() {
                     onChange={handleChange}
                     required={field.required}
                     placeholder={field.placeholder}
-                    className="w-full px-4 py-3 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-[border-color,box-shadow] duration-200"
                     autoComplete={field.name === "email" ? "email" : field.name === "phone" ? "tel" : "on"}
                   />
                 )}
@@ -126,7 +126,7 @@ export function ContactForm() {
                   value={formData[field.name] || ""}
                   onChange={handleChange}
                   required={field.required}
-                  className="w-full px-4 py-3 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-[border-color,box-shadow] duration-200"
                 >
                   <option value="" disabled>
                     Select {field.label.toLowerCase()}
@@ -151,7 +151,7 @@ export function ContactForm() {
               required
               rows={5}
               placeholder="Tell us about your project, goals, challenges, and any specific requirements..."
-              className="w-full px-4 py-3 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all resize-y min-h-[120px]"
+              className="w-full px-4 py-3 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-[border-color,box-shadow] duration-200 resize-y min-h-[120px]"
             />
           </div>
 

@@ -89,7 +89,7 @@ export default function InsightsPage() {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto text-center mb-16">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-6">
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
                 Thought Leadership
               </span>
               <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-primary mb-6">
@@ -110,7 +110,7 @@ export default function InsightsPage() {
                   key={category}
                   role="tab"
                   aria-selected={category === "All"}
-                  className={`px-5 py-2.5 text-sm font-medium rounded-full transition-all duration-300 ${
+                  className={`px-5 py-2.5 text-sm font-medium rounded-full transition-[background-color,border-color,color,box-shadow] duration-300 ${
                     category === "All"
                       ? "bg-primary text-white shadow-lg shadow-primary/20"
                       : "bg-white/80 backdrop-blur-sm border border-border text-muted hover:text-primary hover:border-primary"
