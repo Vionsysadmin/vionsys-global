@@ -1,0 +1,25 @@
+import { Metadata } from "next";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { About } from "@/components/sections/About";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { CTA } from "@/components/sections/CTA";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "Learn about Vionsys Global - our mission, values, leadership team, and 15+ years of delivering exceptional digital solutions to clients worldwide.",
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <Header />
+      <main id="main-content" className="flex-1">
+        <About />
+        <Testimonials />
+        <CTA />
+      </main>
+      <Footer />
+    </>
+  );
+}

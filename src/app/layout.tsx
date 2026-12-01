@@ -1,85 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   title: {
-    default: "Vionsys Global | Digital Transformation & Technology Solutions",
-    template: "%s | Vionsys Global",
+    default: "Vionsys Digital | Website Design Agency for Bold Brands & Digital Growth",
+    template: "%s | Vionsys Digital",
   },
-  description: "Vionsys Global delivers cutting-edge digital transformation, custom software development, cloud solutions, and AI-powered innovations. Empowering businesses worldwide with scalable technology solutions.",
+  description:
+    "Vionsys Digital is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
   keywords: [
-    "digital transformation",
-    "software development",
-    "cloud solutions",
-    "AI development",
-    "web development",
-    "mobile apps",
-    "enterprise software",
-    "technology consulting",
-    "Vionsys Global",
+    "website design agency",
+    "Vionsys Digital",
+    "branding agency",
+    "digital marketing",
+    "SEO services",
+    "website maintenance",
+    "custom software",
+    "enterprise web design",
   ],
-  authors: [{ name: "Vionsys Global" }],
-  creator: "Vionsys Global",
-  publisher: "Vionsys Global",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  authors: [{ name: "Vionsys Digital" }],
+  creator: "Vionsys Digital",
+  publisher: "Vionsys Digital",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://vionsysglobal.com",
-    siteName: "Vionsys Global",
-    title: "Vionsys Global | Digital Transformation & Technology Solutions",
-    description: "Empowering businesses worldwide with scalable technology solutions including custom software, cloud, AI, and digital transformation services.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Vionsys Global - Technology Solutions",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vionsys Global | Digital Transformation & Technology Solutions",
-    description: "Empowering businesses worldwide with scalable technology solutions.",
-    images: ["/og-image.jpg"],
-    creator: "@vionsysglobal",
-  },
-  verification: {
-    google: "google-site-verification-code",
+    siteName: "Vionsys Digital",
+    title: "Vionsys Digital | Website Design Agency for Bold Brands & Digital Growth",
+    description:
+      "Vionsys Digital is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
-  ],
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -91,14 +45,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
+    <html lang="en" className="h-full bg-black text-white antialiased">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-black text-[#d6dcdc] font-sans selection:bg-[#00fffc] selection:text-black">
         {children}
       </body>
     </html>

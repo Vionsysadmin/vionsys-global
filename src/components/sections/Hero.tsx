@@ -1,246 +1,72 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
-
-interface StatItem {
-  value: string;
-  label: string;
-}
-
-const stats: StatItem[] = [
-  { value: "500+", label: "Projects Delivered" },
-  { value: "200+", label: "Global Clients" },
-  { value: "50+", label: "Expert Team Members" },
-  { value: "15+", label: "Years Experience" },
-];
-
-const techStack = [
-  "React", "Node.js", "Python", "AWS", "Kubernetes", "AI/ML",
-  "TypeScript", "Go", "PostgreSQL", "MongoDB", "GraphQL", "Docker"
-];
 
 export function Hero() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    setIsVisible(true);
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 lg:pt-20"
-      aria-labelledby="hero-heading"
-    >
-      {/* Background Elements */}
-      <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        {/* Gradient orbs */}
-        <div className="gradient-orb orb-1" style={{ top: "10%", left: "-10%" }} />
-        <div className="gradient-orb orb-2" style={{ bottom: "10%", right: "-10%" }} />
-        <div className="gradient-orb orb-3" style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }} />
+    <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-28 pb-20 bg-black">
+      {/* Background Grid & Lighting Effects */}
+      <div className="absolute inset-0 bg-ny7-grid opacity-25 pointer-events-none" />
+      <div className="glow-orb-cyan -top-20 -left-20 w-[550px] h-[550px]" />
+      <div className="glow-orb-blue top-1/3 -right-20 w-[600px] h-[600px]" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black to-transparent pointer-events-none" />
 
-        {/* Grid pattern */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-30" />
-
-        {/* Noise texture */}
-        <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.03]" />
-      </div>
-
-      {/* Floating particles */}
-      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full bg-accent/20 animate-float"
-            style={{
-              width: `${Math.random() * 6 + 2}px`,
-              height: `${Math.random() * 6 + 2}px`,
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${15 + Math.random() * 10}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="container-custom relative py-20 lg:py-32">
-        <div className="max-w-5xl mx-auto text-center">
-          {/* Badge */}
-          <div
-            className={cn(
-              "inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-border text-sm font-medium text-primary mb-8",
-              "reveal",
-              isVisible ? "visible" : ""
-            )}
-            style={{ transitionDelay: "0.1s" }}
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 rounded-full bg-accent animate-ping" />
-              <span className="relative rounded-full bg-accent" />
-            </span>
-            Now hiring: Senior Engineers & AI Researchers
+      <div className="container-ny7 relative z-10">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          {/* Pill Badge */}
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#00fffc]/10 border border-[#00fffc]/30 text-[#00fffc] text-xs font-bold uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(0,255,252,0.2)]">
+            <span className="h-2 w-2 rounded-full bg-[#00fffc] animate-ping" />
+            <span>VIONSYS LEADER IN WEBSITE DESIGN AND DIGITAL GROWTH</span>
           </div>
 
           {/* Main Headline */}
-          <h1
-            id="hero-heading"
-            className={cn(
-              "font-display font-bold text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[1.1] tracking-tight mb-8",
-              "reveal",
-              isVisible ? "visible" : ""
-            )}
-            style={{ transitionDelay: "0.2s" }}
-          >
-            <span className="block text-primary">Building Digital</span>
-            <span className="block text-gradient">Futures</span>
-            <span className="block text-primary">That Scale</span>
+          <h1 className="ny7-h1 text-balance">
+            Branding, SEO, and Marketing Strategies{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00fffc] to-[#116dff]">
+              Built to Scale.
+            </span>
           </h1>
 
-          {/* Subheadline */}
-          <p
-            className={cn(
-              "text-lg sm:text-xl lg:text-2xl text-muted max-w-3xl mx-auto mb-12 leading-relaxed font-light",
-              "reveal",
-              isVisible ? "visible" : ""
-            )}
-            style={{ transitionDelay: "0.3s" }}
-          >
-            Vionsys Global delivers enterprise-grade digital transformation,
-            custom software development, and AI-powered solutions.
-            We turn complex challenges into scalable opportunities.
+          {/* Subtitle */}
+          <p className="ny7-body max-w-2xl mx-auto text-balance">
+            With over 20 years of experience, Vionsys Digital is a top website design agency, creating powerful, SEO-optimized websites and branding solutions that drive real business results. From startups to enterprise, we design for growth.
           </p>
 
-          {/* CTA Buttons */}
-          <div
-            className={cn(
-              "flex flex-col sm:flex-row items-center justify-center gap-4 mb-16",
-              "reveal",
-              isVisible ? "visible" : ""
-            )}
-            style={{ transitionDelay: "0.4s" }}
-          >
-            <Link href="/contact">
-              <Button size="lg" rightIcon={
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              }>
-                Start Your Project
-              </Button>
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <Link href="/contact" className="btn-ny7-primary w-full sm:w-auto">
+              <span>GET STARTED</span>
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
             </Link>
-            <Link href="/portfolio">
-              <Button variant="secondary" size="lg">
-                View Our Work
-              </Button>
-            </Link>
+
+            <a href="tel:+919223001982" className="btn-ny7-secondary w-full sm:w-auto">
+              <svg className="h-4 w-4 text-[#00fffc]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>CALL +91 9223001982</span>
+            </a>
           </div>
 
-          {/* Trust Indicators */}
-          <div
-            className={cn(
-              "flex flex-wrap items-center justify-center gap-8 text-sm text-muted",
-              "reveal",
-              isVisible ? "visible" : ""
-            )}
-            style={{ transitionDelay: "0.5s" }}
-          >
-            <div className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>ISO 27001 Certified</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>SOC 2 Type II</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>GDPR Compliant</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>99.9% Uptime SLA</span>
-            </div>
+          {/* Floating Trust Pills */}
+          <div className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-left">
+            {[
+              { title: "20+ Years", desc: "Digital Experience" },
+              { title: "100%", desc: "Client Satisfaction" },
+              { title: "VIONSYS", desc: "Global Reach" },
+              { title: "Wix Studio", desc: "Certified Agency" },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-[#0c0c11]/80 backdrop-blur-sm border border-white/10 rounded-xl p-3.5 hover:border-[#00fffc]/40 transition-all"
+              >
+                <div className="text-sm font-bold text-[#00fffc] uppercase tracking-wider">{item.title}</div>
+                <div className="text-xs text-[#939393] uppercase tracking-tight mt-0.5">{item.desc}</div>
+              </div>
+            ))}
           </div>
         </div>
-
-        {/* Stats Bar */}
-        <div
-          className={cn(
-            "mt-20 relative",
-            "reveal",
-            isVisible ? "visible" : ""
-          )}
-          style={{ transitionDelay: "0.6s" }}
-        >
-          <div className="relative z-10">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-              {stats.map((stat, index) => (
-                <div
-                  key={stat.label}
-                  className="text-center relative"
-                  style={{ transitionDelay: `${0.7 + index * 0.1}s` }}
-                >
-                  <div className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-primary mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="text-muted text-sm font-medium">{stat.label}</div>
-
-                  {/* Divider */}
-                  {index < stats.length - 1 && (
-                    <div className="absolute top-1/2 right-0 h-12 w-px bg-gradient-to-b from-transparent via-border to-transparent -translate-y-1/2 hidden lg:block" aria-hidden="true" />
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Decorative line */}
-          <div className="absolute top-1/2 left-10 right-10 h-px bg-gradient-to-r from-transparent via-border to-transparent -translate-y-1/2 hidden lg:block" aria-hidden="true" />
-        </div>
-
-        {/* Tech Stack Marquee */}
-        <div
-          className={cn(
-            "mt-20 overflow-hidden",
-            "reveal",
-            isVisible ? "visible" : ""
-          )}
-          style={{ transitionDelay: "0.8s" }}
-          aria-label="Technology stack"
-        >
-          <div className="flex animate-marquee whitespace-nowrap gap-8 px-4">
-            {techStack.flatMap((tech, i) => [
-              <span key={`${tech}-${i}-1`} className="px-4 py-2 text-sm font-medium text-primary/60 bg-white/50 backdrop-blur-sm border border-border rounded-full">
-                {tech}
-              </span>,
-              <span key={`${tech}-${i}-2`} className="px-4 py-2 text-sm font-medium text-primary/60 bg-white/50 backdrop-blur-sm border border-border rounded-full">
-                {tech}
-              </span>,
-            ])}
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce" aria-hidden="true">
-        <svg className="h-6 w-6 text-primary/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
       </div>
     </section>
   );

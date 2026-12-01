@@ -1,208 +1,177 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-
-const footerLinks = {
-  company: [
-    { name: "About Us", href: "/about" },
-    { name: "Careers", href: "/careers" },
-    { name: "Press", href: "/press" },
-    { name: "Blog", href: "/insights" },
-    { name: "Contact", href: "/contact" },
-  ],
-  services: [
-    { name: "Digital Transformation", href: "/services/digital-transformation" },
-    { name: "Custom Software Development", href: "/services/custom-software" },
-    { name: "Cloud Solutions", href: "/services/cloud" },
-    { name: "AI & Machine Learning", href: "/services/ai-ml" },
-    { name: "Mobile App Development", href: "/services/mobile" },
-    { name: "Web Development", href: "/services/web" },
-  ],
-  industries: [
-    { name: "Healthcare", href: "/industries/healthcare" },
-    { name: "Finance & FinTech", href: "/industries/fintech" },
-    { name: "E-commerce", href: "/industries/ecommerce" },
-    { name: "Education", href: "/industries/education" },
-    { name: "Manufacturing", href: "/industries/manufacturing" },
-    { name: "Logistics", href: "/industries/logistics" },
-  ],
-  resources: [
-    { name: "Case Studies", href: "/portfolio" },
-    { name: "Whitepapers", href: "/resources/whitepapers" },
-    { name: "Webinars", href: "/resources/webinars" },
-    { name: "Documentation", href: "/docs" },
-    { name: "API Reference", href: "/api-docs" },
-    { name: "Support", href: "/support" },
-  ],
-};
-
-const socialLinks = [
-  { name: "LinkedIn", href: "https://linkedin.com/company/vionsysglobal", icon: (
-    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-    </svg>
-  )},
-  { name: "Twitter", href: "https://twitter.com/vionsysglobal", icon: (
-    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-    </svg>
-  )},
-  { name: "GitHub", href: "https://github.com/vionsysglobal", icon: (
-    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-    </svg>
-  )},
-  { name: "Dribbble", href: "https://dribbble.com/vionsysglobal", icon: (
-    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 0C5.373 0 0 5.373 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12C24 5.373 18.627 0 12 0zm6.644 15.286c-.735 2.124-2.47 3.654-4.802 3.654-2.24 0-3.968-1.485-4.714-3.458.918-.483 1.787-1.073 2.537-1.771.747-.699 1.484-1.44 2.177-2.227C11.632 8.317 12.72 7.26 14.234 7.26c1.38 0 2.47.972 2.767 2.154-.899 1.062-1.65 2.34-1.95 3.872zm-4.726-3.472c.668 1.707 2.01 2.859 3.527 2.859 1.733 0 3.088-1.395 3.37-3.219H13.918zM12 4.5c-1.705 0-3.143 1.364-3.497 3.143h6.993C15.143 5.864 13.705 4.5 12 4.5z"/>
-    </svg>
-  )},
-];
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newsletterEmail) {
+      setSubscribed(true);
+    }
+  };
 
   return (
-    <footer className="bg-primary text-white" role="contentinfo">
-      {/* Gradient orbs background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="gradient-orb orb-1" />
-        <div className="gradient-orb orb-2" />
-      </div>
+    <footer className="bg-black text-[#d6dcdc] border-t border-white/10 relative overflow-hidden" role="contentinfo">
+      {/* Background subtle glow */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#00fffc]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#116dff]/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container-custom relative py-16 lg:py-24">
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12 mb-16">
-          {/* Brand Column */}
-          <div className="col-span-2 lg:col-span-1 max-w-xs">
-            <Link href="/" className="flex items-center gap-2 font-display font-bold text-xl lg:text-2xl text-white mb-4" aria-label="Vionsys Global Home">
-              <span className="relative flex h-8 w-8 items-center justify-center">
-                <svg className="h-8 w-8 text-accent" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                  <rect width="32" height="32" rx="8" className="fill-primary" />
-                  <path d="M16 8L22 16L16 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M10 16H22" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
-                <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-accent" aria-hidden="true" />
+      <div className="container-ny7 pt-16 sm:pt-20 pb-12 relative z-10">
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-16">
+          {/* Brand & Contact Column */}
+          <div className="lg:col-span-2 space-y-6">
+            <Link href="/" className="inline-flex items-center gap-2 group" aria-label="Vionsys Digital Home">
+              <span className="text-3xl font-extrabold text-[#00fffc] tracking-tight drop-shadow-[0_0_15px_rgba(0,255,252,0.6)]">
+                VIONSYS
               </span>
-              <span>Vionsys<span className="text-accent">Global</span></span>
+              <span className="text-xs sm:text-sm font-black tracking-[0.25em] text-white uppercase px-2 py-0.5 rounded bg-white/10 border border-white/15">
+                DIGITAL
+              </span>
             </Link>
-            <p className="text-primary-light text-sm leading-relaxed mb-6">
-              Empowering businesses worldwide with scalable technology solutions. Digital transformation, custom software, cloud, and AI innovations.
+
+            <p className="text-sm text-[#939393] max-w-sm leading-relaxed">
+              Vionsys Digital is a premier website design and digital strategy agency with over 20 years of experience. We build high-performance websites, strategic branding, and scalable marketing solutions for businesses nationwide.
             </p>
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
+
+            <div className="space-y-2 text-sm text-[#d6dcdc]">
+              <div className="flex items-center gap-3">
+                <svg className="h-4 w-4 text-[#00fffc] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>20 West Street, New York, NY 10004</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <svg className="h-4 w-4 text-[#00fffc] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <a href="tel:+919223001982" className="hover:text-[#00fffc] transition-colors">+91 9223001982</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <svg className="h-4 w-4 text-[#00fffc] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <a href="mailto:hello@vionsysglobal.com" className="hover:text-[#00fffc] transition-colors">hello@vionsysglobal.com</a>
+              </div>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-3 pt-2">
+              {[
+                { name: "Instagram", href: "https://instagram.com/vionsysdigital" },
+                { name: "LinkedIn", href: "https://linkedin.com/company/vionsysdigital" },
+                { name: "Facebook", href: "https://facebook.com/vionsysdigital" },
+              ].map((s) => (
                 <a
-                  key={social.name}
-                  href={social.href}
+                  key={s.name}
+                  href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-light text-primary-light/80 hover:bg-accent hover:text-primary transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent"
-                  aria-label={social.name}
+                  className="px-3 py-1.5 rounded-full border border-white/10 hover:border-[#00fffc] text-xs font-semibold text-[#939393] hover:text-[#00fffc] transition-all"
                 >
-                  {social.icon}
+                  {s.name}
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Company Links */}
-          <nav aria-label="Company links">
-            <h3 className="font-display font-semibold text-white mb-4">Company</h3>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-primary-light text-sm hover:text-accent transition-colors duration-200 link-underline"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
+          {/* Quick Links Column */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white mb-5">
+              Menu
+            </h4>
+            <ul className="space-y-3 text-xs tracking-wider uppercase font-semibold text-[#939393]">
+              <li><Link href="/about" className="hover:text-[#00fffc] transition-colors">About</Link></li>
+              <li><Link href="/portfolio" className="hover:text-[#00fffc] transition-colors">Projects</Link></li>
+              <li><Link href="/services" className="hover:text-[#00fffc] transition-colors">Services</Link></li>
+              <li><Link href="/portfolio" className="hover:text-[#00fffc] transition-colors">Industries</Link></li>
+              <li><Link href="/insights" className="hover:text-[#00fffc] transition-colors">News</Link></li>
+              <li><Link href="/contact" className="hover:text-[#00fffc] transition-colors">Contact</Link></li>
             </ul>
-          </nav>
-
-          {/* Services Links */}
-          <nav aria-label="Services links">
-            <h3 className="font-display font-semibold text-white mb-4">Services</h3>
-            <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-primary-light text-sm hover:text-accent transition-colors duration-200 link-underline"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Industries Links */}
-          <nav aria-label="Industries links">
-            <h3 className="font-display font-semibold text-white mb-4">Industries</h3>
-            <ul className="space-y-3">
-              {footerLinks.industries.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-primary-light text-sm hover:text-accent transition-colors duration-200 link-underline"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Resources Links */}
-          <nav aria-label="Resources links">
-            <h3 className="font-display font-semibold text-white mb-4">Resources</h3>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-primary-light text-sm hover:text-accent transition-colors duration-200 link-underline"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        {/* Divider */}
-        <div className="border-t border-primary-light mb-8" aria-hidden="true" />
-
-        {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          {/* Copyright */}
-          <p className="text-primary-light text-sm">
-            © {currentYear} Vionsys Global. All rights reserved.
-          </p>
-
-          {/* Legal Links */}
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-6">
-            <Link href="/privacy" className="text-primary-light text-sm hover:text-accent transition-colors link-underline">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="text-primary-light text-sm hover:text-accent transition-colors link-underline">
-              Terms of Service
-            </Link>
-            <Link href="/cookies" className="text-primary-light text-sm hover:text-accent transition-colors link-underline">
-              Cookie Policy
-            </Link>
-            <Link href="/accessibility" className="text-primary-light text-sm hover:text-accent transition-colors link-underline">
-              Accessibility
-            </Link>
           </div>
 
-          {/* Made with love */}
-          <p className="text-primary-light/60 text-sm text-center md:text-right">
-            Crafted with precision by the Vionsys team
-          </p>
+          {/* Services Column */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white mb-5">
+              Services
+            </h4>
+            <ul className="space-y-3 text-xs tracking-wider uppercase font-semibold text-[#939393]">
+              <li><Link href="/services#web-design" className="hover:text-[#00fffc] transition-colors">Web Design</Link></li>
+              <li><Link href="/services#digital-marketing" className="hover:text-[#00fffc] transition-colors">Digital Marketing</Link></li>
+              <li><Link href="/services#maintenance" className="hover:text-[#00fffc] transition-colors">Website Maintenance</Link></li>
+              <li><Link href="/services#branding" className="hover:text-[#00fffc] transition-colors">Branding & Identity</Link></li>
+              <li><Link href="/services#seo" className="hover:text-[#00fffc] transition-colors">Search Optimization</Link></li>
+              <li><Link href="/services#photography" className="hover:text-[#00fffc] transition-colors">Photography</Link></li>
+            </ul>
+          </div>
+
+          {/* Newsletter Column */}
+          <div className="space-y-4">
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white mb-2">
+              Join Our Mailing List
+            </h4>
+            <p className="text-xs text-[#939393] leading-relaxed">
+              Stay ahead of digital design trends, SEO updates, and growth strategies.
+            </p>
+
+            {subscribed ? (
+              <div className="p-3 bg-[#00fffc]/10 border border-[#00fffc]/30 rounded-xl text-xs text-[#00fffc]">
+                Thank you for subscribing!
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="space-y-3">
+                <div className="relative">
+                  <input
+                    type="email"
+                    required
+                    placeholder="Enter your email"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    className="w-full px-4 py-2.5 bg-[#121217] border border-[#27272a] focus:border-[#00fffc] rounded-full text-xs text-white placeholder:text-[#666] outline-none transition-all"
+                  />
+                  <button
+                    type="submit"
+                    className="absolute right-1.5 top-1.5 px-3.5 py-1 bg-[#00fffc] hover:bg-white text-black text-xs font-bold rounded-full transition-all"
+                  >
+                    Submit
+                  </button>
+                </div>
+                <label className="flex items-start gap-2 cursor-pointer text-[11px] text-[#939393]">
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="mt-0.5 accent-[#00fffc]"
+                  />
+                  <span>Yes, subscribe me to your newsletter.</span>
+                </label>
+              </form>
+            )}
+
+            <div className="pt-2">
+              <h5 className="text-[11px] font-bold uppercase tracking-widest text-white mb-2">Industries</h5>
+              <p className="text-[11px] text-[#939393] leading-relaxed">
+                Industrial • Real Estate • Healthcare • Hospitality • E-Commerce • Non-Profit
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Legal & Copyright */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717a]">
+          <p>© 2026 VIONSYS DIGITAL. ALL RIGHTS RESERVED.</p>
+          <div className="flex flex-wrap gap-5 uppercase tracking-wider text-[11px]">
+            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">Terms & Conditions</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link>
+            <Link href="/accessibility-statement" className="hover:text-white transition-colors">Accessibility Statement</Link>
+          </div>
         </div>
       </div>
     </footer>
