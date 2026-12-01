@@ -23,14 +23,14 @@ export function AgencyStory() {
             Proven Web & Marketing Strategies Across Diverse Sectors
           </h2>
 
-          <div className="space-y-4 text-base sm:text-lg text-[#d6dcdc] leading-relaxed">
+          <div className="space-y-4 text-base sm:text-lg text-foreground-body leading-relaxed">
             <p>
-              Vionsys Global exists for that moment. <strong className="text-white">Vionsys Digital</strong> is a premier website design agency, delivering impactful digital solutions that drive real results.
+              Vionsys Global exists for that moment. <strong className="text-foreground">Vionsys Digital</strong> is a premier website design agency, delivering impactful digital solutions that drive real results.
             </p>
             <p>
               A leader in the web design industry, we combine cutting-edge graphic design, strategic branding, and powerful e-commerce services to help businesses grow.
             </p>
-            <p className="text-sm sm:text-base text-[#939393]">
+            <p className="text-sm sm:text-base text-muted">
               Need the best website designer to elevate your brand? We blend market research, internet marketing services, and creative insight to future-proof your online presence. Powered by VIONSYS, we work with clients across the entire U.S. and globally, building websites that are as functional as they are visually stunning.
             </p>
           </div>
@@ -47,19 +47,19 @@ export function AgencyStory() {
 
         {/* Right Agency Feature Card */}
         <div className="lg:col-span-5">
-          <div className="bg-[#0b0b10] border border-[#22222a] rounded-3xl p-8 sm:p-10 relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#00fffc]/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="bg-surface border border-border rounded-3xl p-8 sm:p-10 relative overflow-hidden shadow-xl dark:shadow-2xl">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
 
             <div className="space-y-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00fffc]/10 border border-[#00fffc]/30 text-[#00fffc] text-xs font-bold uppercase tracking-widest">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-xs font-bold uppercase tracking-widest">
                 VIONSYS DIGITAL STUDIO
               </div>
 
-              <h3 className="text-2xl font-bold text-white tracking-tight">
+              <h3 className="text-2xl font-bold text-foreground tracking-tight">
                 Design for Growth, Engineered to Dominate.
               </h3>
 
-              <p className="text-sm text-[#939393] leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 Operating with global standards, our VIONSYS team works at the intersection of creative brilliance and measurable business return.
               </p>
 
@@ -70,8 +70,8 @@ export function AgencyStory() {
                   "Global Technology & Digital Marketing Leader",
                   "Rapid 3-Day Project Response Window",
                 ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-xs sm:text-sm text-[#d6dcdc]">
-                    <svg className="h-4 w-4 text-[#00fffc] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <div key={idx} className="flex items-center gap-3 text-xs sm:text-sm text-foreground-body">
+                    <svg className="h-4 w-4 text-accent shrink-0" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                     <span>{item}</span>

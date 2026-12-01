@@ -125,8 +125,7 @@ export function MovableBackground({
     return (
       <div
         ref={containerRef}
-        className={cn("relative overflow-hidden", className)}
-        style={{ backgroundColor: "#000000" }}
+        className={cn("relative overflow-hidden bg-background", className)}
       >
         {children}
       </div>
@@ -136,8 +135,7 @@ export function MovableBackground({
   return (
     <div
       ref={containerRef}
-      className={cn("relative overflow-hidden", className)}
-      style={{ backgroundColor: "#000000" }}
+      className={cn("relative overflow-hidden bg-background", className)}
     >
       {/* Grid Pattern with parallax */}
       {showGrid && (
@@ -175,7 +173,7 @@ export function MovableBackground({
         particles.map((p) => (
           <div
             key={p.id}
-            className="absolute rounded-full pointer-events-none bg-[#00fffc]"
+            className="absolute rounded-full pointer-events-none bg-accent"
             style={{
               left: `${p.x}%`,
               top: `${p.y}%`,
@@ -194,9 +192,9 @@ export function MovableBackground({
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse 80% 50% at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(0, 255, 252, 0.06) 0%, transparent 50%),
-            radial-gradient(ellipse 60% 40% at ${(1 - mousePos.x) * 100}% ${(1 - mousePos.y) * 100}%, rgba(17, 109, 255, 0.05) 0%, transparent 50%),
-            radial-gradient(ellipse 40% 60% at 50% 50%, rgba(0, 136, 203, 0.03) 0%, transparent 70%)
+            radial-gradient(ellipse 80% 50% at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(243, 71, 46, 0.08) 0%, transparent 50%),
+            radial-gradient(ellipse 60% 40% at ${(1 - mousePos.x) * 100}% ${(1 - mousePos.y) * 100}%, rgba(34, 79, 163, 0.07) 0%, transparent 50%),
+            radial-gradient(ellipse 40% 60% at 50% 50%, rgba(239, 130, 41, 0.04) 0%, transparent 70%)
           `,
           transition: "background 0.15s ease-out",
         }}
@@ -242,9 +240,9 @@ export function SectionBackground({
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(ellipse 80% 50% at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(0, 255, 252, 0.08) 0%, transparent 50%),
-            radial-gradient(ellipse 60% 40% at ${(1 - mousePos.x) * 100}% ${(1 - mousePos.y) * 100}%, rgba(17, 109, 255, 0.06) 0%, transparent 50%),
-            radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 136, 203, 0.04) 0%, transparent 60%)
+            radial-gradient(ellipse 80% 50% at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(243, 71, 46, 0.09) 0%, transparent 50%),
+            radial-gradient(ellipse 60% 40% at ${(1 - mousePos.x) * 100}% ${(1 - mousePos.y) * 100}%, rgba(34, 79, 163, 0.08) 0%, transparent 50%),
+            radial-gradient(ellipse 50% 50% at 50% 50%, rgba(239, 130, 41, 0.05) 0%, transparent 60%)
           `,
         }}
       />

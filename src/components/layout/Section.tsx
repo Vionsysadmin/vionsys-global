@@ -13,6 +13,7 @@ interface SectionProps {
   showGrid?: boolean;
   showOrbs?: boolean;
   showParticles?: boolean;
+  backgroundVideo?: string;
   padding?: "none" | "sm" | "md" | "lg" | "xl";
 }
 
@@ -25,6 +26,7 @@ export function Section({
   showGrid = true,
   showOrbs = true,
   showParticles = false,
+  backgroundVideo,
   padding = "lg",
 }: SectionProps) {
   const mousePos = useMousePosition();
@@ -62,12 +64,30 @@ export function Section({
       ref={sectionRef}
       id={id}
       className={cn(
-        "relative overflow-hidden bg-black",
+        "relative overflow-hidden bg-background border-t border-border-faint",
         paddingClasses[padding],
         className
       )}
       aria-labelledby={id ? `${id}-heading` : undefined}
     >
+      {/* Optional Background Video */}
+      {backgroundVideo && (
+        <>
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-50 light:opacity-15 pointer-events-none"
+          >
+            <source src={backgroundVideo} type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/45 to-background/85 pointer-events-none" />
+        </>
+      )}
+
       {/* Movable Background */}
       {showBackground && (
         <MovableBackground
@@ -75,16 +95,16 @@ export function Section({
           showGrid={showGrid}
           showOrbs={showOrbs}
           showParticles={showParticles}
-          className="absolute inset-0 -z-10"
+          className={cn("absolute inset-0", backgroundVideo ? "!bg-transparent pointer-events-none" : "-z-10")}
         >
           {/* Mesh gradient following mouse */}
           <div
             className="absolute inset-0"
             style={{
               background: `
-                radial-gradient(ellipse 80% 50% at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(0, 255, 252, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse 60% 40% at ${(1 - mousePos.x) * 100}% ${(1 - mousePos.y) * 100}%, rgba(17, 109, 255, 0.05) 0%, transparent 50%),
-                radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 136, 203, 0.03) 0%, transparent 60%)
+                radial-gradient(ellipse 80% 50% at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(243, 71, 46, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at ${(1 - mousePos.x) * 100}% ${(1 - mousePos.y) * 100}%, rgba(34, 79, 163, 0.07) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 50% at 50% 50%, rgba(239, 130, 41, 0.04) 0%, transparent 60%)
               `,
             }}
           />

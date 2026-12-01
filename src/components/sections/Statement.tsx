@@ -14,14 +14,14 @@ export function Statement() {
     >
       <div className="text-center max-w-4xl mx-auto space-y-6">
         <div className="ny7-tag justify-center">
-          <span className="w-8 h-px bg-[#00fffc]" />
+          <span className="w-8 h-px bg-accent" />
           <span>FULL-SERVICE VIONSYS DIGITAL AGENCY</span>
-          <span className="w-8 h-px bg-[#00fffc]" />
+          <span className="w-8 h-px bg-accent" />
         </div>
 
         <h2 className="ny7-h2 text-balance">
-          VIONSYS Leading Web Design & Digital Marketing{" "}
-          <span className="text-[#00fffc]">All in One Place.</span>
+          VIONSYS Leading Web Design &amp; Digital Marketing{" "}
+          <span className="text-accent">All in One Place.</span>
         </h2>
 
         <p className="ny7-body text-balance max-w-2xl mx-auto">
@@ -31,7 +31,7 @@ export function Statement() {
         <div className="pt-2">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#00fffc] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-foreground transition-colors"
           >
             <span>DISCOVER HOW WE WORK</span>
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

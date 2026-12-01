@@ -79,30 +79,30 @@ export function Industries() {
         {industries.map((ind) => (
           <div
             key={ind.name}
-            className="bg-[#0b0b0f] border border-[#1f1f26] hover:border-[#00fffc]/50 rounded-2xl p-7 transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1"
+            className="bg-surface border border-border hover:border-accent/50 rounded-2xl p-7 transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1 shadow-sm dark:shadow-none"
           >
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#00fffc] bg-[#00fffc]/10 px-3 py-1 rounded-full border border-[#00fffc]/20">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
                   {ind.tag}
                 </span>
-                <div className="h-1.5 w-1.5 rounded-full bg-white/20 group-hover:bg-[#00fffc] transition-colors" />
+                <div className="h-1.5 w-1.5 rounded-full bg-foreground/20 group-hover:bg-accent transition-colors" />
               </div>
 
-              <h3 className="text-xl font-bold text-white mb-3 tracking-wide uppercase group-hover:text-[#00fffc] transition-colors">
+              <h3 className="text-xl font-bold text-foreground mb-3 tracking-wide uppercase group-hover:text-accent transition-colors">
                 {ind.name}
               </h3>
 
-              <p className="text-xs sm:text-sm text-[#939393] leading-relaxed mb-6">
+              <p className="text-xs sm:text-sm text-muted leading-relaxed mb-6">
                 {ind.desc}
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/5">
-              <div className="text-[11px] text-[#71717a] font-medium uppercase tracking-wider mb-1">
+            <div className="pt-4 border-t border-border-faint">
+              <div className="text-[11px] text-muted-subtle font-medium uppercase tracking-wider mb-1">
                 Representative Clients
               </div>
-              <div className="text-xs text-white/80 font-medium">
+              <div className="text-xs text-foreground/80 font-medium">
                 {ind.clients}
               </div>
             </div>

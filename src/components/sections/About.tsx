@@ -131,7 +131,7 @@ export function About() {
           {values.map((value, index) => (
             <article
               key={value.title}
-              className="p-6 bg-white/80 backdrop-blur-sm border border-border rounded-2xl card-hover"
+              className="p-6 bg-surface/90 backdrop-blur-sm border border-border rounded-2xl card-hover"
               role="listitem"
               style={{ transitionDelay: `${index * 0.1}s` }}
             >
@@ -165,16 +165,16 @@ export function About() {
               {teamMembers.map((member, index) => (
                 <div
                   key={member.name}
-                  className="group relative aspect-square rounded-2xl overflow-hidden bg-primary-light card-hover"
+                  className="group relative aspect-square rounded-2xl overflow-hidden bg-surface border border-border card-hover"
                   style={{ transitionDelay: `${index * 0.05}s` }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center p-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                      <div className="font-display font-semibold text-white text-lg mb-1">{member.name}</div>
+                      <div className="font-display font-semibold text-foreground text-lg mb-1">{member.name}</div>
                       <div className="text-accent text-sm font-medium">{member.role}</div>
                     </div>
-                    <div className="flex items-center justify-center h-20 w-20 rounded-full bg-primary text-white font-display font-bold text-2xl">
+                    <div className="flex items-center justify-center h-20 w-20 rounded-full bg-accent text-accent-contrast font-display font-bold text-2xl">
                       {member.initials}
                     </div>
                   </div>
@@ -197,7 +197,7 @@ export function About() {
               ].map((metric, index) => (
                 <div
                   key={metric.label}
-                  className="p-6 bg-white/80 backdrop-blur-sm border border-border rounded-2xl card-hover"
+                  className="p-6 bg-surface/90 backdrop-blur-sm border border-border rounded-2xl card-hover"
                   style={{ transitionDelay: `${index * 0.1}s` }}
                 >
                   <div className="font-display font-bold text-4xl sm:text-5xl text-primary mb-1">

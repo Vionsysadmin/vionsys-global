@@ -39,7 +39,7 @@ export function Hero() {
   }, [activeWordIndex, displayedText, isDeleting]);
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-28 pb-20 bg-black">
+    <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-28 pb-20 bg-background">
       {/* Background Video */}
       <video
         autoPlay
@@ -48,7 +48,7 @@ export function Hero() {
         playsInline
         preload="auto"
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover opacity-28 light:opacity-15 pointer-events-none"
       >
         <source src="/videos/hero-bg.mp4" type="video/mp4" />
       </video>
@@ -62,17 +62,17 @@ export function Hero() {
         className="absolute inset-0 -z-10"
       >
         {/* Video overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/40 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/80 light:from-white/85 light:via-white/75 light:to-white/95 pointer-events-none" />
 
         {/* Bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none" />
       </MovableBackground>
 
       <div className="container-ny7 relative z-10">
         <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-up">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#00fffc]/10 border border-[#00fffc]/30 text-[#00fffc] text-xs font-bold uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(0,255,252,0.2)]">
-            <span className="h-2 w-2 rounded-full bg-[#00fffc] animate-ping" />
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-accent/10 border border-accent/30 text-accent text-xs font-bold uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(243,71,46,0.18)]">
+            <span className="h-2 w-2 rounded-full bg-accent animate-ping" />
             <span>VIONSYS LEADER IN WEBSITE DESIGN AND DIGITAL GROWTH</span>
           </div>
 
@@ -91,13 +91,13 @@ export function Hero() {
                 <span className="sr-only">{ANIMATED_WORDS[activeWordIndex]}</span>
                 <span
                   aria-hidden="true"
-                  className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00fffc] to-[#116dff]"
+                  className="text-transparent bg-clip-text bg-gradient-to-r from-[#f3472e] via-[#ef8229] to-[#224fa3]"
                 >
                   {displayedText}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="inline-block w-[3px] sm:w-[4px] h-[0.82em] ml-1 align-middle bg-[#00fffc] rounded-full animate-pulse shadow-[0_0_12px_rgba(0,255,252,0.8)]"
+                  className="inline-block w-[3px] sm:w-[4px] h-[0.82em] ml-1 align-middle bg-accent rounded-full animate-pulse shadow-[0_0_12px_rgba(243,71,46,0.8)]"
                 />
               </span>
             </span>
@@ -118,7 +118,7 @@ export function Hero() {
             </Link>
 
             <a href="tel:+919223001982" className="btn-ny7-secondary w-full sm:w-auto">
-              <svg className="h-4 w-4 text-[#00fffc]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-4 w-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
               <span>CALL +91 9223001982</span>
@@ -134,11 +134,11 @@ export function Hero() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="bg-[#0c0c11]/80 backdrop-blur-sm border border-white/10 rounded-xl p-3.5 hover:border-[#00fffc]/40 transition-all animate-fade-up"
+                className="bg-surface/85 backdrop-blur-sm border border-border-subtle rounded-xl p-3.5 hover:border-accent/40 transition-all animate-fade-up"
                 style={{ animationDelay: `${0.3 + idx * 0.1}s` }}
               >
-                <div className="text-sm font-bold text-[#00fffc] uppercase tracking-wider">{item.title}</div>
-                <div className="text-xs text-[#939393] uppercase tracking-tight mt-0.5">{item.desc}</div>
+                <div className="text-sm font-bold text-accent uppercase tracking-wider">{item.title}</div>
+                <div className="text-xs text-muted uppercase tracking-tight mt-0.5">{item.desc}</div>
               </div>
             ))}
           </div>

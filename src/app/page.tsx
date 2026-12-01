@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="main-content" className="flex-1 bg-black">
+      <main id="main-content" className="flex-1 bg-background">
         {/* 1. Hero Section */}
         <Hero />
 

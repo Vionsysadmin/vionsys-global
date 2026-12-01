@@ -33,11 +33,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        "bg-primary text-white hover:bg-primary-light hover:shadow-lg hover:shadow-primary/20 focus:ring-accent",
+        "bg-accent text-accent-contrast hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/20 focus:ring-accent",
       secondary:
-        "bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-white focus:ring-accent",
+        "bg-transparent text-foreground border-2 border-border-subtle hover:border-accent hover:text-accent focus:ring-accent",
       accent:
-        "bg-accent text-primary hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/30 focus:ring-accent",
+        "bg-accent text-accent-contrast hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/30 focus:ring-accent",
       outline:
         "bg-transparent text-foreground border-2 border-border hover:bg-secondary focus:ring-accent",
       ghost:

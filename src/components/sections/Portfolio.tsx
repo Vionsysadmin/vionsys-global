@@ -173,8 +173,8 @@ export function Portfolio() {
               className={cn(
                 "px-5 py-2.5 text-sm font-medium rounded-full transition-all duration-300",
                 activeCategory === category
-                  ? "bg-primary text-white shadow-lg shadow-primary/20"
-                  : "bg-white/80 backdrop-blur-sm border border-border text-muted hover:text-primary hover:border-primary"
+                  ? "bg-accent text-accent-contrast shadow-lg shadow-accent/20"
+                  : "bg-surface/90 backdrop-blur-sm border border-border text-muted hover:text-foreground hover:border-accent"
               )}
             >
               {category}
@@ -196,14 +196,14 @@ export function Portfolio() {
           {filteredProjects.map((project, index) => (
             <article
               key={project.id}
-              className="group relative bg-white/80 backdrop-blur-sm border border-border rounded-2xl overflow-hidden card-hover"
+              className="group relative bg-surface/90 backdrop-blur-sm border border-border rounded-2xl overflow-hidden card-hover"
               style={{ transitionDelay: `${index * 0.1}s` }}
             >
               {/* Image */}
               <div className="relative aspect-video overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-primary-light/10" aria-hidden="true" />
-                <div className="absolute inset-0 flex items-center justify-center bg-primary/5">
-                  <svg className="h-12 w-12 text-primary/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-accent-blue/10" aria-hidden="true" />
+                <div className="absolute inset-0 flex items-center justify-center bg-surface-muted/40">
+                  <svg className="h-12 w-12 text-foreground/20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                 </div>
@@ -220,20 +220,20 @@ export function Portfolio() {
 
                 {/* Category Badge */}
                 <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 text-xs font-semibold text-white bg-primary/90 backdrop-blur-sm rounded-full">
+                  <span className="px-3 py-1 text-xs font-semibold text-accent-contrast bg-accent backdrop-blur-sm rounded-full">
                     {project.category}
                   </span>
                 </div>
 
                 {/* Industry Badge */}
                 <div className="absolute top-4 right-4">
-                  <span className="px-3 py-1 text-xs font-medium text-primary bg-white/90 backdrop-blur-sm rounded-full border border-border">
+                  <span className="px-3 py-1 text-xs font-medium text-foreground bg-surface/90 backdrop-blur-sm rounded-full border border-border">
                     {project.industry}
                   </span>
                 </div>
 
                 {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                   <div className="w-full transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                     <div className="flex flex-wrap gap-2 mb-3">
                       {project.technologies.slice(0, 4).map((tech) => (

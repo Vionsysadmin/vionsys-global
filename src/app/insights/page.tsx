@@ -112,8 +112,8 @@ export default function InsightsPage() {
                   aria-selected={category === "All"}
                   className={`px-5 py-2.5 text-sm font-medium rounded-full transition-all duration-300 ${
                     category === "All"
-                      ? "bg-primary text-white shadow-lg shadow-primary/20"
-                      : "bg-white/80 backdrop-blur-sm border border-border text-muted hover:text-primary hover:border-primary"
+                      ? "bg-accent text-accent-contrast shadow-lg shadow-accent/20"
+                      : "bg-surface/90 backdrop-blur-sm border border-border text-muted hover:text-foreground hover:border-accent"
                   }`}
                 >
                   {category}
@@ -126,16 +126,16 @@ export default function InsightsPage() {
               {articles.map((article) => (
                 <article
                   key={article.id}
-                  className="group bg-white/80 backdrop-blur-sm border border-border rounded-2xl overflow-hidden card-hover"
+                  className="group bg-surface/90 backdrop-blur-sm border border-border rounded-2xl overflow-hidden card-hover"
                 >
                   <div className="relative aspect-video overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-primary-light/10" aria-hidden="true" />
-                    <div className="absolute inset-0 flex items-center justify-center bg-primary/5">
-                      <svg className="h-12 w-12 text-primary/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-accent-blue/10" aria-hidden="true" />
+                    <div className="absolute inset-0 flex items-center justify-center bg-surface-muted/40">
+                      <svg className="h-12 w-12 text-foreground/20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                       </svg>
                     </div>
-                    <span className="absolute top-4 left-4 px-3 py-1 text-xs font-semibold text-white bg-primary/90 backdrop-blur-sm rounded-full">
+                    <span className="absolute top-4 left-4 px-3 py-1 text-xs font-semibold text-accent-contrast bg-accent backdrop-blur-sm rounded-full">
                       {article.category}
                     </span>
                   </div>
@@ -177,8 +177,8 @@ export default function InsightsPage() {
                 Load More Articles
               </Button>
 
-              <div className="max-w-md mx-auto p-8 bg-white/80 backdrop-blur-sm border border-border rounded-2xl">
-                <h3 className="font-display font-semibold text-xl text-primary mb-2">Stay Updated</h3>
+              <div className="max-w-md mx-auto p-8 bg-surface/90 backdrop-blur-sm border border-border rounded-2xl">
+                <h3 className="font-display font-semibold text-xl text-foreground mb-2">Stay Updated</h3>
                 <p className="text-muted text-sm mb-4">Get the latest insights delivered to your inbox.</p>
                 <form className="flex gap-2" action="/newsletter" method="POST">
                   <input
@@ -186,7 +186,7 @@ export default function InsightsPage() {
                     name="email"
                     placeholder="Enter your email"
                     required
-                    className="flex-1 px-4 py-2.5 bg-white border border-border rounded-lg text-primary placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent"
+                    className="flex-1 px-4 py-2.5 bg-surface-muted border border-border rounded-lg text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent"
                   />
                   <Button type="submit" size="sm" className="whitespace-nowrap">
                     Subscribe

@@ -1,30 +1,107 @@
 @import "tailwindcss";
 
-:root {
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-dark-orange: rgb(243, 71, 46);
+  --brand-light-orange: rgb(239, 130, 41);
+  --brand-blue: rgb(34, 79, 163);
   --background: #000000;
+  --background-elevated: #060609;
+  --surface: #0c0c10;
+  --surface-hover: #14141a;
+  --surface-muted: #08080c;
   --foreground: #ffffff;
-  --card: #0d0d11;
-  --card-hover: #14141a;
+  --foreground-body: #d6dcdc;
   --primary: #ffffff;
-  --accent-cyan: #00fffc;
-  --accent-blue: #116dff;
-  --accent-blue-deep: #0088cb;
+  --primary-light: #e2e8f0;
+  --secondary: #121217;
+  --accent: rgb(239, 130, 41);
+  --accent-hover: rgb(243, 71, 46);
+  --accent-contrast: #ffffff;
+  --accent-cyan: rgb(239, 130, 41);
+  --accent-blue: rgb(34, 79, 163);
+  --accent-blue-deep: rgb(26, 61, 128);
   --muted: #939393;
-  --border: #222226;
+  --muted-subtle: #71717a;
+  --border: #202025;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-faint: rgba(255, 255, 255, 0.06);
   --border-highlight: #333338;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --header-bg: rgba(0, 0, 0, 0.92);
+  --pill-bg: rgba(0, 0, 0, 0.65);
+  --card-overlay-mid: rgba(18, 18, 21, 0.5);
+  --card-overlay-end: rgba(18, 18, 21, 0.95);
+  --orb-cyan: rgba(243, 71, 46, 0.16);
+  --orb-blue: rgba(34, 79, 163, 0.22);
+  --scrollbar-track: #080808;
+  --scrollbar-thumb: #27272a;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --brand-dark-orange: rgb(243, 71, 46);
+  --brand-light-orange: rgb(239, 130, 41);
+  --brand-blue: rgb(34, 79, 163);
+  --background: #ffffff;
+  --background-elevated: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --surface-muted: #f1f5f9;
+  --foreground: #09090b;
+  --foreground-body: #334155;
+  --primary: #09090b;
+  --primary-light: #1e293b;
+  --secondary: #f1f5f9;
+  --accent: rgb(243, 71, 46);
+  --accent-hover: rgb(239, 130, 41);
+  --accent-contrast: #ffffff;
+  --accent-cyan: rgb(239, 130, 41);
+  --accent-blue: rgb(34, 79, 163);
+  --accent-blue-deep: rgb(26, 61, 128);
+  --muted: #475569;
+  --muted-subtle: #64748b;
+  --border: #e2e8f0;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-faint: rgba(15, 23, 42, 0.06);
+  --border-highlight: #cbd5e1;
+  --grid-line: rgba(15, 23, 42, 0.05);
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --pill-bg: rgba(255, 255, 255, 0.88);
+  --card-overlay-mid: rgba(255, 255, 255, 0.65);
+  --card-overlay-end: rgba(255, 255, 255, 0.96);
+  --orb-cyan: rgba(239, 130, 41, 0.14);
+  --orb-blue: rgba(34, 79, 163, 0.12);
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-hover: var(--card-hover);
+  --color-foreground-body: var(--foreground-body);
   --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
   --color-accent-cyan: var(--accent-cyan);
   --color-accent-blue: var(--accent-blue);
   --color-accent-blue-deep: var(--accent-blue-deep);
   --color-muted: var(--muted);
+  --color-muted-subtle: var(--muted-subtle);
   --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-faint: var(--border-faint);
   --color-border-highlight: var(--border-highlight);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
@@ -36,16 +113,17 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 body {
-  background-color: #000000;
-  color: #d6dcdc;
+  background-color: var(--background);
+  color: var(--foreground-body);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Custom scrollbar */
@@ -55,95 +133,122 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00fffc;
+  background: var(--accent);
 }
 
 /* Container */
-.container-ny7 {
+.container-ny7,
+.container-custom {
   @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-16 sm:py-24 lg:py-32;
 }
 
 /* Typography styles matching NY7 */
 .ny7-tag {
-  @apply text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#00fffc] inline-flex items-center gap-2;
+  @apply text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-accent inline-flex items-center gap-2;
 }
 
 .ny7-h1 {
-  @apply font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white leading-[1.08];
+  @apply font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-foreground leading-[1.08];
   font-family: var(--font-display), sans-serif;
 }
 
 .ny7-h2 {
-  @apply font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-white leading-[1.15];
+  @apply font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-foreground leading-[1.15];
   font-family: var(--font-display), sans-serif;
 }
 
 .ny7-h3 {
-  @apply font-bold text-xl sm:text-2xl text-white tracking-wide uppercase;
+  @apply font-bold text-xl sm:text-2xl text-foreground tracking-wide uppercase;
   font-family: var(--font-display), sans-serif;
 }
 
 .ny7-body {
-  @apply text-[#d6dcdc] text-sm leading-relaxed;
+  @apply text-foreground-body text-sm leading-relaxed;
+}
+
+.text-gradient {
+  background-image: linear-gradient(to right, var(--brand-dark-orange), var(--brand-light-orange), var(--brand-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Buttons */
 .btn-ny7-primary {
-  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider text-black bg-[#00fffc] hover:bg-white rounded-full transition-all duration-300 active:scale-95;
-  box-shadow: 0 0 25px rgba(0, 255, 252, 0.35);
+  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider text-accent-contrast bg-accent hover:bg-accent-hover rounded-full transition-all duration-300 active:scale-95;
+  box-shadow: 0 0 25px rgba(243, 71, 46, 0.35);
 }
 
 .btn-ny7-primary:hover {
-  box-shadow: 0 0 35px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 35px rgba(239, 130, 41, 0.5);
 }
 
 .btn-ny7-secondary {
-  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider text-white bg-transparent border border-white/20 hover:border-[#00fffc] hover:text-[#00fffc] rounded-full transition-all duration-300 active:scale-95;
+  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider text-foreground bg-transparent border border-border-subtle hover:border-accent hover:text-accent rounded-full transition-all duration-300 active:scale-95;
 }
 
 .btn-ny7-outline {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#00fffc] bg-[#00fffc]/5 border border-[#00fffc]/30 hover:bg-[#00fffc] hover:text-black rounded-full transition-all duration-300;
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-accent bg-accent/10 border border-accent/30 hover:bg-accent hover:text-accent-contrast rounded-full transition-all duration-300;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-base font-semibold text-accent-contrast bg-accent rounded-lg transition-all duration-300 hover:bg-accent-hover;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-base font-semibold text-foreground bg-transparent border-2 border-border-subtle rounded-lg transition-all duration-300 hover:border-accent hover:text-accent;
 }
 
 /* Card style */
 .ny7-card {
-  @apply bg-[#0c0c10] border border-[#202025] hover:border-[#00fffc]/40 rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden;
+  @apply bg-surface border border-border hover:border-accent/40 rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden;
 }
 
 .ny7-card-glow:hover {
-  box-shadow: 0 0 35px rgba(0, 255, 252, 0.12);
+  box-shadow: 0 0 35px rgba(239, 130, 41, 0.16);
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-2;
 }
 
 /* Grid pattern */
-.bg-ny7-grid {
+.bg-ny7-grid,
+.bg-grid-pattern {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 /* Glow orbs */
-.glow-orb-cyan {
+.glow-orb-cyan,
+.gradient-orb.orb-1 {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(0, 255, 252, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(circle, var(--orb-cyan) 0%, transparent 70%);
   filter: blur(50px);
   pointer-events: none;
 }
 
-.glow-orb-blue {
+.glow-orb-blue,
+.gradient-orb.orb-2 {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(17, 109, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(circle, var(--orb-blue) 0%, transparent 70%);
   filter: blur(60px);
   pointer-events: none;
 }
@@ -300,7 +405,6 @@ body {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-
   .animate-fade-up,
   .animate-fade-in,
   .animate-scale-in,

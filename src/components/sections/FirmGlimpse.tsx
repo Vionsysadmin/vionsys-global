@@ -50,15 +50,15 @@ export function FirmGlimpse() {
         {stats.map((s, idx) => (
           <div
             key={idx}
-            className="bg-[#0b0b0f] border border-[#222228] hover:border-[#00fffc]/50 rounded-2xl p-8 text-center transition-all group hover:-translate-y-1"
+            className="bg-surface border border-border hover:border-accent/50 rounded-2xl p-8 text-center transition-all group hover:-translate-y-1 shadow-sm dark:shadow-none"
           >
-            <div className="text-4xl sm:text-5xl font-black text-white group-hover:text-[#00fffc] transition-colors mb-3 tracking-tight font-mono">
+            <div className="text-4xl sm:text-5xl font-black text-foreground group-hover:text-accent transition-colors mb-3 tracking-tight font-mono">
               {s.value}
             </div>
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#00fffc] mb-2">
+            <div className="text-xs font-bold uppercase tracking-[0.2em] text-accent mb-2">
               {s.label}
             </div>
-            <div className="text-xs text-[#71717a]">
+            <div className="text-xs text-muted-subtle">
               {s.detail}
             </div>
           </div>
