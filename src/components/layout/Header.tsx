@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const servicesList = [
   { name: "Web Design", desc: "Sleek, responsive sites that drive conversions", href: "/services#web-design" },
@@ -12,16 +14,8 @@ const servicesList = [
   { name: "Professional Photography", desc: "High-impact corporate & commercial visuals", href: "/services#photography" },
 ];
 
-const industriesList = [
-  { name: "Industrial", desc: "Manufacturing, supply chain & construction", href: "/portfolio#industrial" },
-  { name: "Real Estate", desc: "Luxury developments, brokers & property groups", href: "/portfolio#real-estate" },
-  { name: "Healthcare", desc: "Medical clinics, physical therapy & wellness", href: "/portfolio#healthcare" },
-  { name: "Hospitality", desc: "Restaurants, luxury hotels & catering", href: "/portfolio#hospitality" },
-  { name: "E-Commerce", desc: "High-growth direct-to-consumer storefronts", href: "/portfolio#ecommerce" },
-  { name: "Non-Profit", desc: "Community organizations & mission-driven causes", href: "/portfolio#non-profit" },
-];
-
 export function Header() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -42,33 +36,40 @@ export function Header() {
           : "bg-transparent py-5"
       }`}
     >
-      <div className="container-ny7 flex items-center justify-between">
+      <div className="container-ny7 flex items-center justify-between gap-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group" aria-label="Vionsys Digital Homepage">
-          <div className="flex items-center gap-2 font-bold tracking-tight">
-            <span className="text-2xl sm:text-3xl font-extrabold text-[#00fffc] tracking-tight drop-shadow-[0_0_15px_rgba(0,255,252,0.6)]">
-              VIONSYS
-            </span>
-            <span className="text-xs sm:text-sm font-black tracking-[0.25em] text-white uppercase px-2 py-0.5 rounded bg-white/10 border border-white/15">
-              DIGITAL
-            </span>
-          </div>
+        <Link href="/" className="flex items-center group shrink-0" aria-label="Vionsys Digital Homepage">
+          <Image
+            src="/images/vionsys-logo.webp"
+            alt="Vionsys Digital"
+            width={384}
+            height={125}
+            priority
+            className="h-9 sm:h-11 w-auto object-contain brightness-125 contrast-110 drop-shadow-[0_0_10px_rgba(255,255,255,0.22)] transition-transform duration-300 group-hover:scale-[1.03]"
+          />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-7 text-xs font-bold tracking-[0.15em] uppercase text-white/90">
+        {/* Desktop Pill Navigation (Matches Reference Screenshot) */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-6 xl:gap-8 px-6 xl:px-8 py-2.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 shadow-[0_4px_24px_rgba(0,0,0,0.6)] text-[13px] font-normal tracking-[0.1em] uppercase text-white/90"
+        >
           <Link
-            href="/about"
-            className="hover:text-[#00fffc] transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-[#00fffc] hover:after:w-full after:transition-all"
+            href="/"
+            className={`transition-colors py-0.5 whitespace-nowrap ${
+              pathname === "/" ? "text-[#00fffc]" : "hover:text-[#00fffc]"
+            }`}
           >
-            ABOUT
+            HOME
           </Link>
 
           <Link
-            href="/portfolio"
-            className="hover:text-[#00fffc] transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-[#00fffc] hover:after:w-full after:transition-all"
+            href="/about"
+            className={`transition-colors py-0.5 whitespace-nowrap ${
+              pathname === "/about" ? "text-[#00fffc]" : "hover:text-[#00fffc]"
+            }`}
           >
-            PROJECTS
+            ABOUT
           </Link>
 
           {/* Services Dropdown */}
@@ -79,69 +80,42 @@ export function Header() {
           >
             <Link
               href="/services"
-              className="flex items-center gap-1 hover:text-[#00fffc] transition-colors py-2"
+              className={`flex items-center gap-1.5 transition-colors py-0.5 whitespace-nowrap ${
+                pathname === "/services" ? "text-[#00fffc]" : "hover:text-[#00fffc]"
+              }`}
             >
-              SERVICES
-              <svg className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "services" ? "rotate-180 text-[#00fffc]" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+              <span>SERVICES</span>
+              <svg
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  activeDropdown === "services" ? "rotate-180 text-[#00fffc]" : "text-white/75"
+                }`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M19 9l-7 7-7-7" />
               </svg>
             </Link>
 
             {activeDropdown === "services" && (
-              <div className="absolute top-full -left-20 w-80 bg-[#09090d] border border-white/10 rounded-2xl p-3 shadow-2xl backdrop-blur-xl animate-fade-in">
-                <div className="space-y-1">
-                  {servicesList.map((s) => (
-                    <Link
-                      key={s.name}
-                      href={s.href}
-                      className="block p-2.5 rounded-xl hover:bg-white/5 hover:border hover:border-[#00fffc]/20 transition-all group"
-                    >
-                      <div className="text-xs font-bold text-white group-hover:text-[#00fffc] tracking-normal uppercase">
-                        {s.name}
-                      </div>
-                      <div className="text-[11px] text-[#939393] lowercase font-normal tracking-normal mt-0.5">
-                        {s.desc}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Industries Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setActiveDropdown("industries")}
-            onMouseLeave={() => setActiveDropdown(null)}
-          >
-            <button
-              type="button"
-              className="flex items-center gap-1 hover:text-[#00fffc] transition-colors py-2"
-            >
-              INDUSTRIES
-              <svg className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "industries" ? "rotate-180 text-[#00fffc]" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            {activeDropdown === "industries" && (
-              <div className="absolute top-full -left-20 w-80 bg-[#09090d] border border-white/10 rounded-2xl p-3 shadow-2xl backdrop-blur-xl animate-fade-in">
-                <div className="space-y-1">
-                  {industriesList.map((ind) => (
-                    <Link
-                      key={ind.name}
-                      href={ind.href}
-                      className="block p-2.5 rounded-xl hover:bg-white/5 hover:border hover:border-[#00fffc]/20 transition-all group"
-                    >
-                      <div className="text-xs font-bold text-white group-hover:text-[#00fffc] tracking-normal uppercase">
-                        {ind.name}
-                      </div>
-                      <div className="text-[11px] text-[#939393] lowercase font-normal tracking-normal mt-0.5">
-                        {ind.desc}
-                      </div>
-                    </Link>
-                  ))}
+              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-80">
+                <div className="bg-[#09090d]/95 border border-white/15 rounded-2xl p-3 shadow-2xl backdrop-blur-xl">
+                  <div className="space-y-1">
+                    {servicesList.map((s) => (
+                      <Link
+                        key={s.name}
+                        href={s.href}
+                        className="block p-2.5 rounded-xl hover:bg-white/5 hover:border hover:border-[#00fffc]/20 border border-transparent transition-all group"
+                      >
+                        <div className="text-xs font-bold text-white group-hover:text-[#00fffc] tracking-normal uppercase">
+                          {s.name}
+                        </div>
+                        <div className="text-[11px] text-[#939393] lowercase font-normal tracking-normal mt-0.5">
+                          {s.desc}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
@@ -149,24 +123,28 @@ export function Header() {
 
           <Link
             href="/insights"
-            className="hover:text-[#00fffc] transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-[#00fffc] hover:after:w-full after:transition-all"
+            className={`transition-colors py-0.5 whitespace-nowrap ${
+              pathname === "/insights" ? "text-[#00fffc]" : "hover:text-[#00fffc]"
+            }`}
           >
-            NEWS
+            BLOG
           </Link>
 
           <Link
             href="/contact"
-            className="hover:text-[#00fffc] transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-[#00fffc] hover:after:w-full after:transition-all"
+            className={`transition-colors py-0.5 whitespace-nowrap ${
+              pathname === "/contact" ? "text-[#00fffc]" : "hover:text-[#00fffc]"
+            }`}
           >
             CONTACT
           </Link>
         </nav>
 
         {/* Action Group: Phone & CTA */}
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-5 shrink-0">
           <a
             href="tel:+919223001982"
-            className="flex items-center gap-2 text-xs font-bold tracking-widest text-white/90 hover:text-[#00fffc] transition-colors"
+            className="hidden xl:flex items-center gap-2 text-xs font-bold tracking-widest text-white/90 hover:text-[#00fffc] transition-colors whitespace-nowrap"
           >
             <svg className="h-4 w-4 text-[#00fffc]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -176,7 +154,7 @@ export function Header() {
 
           <Link
             href="/contact"
-            className="btn-ny7-primary !py-2.5 !px-5 !text-xs font-bold tracking-widest"
+            className="btn-ny7-primary !py-2.5 !px-5 !text-xs font-bold tracking-widest whitespace-nowrap"
           >
             GET STARTED
           </Link>
@@ -186,7 +164,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="xl:hidden text-white hover:text-[#00fffc] p-2 focus:outline-none"
+          className="lg:hidden text-white hover:text-[#00fffc] p-2 focus:outline-none"
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
         >
           {mobileMenuOpen ? (
@@ -203,21 +181,21 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden fixed inset-0 top-[68px] bg-black/95 backdrop-blur-2xl border-t border-white/10 z-40 p-6 flex flex-col justify-between overflow-y-auto">
+        <div className="lg:hidden fixed inset-0 top-[68px] bg-black/95 backdrop-blur-2xl border-t border-white/10 z-40 p-6 flex flex-col justify-between overflow-y-auto">
           <div className="space-y-4">
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-xl font-bold tracking-wider text-white hover:text-[#00fffc] py-2 border-b border-white/5"
+            >
+              HOME
+            </Link>
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-xl font-bold tracking-wider text-white hover:text-[#00fffc] py-2 border-b border-white/5"
             >
               ABOUT
-            </Link>
-            <Link
-              href="/portfolio"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-xl font-bold tracking-wider text-white hover:text-[#00fffc] py-2 border-b border-white/5"
-            >
-              PROJECTS
             </Link>
             <Link
               href="/services"
@@ -239,18 +217,11 @@ export function Header() {
               ))}
             </div>
             <Link
-              href="/portfolio"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-xl font-bold tracking-wider text-white hover:text-[#00fffc] py-2 border-b border-white/5"
-            >
-              INDUSTRIES
-            </Link>
-            <Link
               href="/insights"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-xl font-bold tracking-wider text-white hover:text-[#00fffc] py-2 border-b border-white/5"
             >
-              NEWS & INSIGHTS
+              BLOG
             </Link>
             <Link
               href="/contact"

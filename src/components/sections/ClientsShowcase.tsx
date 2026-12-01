@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Section } from "@/components/layout/Section";
 
 const clients = [
   "Del Fiore Italian Market",
@@ -46,25 +47,31 @@ const featuredProjects = [
     category: "HEALTHCARE & WELLNESS",
     industry: "Medical Practice",
     metric: "Top 3 Google Ranking",
-    description: "HIPAA-aligned patient scheduling portal with local VIONSYS SEO dominance across multiple boroughs.",
+    description: "HIPAA-aligned patient scheduling portal with local SEO dominance across multiple boroughs.",
   },
 ];
 
 export function ClientsShowcase() {
   return (
-    <section className="py-20 sm:py-28 bg-black relative overflow-hidden border-t border-white/10">
-      <div className="container-ny7 mb-12">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="ny7-tag justify-center">
-            <span>OUR CLIENTS</span>
-          </div>
-          <h2 className="ny7-h2">
-            Trusted by Visionary Brands Nationwide
-          </h2>
-          <p className="ny7-body text-sm sm:text-base">
-            From local New York landmarks to national industrial leaders, we craft digital platforms that convert.
-          </p>
+    <Section
+      id="clients"
+      showBackground={true}
+      backgroundIntensity={0.5}
+      showGrid={true}
+      showOrbs={true}
+      showParticles={false}
+      padding="lg"
+    >
+      <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
+        <div className="ny7-tag justify-center">
+          <span>OUR CLIENTS</span>
         </div>
+        <h2 className="ny7-h2">
+          Trusted by Visionary Brands Nationwide
+        </h2>
+        <p className="ny7-body text-sm sm:text-base">
+          From local New York landmarks to national industrial leaders, we craft digital platforms that convert.
+        </p>
       </div>
 
       {/* Infinite Logo / Client Marquee */}
@@ -83,7 +90,7 @@ export function ClientsShowcase() {
       </div>
 
       {/* Featured Project Cards */}
-      <div className="container-ny7 mt-16">
+      <div className="mt-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {featuredProjects.map((proj, idx) => (
             <div
@@ -127,6 +134,6 @@ export function ClientsShowcase() {
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

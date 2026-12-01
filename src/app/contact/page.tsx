@@ -27,12 +27,12 @@ export default function ContactPage() {
                 Get in Touch
               </span>
               <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-primary mb-6">
-                Let's Start a
+                Let&apos;s Start a
                 <br />
                 <span className="text-gradient">Conversation</span>
               </h1>
               <p className="text-lg text-muted leading-relaxed">
-                Have a project in mind? We'd love to hear about it. Fill out the form and our team
+                Have a project in mind? We&apos;d love to hear about it. Fill out the form and our team
                 will get back to you within 24 hours.
               </p>
             </div>

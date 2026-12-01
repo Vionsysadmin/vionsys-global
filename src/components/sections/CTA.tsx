@@ -1,13 +1,18 @@
 import Link from "next/link";
+import { Section } from "@/components/layout/Section";
 
 export function CTA() {
   return (
-    <section className="py-24 sm:py-32 bg-black border-t border-white/10 relative overflow-hidden">
-      {/* Background Lighting */}
-      <div className="glow-orb-cyan top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px]" />
-      <div className="absolute inset-0 bg-ny7-grid opacity-20 pointer-events-none" />
-
-      <div className="container-ny7 relative z-10 text-center max-w-4xl mx-auto space-y-8">
+    <Section
+      id="cta"
+      showBackground={true}
+      backgroundIntensity={0.8}
+      showGrid={true}
+      showOrbs={true}
+      showParticles={true}
+      padding="lg"
+    >
+      <div className="text-center max-w-4xl mx-auto space-y-8">
         <div className="ny7-tag justify-center">
           <span className="w-8 h-px bg-[#00fffc]" />
           <span>READY TO LEAD IN YOUR INDUSTRY?</span>
@@ -38,6 +43,6 @@ export function CTA() {
           </a>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

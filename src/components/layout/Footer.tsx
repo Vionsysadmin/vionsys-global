@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -26,13 +27,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-16">
           {/* Brand & Contact Column */}
           <div className="lg:col-span-2 space-y-6">
-            <Link href="/" className="inline-flex items-center gap-2 group" aria-label="Vionsys Digital Home">
-              <span className="text-3xl font-extrabold text-[#00fffc] tracking-tight drop-shadow-[0_0_15px_rgba(0,255,252,0.6)]">
-                VIONSYS
-              </span>
-              <span className="text-xs sm:text-sm font-black tracking-[0.25em] text-white uppercase px-2 py-0.5 rounded bg-white/10 border border-white/15">
-                DIGITAL
-              </span>
+            <Link href="/" className="inline-flex items-center group" aria-label="Vionsys Digital Home">
+              <Image
+                src="/images/vionsys-logo.webp"
+                alt="Vionsys Digital"
+                width={384}
+                height={125}
+                className="h-10 sm:h-12 w-auto object-contain brightness-125 contrast-110 drop-shadow-[0_0_10px_rgba(255,255,255,0.22)] transition-transform duration-300 group-hover:scale-[1.03]"
+              />
             </Link>
 
             <p className="text-sm text-[#939393] max-w-sm leading-relaxed">
@@ -87,11 +89,10 @@ export function Footer() {
               Menu
             </h4>
             <ul className="space-y-3 text-xs tracking-wider uppercase font-semibold text-[#939393]">
+              <li><Link href="/" className="hover:text-[#00fffc] transition-colors">Home</Link></li>
               <li><Link href="/about" className="hover:text-[#00fffc] transition-colors">About</Link></li>
-              <li><Link href="/portfolio" className="hover:text-[#00fffc] transition-colors">Projects</Link></li>
               <li><Link href="/services" className="hover:text-[#00fffc] transition-colors">Services</Link></li>
-              <li><Link href="/portfolio" className="hover:text-[#00fffc] transition-colors">Industries</Link></li>
-              <li><Link href="/insights" className="hover:text-[#00fffc] transition-colors">News</Link></li>
+              <li><Link href="/insights" className="hover:text-[#00fffc] transition-colors">Blog</Link></li>
               <li><Link href="/contact" className="hover:text-[#00fffc] transition-colors">Contact</Link></li>
             </ul>
           </div>

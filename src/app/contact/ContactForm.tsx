@@ -68,7 +68,7 @@ export function ContactForm() {
             </svg>
           </div>
           <h2 className="font-display font-bold text-2xl text-primary mb-3">Message Sent!</h2>
-          <p className="text-muted mb-6">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+          <p className="text-muted mb-6">Thank you for reaching out. We&apos;ll get back to you within 24 hours.</p>
           <Button variant="secondary" onClick={() => setSubmitStatus("idle")}>
             Send Another Message
           </Button>

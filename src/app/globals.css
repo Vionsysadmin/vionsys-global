@@ -93,12 +93,17 @@ body {
 }
 
 .ny7-body {
-  @apply text-[#d6dcdc] text-base sm:text-lg leading-relaxed;
+  @apply text-[#d6dcdc] text-sm leading-relaxed;
 }
 
 /* Buttons */
 .btn-ny7-primary {
-  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider text-black bg-[#00fffc] hover:bg-white rounded-full transition-all duration-300 shadow-[0_0_25px_rgba(0,255,252,0.35)] hover:shadow-[0_0_35px_rgba(255,255,255,0.5)] active:scale-95;
+  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider text-black bg-[#00fffc] hover:bg-white rounded-full transition-all duration-300 active:scale-95;
+  box-shadow: 0 0 25px rgba(0, 255, 252, 0.35);
+}
+
+.btn-ny7-primary:hover {
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.5);
 }
 
 .btn-ny7-secondary {
@@ -120,7 +125,7 @@ body {
 
 /* Grid pattern */
 .bg-ny7-grid {
-  background-image: 
+  background-image:
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
@@ -145,8 +150,13 @@ body {
 
 /* Marquee */
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -157,4 +167,150 @@ body {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-right {
+  animation: slide-in-right 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-left {
+  animation: slide-in-left 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* Stagger delays */
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.delay-3 {
+  animation-delay: 0.3s;
+}
+
+.delay-4 {
+  animation-delay: 0.4s;
+}
+
+.delay-5 {
+  animation-delay: 0.5s;
+}
+
+.delay-6 {
+  animation-delay: 0.6s;
+}
+
+.delay-7 {
+  animation-delay: 0.7s;
+}
+
+.delay-8 {
+  animation-delay: 0.8s;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-slide-right,
+  .animate-slide-left,
+  .reveal,
+  .animate-marquee {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

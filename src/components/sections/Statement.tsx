@@ -1,12 +1,18 @@
 import Link from "next/link";
+import { Section } from "@/components/layout/Section";
 
 export function Statement() {
   return (
-    <section className="py-20 sm:py-28 bg-[#050508] border-y border-white/10 relative overflow-hidden">
-      <div className="absolute inset-0 bg-ny7-grid opacity-15 pointer-events-none" />
-      <div className="glow-orb-cyan top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px]" />
-
-      <div className="container-ny7 relative z-10 text-center max-w-4xl mx-auto space-y-6">
+    <Section
+      id="statement"
+      showBackground={true}
+      backgroundIntensity={0.6}
+      showGrid={true}
+      showOrbs={true}
+      showParticles={false}
+      padding="md"
+    >
+      <div className="text-center max-w-4xl mx-auto space-y-6">
         <div className="ny7-tag justify-center">
           <span className="w-8 h-px bg-[#00fffc]" />
           <span>FULL-SERVICE VIONSYS DIGITAL AGENCY</span>
@@ -14,7 +20,7 @@ export function Statement() {
         </div>
 
         <h2 className="ny7-h2 text-balance">
-          VIONSYS Leading Web Design &amp; Digital Marketing{" "}
+          VIONSYS Leading Web Design & Digital Marketing{" "}
           <span className="text-[#00fffc]">All in One Place.</span>
         </h2>
 
@@ -34,6 +40,6 @@ export function Statement() {
           </Link>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
