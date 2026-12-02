@@ -403,6 +403,38 @@ body {
   transform: translateY(0);
 }
 
+/* 3D Card Flip & Purpose Grid Helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes float-subtle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(12deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(18deg);
+  }
+}
+
+.animate-float-subtle {
+  animation: float-subtle 6s ease-in-out infinite;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
@@ -411,7 +443,8 @@ body {
   .animate-slide-right,
   .animate-slide-left,
   .reveal,
-  .animate-marquee {
+  .animate-marquee,
+  .animate-float-subtle {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

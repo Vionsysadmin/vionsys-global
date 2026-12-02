@@ -80,7 +80,7 @@ export function Section({
             playsInline
             preload="auto"
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover opacity-50 light:opacity-15 pointer-events-none"
+            className="absolute inset-0 w-full h-full object-cover opacity-60 light:opacity-80 pointer-events-none"
           >
             <source src={backgroundVideo} type="video/mp4" />
           </video>

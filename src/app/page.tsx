@@ -7,7 +7,6 @@ import { Industries } from "@/components/sections/Industries";
 import { ClientsShowcase } from "@/components/sections/ClientsShowcase";
 import { AgencyStory } from "@/components/sections/AgencyStory";
 import { FirmGlimpse } from "@/components/sections/FirmGlimpse";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { CTA } from "@/components/sections/CTA";
 
 export default function Home() {
@@ -36,10 +35,7 @@ export default function Home() {
         {/* 7. Key Firm Metrics: A Glimpse into Our Firm */}
         <FirmGlimpse />
 
-        {/* 8. Client Testimonials */}
-        <Testimonials />
-
-        {/* 9. Pre-Footer Call to Action */}
+        {/* 8. Pre-Footer Call to Action */}
         <CTA />
       </main>
       <Footer />
