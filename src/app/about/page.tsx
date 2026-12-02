@@ -3,6 +3,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { About } from "@/components/sections/About";
 import { PurposeAndValues } from "@/components/sections/PurposeAndValues";
+import { AboutImpactStats } from "@/components/sections/AboutImpactStats";
+import { ClientLogosMarquee } from "@/components/sections/ClientLogosMarquee";
 import { CTA } from "@/components/sections/CTA";
 
 export const metadata: Metadata = {
@@ -16,7 +18,9 @@ export default function AboutPage() {
       <Header />
       <main id="main-content" className="flex-1">
         <About />
+        <AboutImpactStats />
         <PurposeAndValues />
+        <ClientLogosMarquee />
         <CTA />
       </main>
       <Footer />

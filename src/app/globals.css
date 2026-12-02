@@ -435,6 +435,53 @@ body {
   animation: float-subtle 6s ease-in-out infinite;
 }
 
+/* Dual-direction Logo Marquee */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-rtl 36s linear infinite;
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-ltr 38s linear infinite;
+}
+
+@keyframes gloss-orb-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -16px, 0) scale(1.06);
+  }
+}
+
+.animate-gloss-drift {
+  animation: gloss-orb-drift 10s ease-in-out infinite;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
@@ -444,7 +491,10 @@ body {
   .animate-slide-left,
   .reveal,
   .animate-marquee,
-  .animate-float-subtle {
+  .animate-marquee-rtl,
+  .animate-marquee-ltr,
+  .animate-float-subtle,
+  .animate-gloss-drift {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

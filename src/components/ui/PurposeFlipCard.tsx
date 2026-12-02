@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export type PurposeCardVariant = "green" | "pink";
@@ -18,6 +19,10 @@ export interface PurposeCardItem {
   variant: PurposeCardVariant;
   icon: ReactNode;
   highlights?: string[];
+  frontImage?: {
+    src: string;
+    alt: string;
+  };
   backHeadline: string;
   backDescription: string;
   backPoints: PurposeCardPoint[];
@@ -180,6 +185,22 @@ export function PurposeFlipCard({
                       {tag}
                     </span>
                   ))}
+                </div>
+              )}
+
+              {item.frontImage && (
+                <div className="relative mt-6 w-full aspect-[16/9] rounded-2xl overflow-hidden border border-emerald-200/80 dark:border-emerald-500/25 bg-black shadow-sm dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+                  <Image
+                    src={item.frontImage.src}
+                    alt={item.frontImage.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 540px"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                  />
                 </div>
               )}
             </div>

@@ -99,6 +99,10 @@ const PURPOSE_CARDS: PurposeCardItem[] = [
       "Integrity",
       "Continuous Improvement",
     ],
+    frontImage: {
+      src: "/images/core-values-visual.jpg",
+      alt: "Step-by-step path from Idea and Planning to Strategy and Success",
+    },
     icon: (
       <svg
         className="h-6 w-6"

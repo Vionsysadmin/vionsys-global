@@ -12,7 +12,7 @@ const servicesList = [
   { name: "Website Maintenance", desc: "24/7 monitoring, security updates & backups", href: "/services#maintenance" },
   { name: "Branding & Visual Identity", desc: "Logos, brand guidelines & distinctive assets", href: "/services#branding" },
   { name: "Search Engine Optimization (SEO)", desc: "Top organic rankings and local dominance", href: "/services#seo" },
-  { name: "Professional Photography", desc: "High-impact corporate & commercial visuals", href: "/services#photography" },
+  // { name: "Professional Photography", desc: "High-impact corporate & commercial visuals", href: "/services#photography" },
 ];
 
 export function Header() {

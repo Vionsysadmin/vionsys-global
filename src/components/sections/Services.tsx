@@ -47,13 +47,13 @@ const services: ServiceItem[] = [
     href: "/services#seo",
     svgType: "circuit",
   },
-  {
-    letter: "F",
-    title: "PROFESSIONAL PHOTOGRAPHY",
-    description: "High-impact corporate, commercial, and portrait imagery powered by Vionsys Creative Studio.",
-    href: "/services#photography",
-    svgType: "aperture",
-  },
+  // {
+  //   letter: "F",
+  //   title: "PROFESSIONAL PHOTOGRAPHY",
+  //   description: "High-impact corporate, commercial, and portrait imagery powered by Vionsys Creative Studio.",
+  //   href: "/services#photography",
+  //   svgType: "aperture",
+  // },
 ];
 
 function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
