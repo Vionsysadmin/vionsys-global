@@ -1,13 +1,9 @@
 import type { NextConfig } from "next";
-import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
-
-initOpenNextCloudflareForDev();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
   images: {
-    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -22,9 +18,6 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
-
-  cacheComponents: true,
-  partialPrefetching: true,
 
   turbopack: {
     rules: {

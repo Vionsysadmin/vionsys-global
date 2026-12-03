@@ -17,8 +17,7 @@
 /.next/
 /out/
 
-# cloudflare / opennext
-/.open-next/
+# wrangler
 /.wrangler/
 
 # production

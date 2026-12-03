@@ -15,8 +15,6 @@ export function generateStaticParams() {
   return SERVICE_SLUGS.map((slug) => ({ slug }));
 }
 
-export const instant = false;
-
 export async function generateMetadata({
   params,
 }: {
