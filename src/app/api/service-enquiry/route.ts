@@ -1,0 +1,304 @@
+import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+import {
+  sanitizeSingleLine,
+  validateEnquiryPayload,
+  type EnquiryFormValues,
+} from "@/lib/enquiryValidation";
+
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const ipSubmissionLog = new Map<string, number[]>();
+
+function getClientIp(request: Request): string {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  if (forwardedFor) {
+    return forwardedFor.split(",")[0].trim();
+  }
+  const realIp = request.headers.get("x-real-ip");
+  if (realIp) {
+    return realIp.trim();
+  }
+  return "unknown";
+}
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = ipSubmissionLog.get(ip) ?? [];
+  const recent = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    ipSubmissionLog.set(ip, recent);
+    return true;
+  }
+
+  recent.push(now);
+  ipSubmissionLog.set(ip, recent);
+  return false;
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function buildEmailBodies(
+  data: ReturnType<typeof validateEnquiryPayload>["data"],
+  submittedAtIso: string
+) {
+  const safeName = escapeHtml(data.fullName);
+  const safeEmail = escapeHtml(data.email);
+  const safePhone = escapeHtml(data.phone);
+  const safeCompany = escapeHtml(data.company || "Not provided");
+  const safeService = escapeHtml(data.service);
+  const safeSourceUrl = escapeHtml(data.sourceUrl || "Direct submission");
+  const safeMessageHtml = escapeHtml(data.message).replace(/\n/g, "<br />");
+
+  const subject = `[Vionsys Enquiry] ${data.service} — ${data.fullName}`;
+
+  const text = [
+    `New Project Enquiry Received`,
+    `=============================`,
+    `Service Interested In: ${data.service}`,
+    `Source Page URL:       ${data.sourceUrl || "Direct submission"}`,
+    `Submitted At:          ${submittedAtIso}`,
+    ``,
+    `Visitor Details`,
+    `---------------`,
+    `Full Name:             ${data.fullName}`,
+    `Email Address:         ${data.email}`,
+    `Phone Number:          ${data.phone}`,
+    `Company Name:          ${data.company || "Not provided"}`,
+    ``,
+    `Project Message`,
+    `---------------`,
+    data.message,
+  ].join("\n");
+
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #0f172a; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;">
+      <div style="background: linear-gradient(135deg, #6d28d9, #7c3aed); padding: 24px 28px; color: #ffffff;">
+        <div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; font-weight: 700;">Vionsys Global &bull; Service Enquiry</div>
+        <h1 style="margin: 8px 0 0; font-size: 22px; line-height: 1.3;">New ${safeService} Enquiry</h1>
+      </div>
+      <div style="padding: 24px 28px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr>
+            <td style="padding: 8px 0; color: #64748b; width: 160px; font-weight: 600;">Full Name</td>
+            <td style="padding: 8px 0; color: #0f172a;">${safeName}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Email Address</td>
+            <td style="padding: 8px 0;"><a href="mailto:${safeEmail}" style="color: #6d28d9; text-decoration: none;">${safeEmail}</a></td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Phone Number</td>
+            <td style="padding: 8px 0; color: #0f172a;">${safePhone}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Company Name</td>
+            <td style="padding: 8px 0; color: #0f172a;">${safeCompany}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Service Interested In</td>
+            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${safeService}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Source Page</td>
+            <td style="padding: 8px 0; color: #0f172a; word-break: break-all;">${safeSourceUrl}</td>
+          </tr>
+        </table>
+
+        <div style="margin-top: 20px; padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 8px;">Message</div>
+          <div style="font-size: 14px; line-height: 1.65; color: #1e293b;">${safeMessageHtml}</div>
+        </div>
+
+        <p style="margin: 20px 0 0; font-size: 12px; color: #94a3b8;">
+          Reply directly to this email to respond to ${safeName} (${safeEmail}). Submitted at ${escapeHtml(submittedAtIso)}.
+        </p>
+      </div>
+    </div>
+  `;
+
+  return { subject, text, html };
+}
+
+export async function POST(request: Request) {
+  const contentLengthHeader = request.headers.get("content-length");
+  if (contentLengthHeader && Number(contentLengthHeader) > 16384) {
+    return NextResponse.json(
+      { success: false, error: "Request payload too large." },
+      { status: 413 }
+    );
+  }
+
+  let body: Partial<EnquiryFormValues>;
+  try {
+    body = (await request.json()) as Partial<EnquiryFormValues>;
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Invalid request format." },
+      { status: 400 }
+    );
+  }
+
+  // Anti-spam honeypot field must remain empty
+  if (sanitizeSingleLine(body.website, 200).length > 0) {
+    return NextResponse.json(
+      { success: false, error: "Submission rejected by spam protection." },
+      { status: 400 }
+    );
+  }
+
+  // Minimum human interaction timing check (reject automated < 1.2s submissions)
+  if (
+    typeof body.formLoadedAt === "number" &&
+    Number.isFinite(body.formLoadedAt) &&
+    Date.now() - body.formLoadedAt < 1200
+  ) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Please take a moment before submitting the form.",
+      },
+      { status: 400 }
+    );
+  }
+
+  // Rate limit per IP
+  const clientIp = getClientIp(request);
+  if (isRateLimited(clientIp)) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Too many enquiries sent recently. Please wait a few minutes before trying again.",
+      },
+      { status: 429 }
+    );
+  }
+
+  // Backend validation & sanitization
+  const validation = validateEnquiryPayload(body);
+  if (!validation.valid) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Please correct the highlighted fields and try again.",
+        fieldErrors: validation.errors,
+      },
+      { status: 422 }
+    );
+  }
+
+  const recipientEmail =
+    process.env.ENQUIRY_TO_EMAIL?.trim() || "info@vionsysglobal.com";
+  const submittedAtIso = new Date().toISOString();
+  const { subject, text, html } = buildEmailBodies(
+    validation.data,
+    submittedAtIso
+  );
+
+  const smtpHost = process.env.SMTP_HOST?.trim();
+  const smtpPort = Number(process.env.SMTP_PORT || "587");
+  const smtpSecure =
+    process.env.SMTP_SECURE === "true" || smtpPort === 465;
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS;
+  const smtpFrom =
+    process.env.SMTP_FROM?.trim() || smtpUser || recipientEmail;
+
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const resendFrom =
+    process.env.RESEND_FROM?.trim() ||
+    `Vionsys Global <${recipientEmail}>`;
+
+  try {
+    if (smtpHost && smtpUser && smtpPass) {
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpSecure,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"Vionsys Global Website" <${smtpFrom}>`,
+        to: recipientEmail,
+        replyTo: `"${validation.data.fullName}" <${validation.data.email}>`,
+        subject,
+        text,
+        html,
+      });
+
+      return NextResponse.json({
+        success: true,
+        message: "Your project enquiry has been delivered successfully.",
+      });
+    }
+
+    if (resendApiKey) {
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [recipientEmail],
+          reply_to: validation.data.email,
+          subject,
+          text,
+          html,
+        }),
+      });
+
+      if (!resendRes.ok) {
+        const errorText = await resendRes.text();
+        console.error("[service-enquiry] Resend API error:", resendRes.status, errorText);
+        return NextResponse.json(
+          {
+            success: false,
+            error: "We could not deliver your enquiry at this moment. Please try again shortly or email info@vionsysglobal.com directly.",
+          },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: "Your project enquiry has been delivered successfully.",
+      });
+    }
+
+    console.error(
+      "[service-enquiry] Missing server email configuration (SMTP_HOST/SMTP_USER/SMTP_PASS or RESEND_API_KEY)."
+    );
+    return NextResponse.json(
+      {
+        success: false,
+        error:
+          "Email delivery service is not configured on the server yet. Please contact us directly at info@vionsysglobal.com.",
+      },
+      { status: 503 }
+    );
+  } catch (error) {
+    console.error("[service-enquiry] Email transport failure:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        error:
+          "We encountered an error delivering your message. Please try again shortly or email info@vionsysglobal.com directly.",
+      },
+      { status: 502 }
+    );
+  }
+}

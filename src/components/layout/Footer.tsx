@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -218,13 +218,7 @@ export function Footer() {
           {/* Brand & Contact Column */}
           <div className="lg:col-span-2 space-y-6">
             <Link href="/" className="inline-flex items-center group" aria-label="Vionsys Digital Home">
-              <Image
-                src="/images/vionsys-logo.webp"
-                alt="Vionsys Digital"
-                width={384}
-                height={125}
-                className="h-10 sm:h-12 w-auto object-contain dark:brightness-125 dark:contrast-110 dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.22)] transition-transform duration-300 group-hover:scale-[1.03]"
-              />
+              <BrandLogo size="footer" />
             </Link>
 
             <p className="text-sm text-muted max-w-sm leading-relaxed">
@@ -283,7 +277,7 @@ export function Footer() {
               <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
               <li><Link href="/about" className="hover:text-accent transition-colors">About</Link></li>
               <li><Link href="/services" className="hover:text-accent transition-colors">Services</Link></li>
-              <li><Link href="/insights" className="hover:text-accent transition-colors">Blog</Link></li>
+              <li><Link href="/blog" className="hover:text-accent transition-colors">Blog</Link></li>
               <li><Link href="/contact" className="hover:text-accent transition-colors">Contact</Link></li>
             </ul>
           </div>

@@ -61,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className="h-full bg-background text-foreground antialiased">
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning className="h-full bg-background text-foreground antialiased">
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -11,6 +11,7 @@ interface ServiceDetail {
   letter: string;
   title: string;
   shortTitle: string;
+  href: string;
   description: string;
   deliverables: string[];
   image?: string;
@@ -23,6 +24,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     letter: "A",
     title: "Web Design",
     shortTitle: "Web Design",
+    href: "/services/web-design",
     description:
       "We create sleek, responsive, conversion-focused websites that reflect your brand authority and turn visitors into loyal clients.",
     deliverables: [
@@ -37,6 +39,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     letter: "B",
     title: "Digital Marketing",
     shortTitle: "Digital Marketing",
+    href: "/services/digital-marketing",
     description:
       "We help you attract, engage, and convert high-intent B2B buyers through data-backed campaigns and full-funnel online strategies.",
     deliverables: [
@@ -47,16 +50,17 @@ const SERVICES_LIST: ServiceDetail[] = [
     image: "/images/services/dm1.jpg",
   },
   {
-    id: "maintenance",
+    id: "website-development",
     letter: "C",
     title: "Website Development",
     shortTitle: "Website Development",
+    href: "/services/website-development",
     description:
-      "We keep your mission-critical web presence fast, secure, and always online with proactive updates, monitoring, and automated backups.",
+      "We build and maintain high-speed, scalable websites with clean Next.js architecture, enterprise security, and ongoing care.",
     deliverables: [
-      "24/7 Uptime & Security Monitoring",
+      "Next.js & Full-Stack Engineering",
       "Core Web Vitals Speed Tuning",
-      "Automated Backups & Rapid Support",
+      "24/7 Monitoring & Backups",
     ],
     image: "/images/services/webd1.jpg",
   },
@@ -65,6 +69,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     letter: "D",
     title: "Branding & Visual Identity",
     shortTitle: "Branding & Identity",
+    href: "/services/branding",
     description:
       "We craft distinctive logos, typography systems, and cohesive brand guidelines that make your business instantly recognizable.",
     deliverables: [
@@ -79,6 +84,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     letter: "E",
     title: "Search Engine Optimization (SEO)",
     shortTitle: "SEO Optimization",
+    href: "/services/seo",
     description:
       "We engineer technical SEO, content architecture, and AI-era search visibility so your brand ranks higher and earns organic demand.",
     deliverables: [
@@ -93,6 +99,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     letter: "F",
     title: "Professional Photography",
     shortTitle: "Photography",
+    href: "/contact",
     description:
       "High-impact corporate, commercial, and executive portrait imagery produced to elevate your digital presence and storytelling.",
     deliverables: [
@@ -387,13 +394,14 @@ export function ServicesAccordion() {
                     ))}
                   </div>
 
-                  <div className="pt-2 pointer-events-auto inline-block">
+                  <div className="pt-2 pointer-events-auto flex flex-wrap items-center gap-3">
                     <Link
-                      href="/contact"
+                      href={service.href}
                       tabIndex={isActive ? 0 : -1}
+                      onClick={(e) => e.stopPropagation()}
                       className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f3472e] to-[#ef8229] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg hover:brightness-110 transition-all"
                     >
-                      <span>Start a Project</span>
+                      <span>{service.href === "/contact" ? "Start a Project" : "Explore Service"}</span>
                       <svg
                         className="h-3.5 w-3.5"
                         fill="none"
@@ -471,7 +479,8 @@ export function ServicesAccordion() {
                 </p>
                 <div className="pt-2">
                   <Link
-                    href="/contact"
+                    href={service.href}
+                    onClick={(e) => e.stopPropagation()}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ef8229] hover:text-white transition-colors"
                   >
                     <span>Explore Service</span>

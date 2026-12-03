@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const servicesList = [
@@ -15,8 +15,125 @@ const servicesList = [
   // { name: "Professional Photography", desc: "High-impact corporate & commercial visuals", href: "/services#photography" },
 ];
 
-export function Header() {
+interface DesktopNavContentProps {
+  pathname: string | null;
+  activeDropdown: string | null;
+  setActiveDropdown: (value: string | null) => void;
+}
+
+function DesktopNavContent({
+  pathname,
+  activeDropdown,
+  setActiveDropdown,
+}: DesktopNavContentProps) {
+  return (
+    <nav
+      aria-label="Primary Navigation"
+      className="hidden lg:flex items-center gap-6 xl:gap-8 px-6 xl:px-8 py-2.5 rounded-full bg-[var(--pill-bg)] backdrop-blur-md border border-border-subtle shadow-[0_4px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.6)] text-[13px] font-normal tracking-[0.1em] uppercase text-foreground/90"
+    >
+      <Link
+        href="/"
+        className={`transition-colors py-0.5 whitespace-nowrap ${
+          pathname === "/" ? "text-accent" : "hover:text-accent"
+        }`}
+      >
+        HOME
+      </Link>
+
+      <Link
+        href="/about"
+        className={`transition-colors py-0.5 whitespace-nowrap ${
+          pathname === "/about" ? "text-accent" : "hover:text-accent"
+        }`}
+      >
+        ABOUT
+      </Link>
+
+      {/* Services Dropdown */}
+      <div
+        className="relative"
+        onMouseEnter={() => setActiveDropdown("services")}
+        onMouseLeave={() => setActiveDropdown(null)}
+      >
+        <Link
+          href="/services"
+          className={`flex items-center gap-1.5 transition-colors py-0.5 whitespace-nowrap ${
+            pathname?.startsWith("/services") ? "text-accent" : "hover:text-accent"
+          }`}
+        >
+          <span>SERVICES</span>
+          <svg
+            className={`h-3.5 w-3.5 transition-transform duration-200 ${
+              activeDropdown === "services" ? "rotate-180 text-accent" : "text-foreground/70"
+            }`}
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M19 9l-7 7-7-7" />
+          </svg>
+        </Link>
+
+        {activeDropdown === "services" && (
+          <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-80">
+            <div className="bg-surface/95 border border-border rounded-2xl p-3 shadow-2xl backdrop-blur-xl">
+              <div className="space-y-1">
+                {servicesList.map((s) => (
+                  <Link
+                    key={s.name}
+                    href={s.href}
+                    className="block p-2.5 rounded-xl hover:bg-surface-hover hover:border-accent/20 border border-transparent transition-all group"
+                  >
+                    <div className="text-xs font-bold text-foreground group-hover:text-accent tracking-normal uppercase">
+                      {s.name}
+                    </div>
+                    <div className="text-[11px] text-muted lowercase font-normal tracking-normal mt-0.5">
+                      {s.desc}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <Link
+        href="/blog"
+        className={`transition-colors py-0.5 whitespace-nowrap ${
+          pathname?.startsWith("/blog") ? "text-accent" : "hover:text-accent"
+        }`}
+      >
+        BLOG
+      </Link>
+
+      <Link
+        href="/contact"
+        className={`transition-colors py-0.5 whitespace-nowrap ${
+          pathname === "/contact" ? "text-accent" : "hover:text-accent"
+        }`}
+      >
+        CONTACT
+      </Link>
+    </nav>
+  );
+}
+
+function DesktopNavWithPathname({
+  activeDropdown,
+  setActiveDropdown,
+}: Omit<DesktopNavContentProps, "pathname">) {
   const pathname = usePathname();
+  return (
+    <DesktopNavContent
+      pathname={pathname}
+      activeDropdown={activeDropdown}
+      setActiveDropdown={setActiveDropdown}
+    />
+  );
+}
+
+export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -39,100 +156,24 @@ export function Header() {
       <div className="container-ny7 flex items-center justify-between gap-4">
         {/* Logo */}
         <Link href="/" className="flex items-center group shrink-0" aria-label="Vionsys Digital Homepage">
-          <Image
-            src="/images/vionsys-logo.webp"
-            alt="Vionsys Digital"
-            width={384}
-            height={125}
-            priority
-            className="h-9 sm:h-11 w-auto object-contain dark:brightness-125 dark:contrast-110 dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.22)] transition-transform duration-300 group-hover:scale-[1.03]"
-          />
+          <BrandLogo size="header" priority />
         </Link>
 
-        {/* Desktop Pill Navigation */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-8 px-6 xl:px-8 py-2.5 rounded-full bg-[var(--pill-bg)] backdrop-blur-md border border-border-subtle shadow-[0_4px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.6)] text-[13px] font-normal tracking-[0.1em] uppercase text-foreground/90"
+        {/* Desktop Pill Navigation wrapped in Suspense for Cache Components */}
+        <Suspense
+          fallback={
+            <DesktopNavContent
+              pathname={null}
+              activeDropdown={activeDropdown}
+              setActiveDropdown={setActiveDropdown}
+            />
+          }
         >
-          <Link
-            href="/"
-            className={`transition-colors py-0.5 whitespace-nowrap ${pathname === "/" ? "text-accent" : "hover:text-accent"
-              }`}
-          >
-            HOME
-          </Link>
-
-          <Link
-            href="/about"
-            className={`transition-colors py-0.5 whitespace-nowrap ${pathname === "/about" ? "text-accent" : "hover:text-accent"
-              }`}
-          >
-            ABOUT
-          </Link>
-
-          {/* Services Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setActiveDropdown("services")}
-            onMouseLeave={() => setActiveDropdown(null)}
-          >
-            <Link
-              href="/services"
-              className={`flex items-center gap-1.5 transition-colors py-0.5 whitespace-nowrap ${pathname.startsWith("/services") ? "text-accent" : "hover:text-accent"
-                }`}
-            >
-              <span>SERVICES</span>
-              <svg
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "services" ? "rotate-180 text-accent" : "text-foreground/70"
-                  }`}
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M19 9l-7 7-7-7" />
-              </svg>
-            </Link>
-
-            {activeDropdown === "services" && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-80">
-                <div className="bg-surface/95 border border-border rounded-2xl p-3 shadow-2xl backdrop-blur-xl">
-                  <div className="space-y-1">
-                    {servicesList.map((s) => (
-                      <Link
-                        key={s.name}
-                        href={s.href}
-                        className="block p-2.5 rounded-xl hover:bg-surface-hover hover:border-accent/20 border border-transparent transition-all group"
-                      >
-                        <div className="text-xs font-bold text-foreground group-hover:text-accent tracking-normal uppercase">
-                          {s.name}
-                        </div>
-                        <div className="text-[11px] text-muted lowercase font-normal tracking-normal mt-0.5">
-                          {s.desc}
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <Link
-            href="/insights"
-            className={`transition-colors py-0.5 whitespace-nowrap ${pathname === "/insights" ? "text-accent" : "hover:text-accent"
-              }`}
-          >
-            BLOG
-          </Link>
-
-          <Link
-            href="/contact"
-            className={`transition-colors py-0.5 whitespace-nowrap ${pathname === "/contact" ? "text-accent" : "hover:text-accent"
-              }`}
-          >
-            CONTACT
-          </Link>
-        </nav>
+          <DesktopNavWithPathname
+            activeDropdown={activeDropdown}
+            setActiveDropdown={setActiveDropdown}
+          />
+        </Suspense>
 
         {/* Action Group: Theme Toggle, Phone & CTA */}
         <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
@@ -180,7 +221,7 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-[68px] bg-background/95 backdrop-blur-2xl border-t border-border-subtle z-40 p-6 flex flex-col justify-between overflow-y-auto">
+        <div className="lg:hidden fixed inset-0 top-[76px] bg-background/95 backdrop-blur-2xl border-t border-border-subtle z-40 p-6 flex flex-col justify-between overflow-y-auto">
           <div className="space-y-4">
             <Link
               href="/"
@@ -216,7 +257,7 @@ export function Header() {
               ))}
             </div>
             <Link
-              href="/insights"
+              href="/blog"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-xl font-bold tracking-wider text-foreground hover:text-accent py-2 border-b border-border-faint"
             >

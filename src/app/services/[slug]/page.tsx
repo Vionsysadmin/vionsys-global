@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CTA } from "@/components/sections/CTA";
 import { ServiceDetailPage } from "@/components/sections/ServiceDetailPage";
+import { ServiceEnquiryForm } from "@/components/sections/ServiceEnquiryForm";
 import {
   SERVICE_SLUGS,
   SERVICE_SUBPAGES,
@@ -13,6 +14,8 @@ import {
 export function generateStaticParams() {
   return SERVICE_SLUGS.map((slug) => ({ slug }));
 }
+
+export const instant = false;
 
 export async function generateMetadata({
   params,
@@ -52,6 +55,7 @@ export default async function ServiceSubpage({
       <main id="main-content" className="flex-1">
         <ServiceDetailPage service={service} />
         <CTA />
+        <ServiceEnquiryForm key={service.slug} defaultService={service.title} />
       </main>
       <Footer />
     </>
