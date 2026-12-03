@@ -44,13 +44,13 @@ const SERVICES_LIST: ServiceDetail[] = [
       "Multi-Channel Campaign Strategy",
       "Pipeline & ROI Attribution",
     ],
-    image: "/images/core-values-visual.jpg",
+    image: "/images/services/dm1.jpg",
   },
   {
     id: "maintenance",
     letter: "C",
-    title: "Website Maintenance",
-    shortTitle: "Website Maintenance",
+    title: "Website Development",
+    shortTitle: "Website Development",
     description:
       "We keep your mission-critical web presence fast, secure, and always online with proactive updates, monitoring, and automated backups.",
     deliverables: [
@@ -58,7 +58,7 @@ const SERVICES_LIST: ServiceDetail[] = [
       "Core Web Vitals Speed Tuning",
       "Automated Backups & Rapid Support",
     ],
-    image: "/images/about-hero-bg.jpg",
+    image: "/images/services/webd1.jpg",
   },
   {
     id: "branding",
@@ -72,7 +72,7 @@ const SERVICES_LIST: ServiceDetail[] = [
       "Logo Systems & Color Architecture",
       "Comprehensive Design Guidelines",
     ],
-    image: "/images/approach-editorial.jpg",
+    image: "/images/services/branding.jpg",
   },
   {
     id: "seo",

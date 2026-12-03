@@ -6,7 +6,7 @@ import { CTA } from "@/components/sections/CTA";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Explore Vionsys Global's core digital services including Web Design, Digital Marketing, Website Maintenance, Branding & Visual Identity, SEO, and Professional Photography.",
+  description: "Explore Vionsys Global's core digital services including Web Design, Digital Marketing, Website Development, Branding & Visual Identity, SEO, and Professional Photography.",
 };
 
 export default function ServicesPage() {

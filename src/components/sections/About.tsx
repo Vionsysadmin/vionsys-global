@@ -162,9 +162,9 @@ export function About() {
               id="about-heading"
               className="font-display font-bold text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] text-foreground mb-5 leading-[1.08] tracking-tight"
             >
-              <span className="block sm:whitespace-nowrap">Telling Your Brand Story</span>
+              <span className="block sm:whitespace-nowrap">Turning Business Vision Into</span>
               <span className="block bg-gradient-to-r from-[#f3472e] via-[#ef8229] to-[#224fa3] bg-clip-text text-transparent">
-                Through Design
+                Brand Value
               </span>
             </h1>
             <p className="text-xs sm:text-[13px] text-foreground-body dark:text-zinc-200/95 leading-[1.65]">
@@ -253,8 +253,8 @@ export function About() {
                           ? "md:w-[calc(50%-0.75rem)] md:mr-3"
                           : "md:w-[calc(50%-0.75rem)] md:ml-3 mt-6 md:mt-0"
                         : isSelected
-                        ? "md:w-[290px] lg:w-[340px] mt-0"
-                        : "md:w-[88px] lg:w-[104px] mt-5 md:mt-0";
+                          ? "md:w-[290px] lg:w-[340px] mt-0"
+                          : "md:w-[88px] lg:w-[104px] mt-5 md:mt-0";
 
                     const mobileOrderClass =
                       activeLeaderId === null
@@ -262,8 +262,8 @@ export function About() {
                           ? "order-1"
                           : "order-3"
                         : isSelected
-                        ? "order-1"
-                        : "order-3";
+                          ? "order-1"
+                          : "order-3";
 
                     return (
                       <button

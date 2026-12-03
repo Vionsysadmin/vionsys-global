@@ -6,21 +6,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/services",
-    "/services/digital-transformation",
-    "/services/custom-software",
-    "/services/cloud",
-    "/services/ai-ml",
-    "/services/mobile",
-    "/services/web",
+    "/services/web-design",
+    "/services/digital-marketing",
+    "/services/website-development",
+    "/services/branding",
+    "/services/seo",
     "/about",
     "/portfolio",
     "/insights",
     "/contact",
-    "/careers",
-    "/privacy",
-    "/terms",
-    "/cookies",
-    "/accessibility",
   ];
 
   const lastModified = new Date();

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "branding agency",
     "digital marketing",
     "SEO services",
-    "website maintenance",
+    "website Development",
     "custom software",
     "enterprise web design",
   ],

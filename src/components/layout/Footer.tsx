@@ -294,12 +294,11 @@ export function Footer() {
               Services
             </h4>
             <ul className="space-y-3 text-xs tracking-wider uppercase font-semibold text-muted">
-              <li><Link href="/services#web-design" className="hover:text-accent transition-colors">Web Design</Link></li>
-              <li><Link href="/services#digital-marketing" className="hover:text-accent transition-colors">Digital Marketing</Link></li>
-              <li><Link href="/services#maintenance" className="hover:text-accent transition-colors">Website Maintenance</Link></li>
-              <li><Link href="/services#branding" className="hover:text-accent transition-colors">Branding &amp; Identity</Link></li>
-              <li><Link href="/services#seo" className="hover:text-accent transition-colors">Search Optimization</Link></li>
-              <li><Link href="/services#photography" className="hover:text-accent transition-colors">Photography</Link></li>
+              <li><Link href="/services/web-design" className="hover:text-accent transition-colors">Web Design</Link></li>
+              <li><Link href="/services/digital-marketing" className="hover:text-accent transition-colors">Digital Marketing</Link></li>
+              <li><Link href="/services/website-development" className="hover:text-accent transition-colors">Website Development</Link></li>
+              <li><Link href="/services/branding" className="hover:text-accent transition-colors">Branding &amp; Identity</Link></li>
+              <li><Link href="/services/seo" className="hover:text-accent transition-colors">Search Optimization</Link></li>
             </ul>
           </div>
 

@@ -7,11 +7,11 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const servicesList = [
-  { name: "Web Design", desc: "Sleek, responsive sites that drive conversions", href: "/services#web-design" },
-  { name: "Digital Marketing", desc: "Targeted campaigns and measurable ROI", href: "/services#digital-marketing" },
-  { name: "Website Maintenance", desc: "24/7 monitoring, security updates & backups", href: "/services#maintenance" },
-  { name: "Branding & Visual Identity", desc: "Logos, brand guidelines & distinctive assets", href: "/services#branding" },
-  { name: "Search Engine Optimization (SEO)", desc: "Top organic rankings and local dominance", href: "/services#seo" },
+  { name: "Web Design", desc: "Sleek, responsive sites that drive conversions", href: "/services/web-design" },
+  { name: "Digital Marketing", desc: "Targeted campaigns and measurable ROI", href: "/services/digital-marketing" },
+  { name: "Website Development", desc: "Fast, scalable full-stack web engineering", href: "/services/website-development" },
+  { name: "Branding & Visual Identity", desc: "Logos, brand guidelines & distinctive assets", href: "/services/branding" },
+  { name: "Search Engine Optimization (SEO)", desc: "Top organic rankings and AI search visibility", href: "/services/seo" },
   // { name: "Professional Photography", desc: "High-impact corporate & commercial visuals", href: "/services#photography" },
 ];
 
@@ -31,11 +31,10 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[var(--header-bg)] backdrop-blur-md border-b border-border-subtle shadow-[0_4px_30px_rgba(0,0,0,0.18)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.8)] py-3.5"
-          : "bg-transparent py-5"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+        ? "bg-[var(--header-bg)] backdrop-blur-md border-b border-border-subtle shadow-[0_4px_30px_rgba(0,0,0,0.18)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.8)] py-3.5"
+        : "bg-transparent py-5"
+        }`}
     >
       <div className="container-ny7 flex items-center justify-between gap-4">
         {/* Logo */}
@@ -57,18 +56,16 @@ export function Header() {
         >
           <Link
             href="/"
-            className={`transition-colors py-0.5 whitespace-nowrap ${
-              pathname === "/" ? "text-accent" : "hover:text-accent"
-            }`}
+            className={`transition-colors py-0.5 whitespace-nowrap ${pathname === "/" ? "text-accent" : "hover:text-accent"
+              }`}
           >
             HOME
           </Link>
 
           <Link
             href="/about"
-            className={`transition-colors py-0.5 whitespace-nowrap ${
-              pathname === "/about" ? "text-accent" : "hover:text-accent"
-            }`}
+            className={`transition-colors py-0.5 whitespace-nowrap ${pathname === "/about" ? "text-accent" : "hover:text-accent"
+              }`}
           >
             ABOUT
           </Link>
@@ -81,15 +78,13 @@ export function Header() {
           >
             <Link
               href="/services"
-              className={`flex items-center gap-1.5 transition-colors py-0.5 whitespace-nowrap ${
-                pathname === "/services" ? "text-accent" : "hover:text-accent"
-              }`}
+              className={`flex items-center gap-1.5 transition-colors py-0.5 whitespace-nowrap ${pathname.startsWith("/services") ? "text-accent" : "hover:text-accent"
+                }`}
             >
               <span>SERVICES</span>
               <svg
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  activeDropdown === "services" ? "rotate-180 text-accent" : "text-foreground/70"
-                }`}
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${activeDropdown === "services" ? "rotate-180 text-accent" : "text-foreground/70"
+                  }`}
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -124,18 +119,16 @@ export function Header() {
 
           <Link
             href="/insights"
-            className={`transition-colors py-0.5 whitespace-nowrap ${
-              pathname === "/insights" ? "text-accent" : "hover:text-accent"
-            }`}
+            className={`transition-colors py-0.5 whitespace-nowrap ${pathname === "/insights" ? "text-accent" : "hover:text-accent"
+              }`}
           >
             BLOG
           </Link>
 
           <Link
             href="/contact"
-            className={`transition-colors py-0.5 whitespace-nowrap ${
-              pathname === "/contact" ? "text-accent" : "hover:text-accent"
-            }`}
+            className={`transition-colors py-0.5 whitespace-nowrap ${pathname === "/contact" ? "text-accent" : "hover:text-accent"
+              }`}
           >
             CONTACT
           </Link>
