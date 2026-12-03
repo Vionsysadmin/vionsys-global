@@ -21,7 +21,7 @@ export default function Home() {
         <Statement />
 
         {/* 3. Core Services Grid (The 6 Pillars) */}
-        <Services />
+        <Services /> 
 
         {/* 4. Industry-Specific Expertise (Industries 1 - 6) */}
         <Industries />
