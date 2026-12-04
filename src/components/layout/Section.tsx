@@ -41,7 +41,7 @@ export function Section({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "50px" }
+      { threshold: 0.05, rootMargin: "250px" }
     );
 
     if (sectionRef.current) {
@@ -70,20 +70,22 @@ export function Section({
       )}
       aria-labelledby={id ? `${id}-heading` : undefined}
     >
-      {/* Optional Background Video */}
+      {/* Optional Background Video (lazy-loaded near viewport) */}
       {backgroundVideo && (
         <>
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover opacity-60 light:opacity-80 pointer-events-none"
-          >
-            <source src={backgroundVideo} type="video/mp4" />
-          </video>
+          {isVisible && (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="none"
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover opacity-60 light:opacity-80 pointer-events-none"
+            >
+              <source src={backgroundVideo} type="video/mp4" />
+            </video>
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/45 to-background/85 pointer-events-none" />
         </>
       )}

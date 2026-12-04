@@ -206,7 +206,7 @@ async function BlogDetailContent({
 
   const canonicalUrl =
     blog.seo?.canonicalUrl?.trim() || `${siteUrl}/blog/${blog.slug}`;
-  const jsonLd = buildArticleJsonLd(blog, canonicalUrl);
+  const jsonLd = buildArticleJsonLd(blog, canonicalUrl).replace(/</g, "\\u003c");
 
   return (
     <>

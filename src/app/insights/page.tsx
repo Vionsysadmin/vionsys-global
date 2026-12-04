@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CTA } from "@/components/sections/CTA";
@@ -162,37 +163,31 @@ export default function InsightsPage() {
                         </div>
                         <span className="font-medium text-sm text-primary">{article.author}</span>
                       </div>
-                      <a href={`/insights/${article.id}`} className="text-sm font-semibold text-accent hover:text-accent-hover transition-colors link-underline">
+                      <Link href="/blog" className="text-sm font-semibold text-accent hover:text-accent-hover transition-colors link-underline">
                         Read more
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </article>
               ))}
             </div>
 
-            {/* Load More / Newsletter */}
+            {/* Explore Blog / Newsletter */}
             <div className="mt-16 text-center">
-              <Button variant="secondary" size="lg" className="mb-8">
-                Load More Articles
-              </Button>
+              <Link href="/blog" className="inline-block mb-8">
+                <Button variant="secondary" size="lg">
+                  Explore All Articles
+                </Button>
+              </Link>
 
               <div className="max-w-md mx-auto p-8 bg-surface/90 backdrop-blur-sm border border-border rounded-2xl">
-                <h3 className="font-display font-semibold text-xl text-foreground mb-2">Stay Updated</h3>
-                <p className="text-muted text-sm mb-4">Get the latest insights delivered to your inbox.</p>
-                <form className="flex gap-2" action="/newsletter" method="POST">
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required
-                    className="flex-1 px-4 py-2.5 bg-surface-muted border border-border rounded-lg text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-accent"
-                  />
-                  <Button type="submit" size="sm" className="whitespace-nowrap">
-                    Subscribe
+                <h3 className="font-display font-semibold text-xl text-foreground mb-2">Have a Project in Mind?</h3>
+                <p className="text-muted text-sm mb-5">Connect with our strategy and engineering team to discuss your goals.</p>
+                <Link href="/contact">
+                  <Button size="sm" className="whitespace-nowrap">
+                    Get in Touch
                   </Button>
-                </form>
-                <p className="text-xs text-muted/70 mt-3 text-center">No spam. Unsubscribe anytime.</p>
+                </Link>
               </div>
             </div>
           </div>

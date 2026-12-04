@@ -46,7 +46,7 @@ export function Hero() {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover opacity-28 light:opacity-15 pointer-events-none"
       >

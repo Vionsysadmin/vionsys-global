@@ -116,6 +116,7 @@ export async function fetchBlogs(params?: {
   const response = await fetch(url.toString(), {
     cache: "no-store",
     headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!response.ok) {
@@ -160,6 +161,7 @@ export async function fetchBlogBySlug(
   const response = await fetch(url, {
     cache: "no-store",
     headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
   });
 
   if (response.status === 404) {

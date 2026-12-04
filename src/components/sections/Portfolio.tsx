@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +12,6 @@ interface Project {
   category: string;
   industry: string;
   technologies: string[];
-  image: string;
   results: string[];
   href: string;
 }
@@ -26,9 +24,8 @@ const projects: Project[] = [
     category: "Digital Transformation",
     industry: "Healthcare",
     technologies: ["React", "Node.js", "PostgreSQL", "AWS", "WebRTC"],
-    image: "/images/projects/medconnect.jpg",
     results: ["40% reduction in wait times", "2M+ consultations", "99.9% uptime"],
-    href: "/portfolio/medconnect",
+    href: "/contact",
   },
   {
     id: 2,
@@ -37,9 +34,8 @@ const projects: Project[] = [
     category: "Custom Software",
     industry: "FinTech",
     technologies: ["Java", "Spring Boot", "Kafka", "Kubernetes", "Redis"],
-    image: "/images/projects/finflow.jpg",
     results: ["99.99% transaction success", "60% faster processing", "Zero security incidents"],
-    href: "/portfolio/finflow",
+    href: "/contact",
   },
   {
     id: 3,
@@ -47,10 +43,9 @@ const projects: Project[] = [
     description: "Headless commerce platform powering 500+ brands with personalized shopping experiences and global scalability.",
     category: "Web Development",
     industry: "E-commerce",
-    technologies: ["Next.js", "GraphQL", "Shopify Plus", "Vercel", "Algolia"],
-    image: "/images/projects/shopsphere.jpg",
+    technologies: ["Next.js", "GraphQL", "Shopify Plus", "Cloudflare", "Algolia"],
     results: ["35% conversion increase", "50% faster page loads", "Global CDN coverage"],
-    href: "/portfolio/shopsphere",
+    href: "/contact",
   },
   {
     id: 4,
@@ -59,9 +54,8 @@ const projects: Project[] = [
     category: "AI & Machine Learning",
     industry: "Education",
     technologies: ["Python", "TensorFlow", "React Native", "Firebase", "BigQuery"],
-    image: "/images/projects/eduverse.jpg",
     results: ["28% learning outcome improvement", "1M+ active learners", "Real-time personalization"],
-    href: "/portfolio/eduverse",
+    href: "/contact",
   },
   {
     id: 5,
@@ -70,9 +64,8 @@ const projects: Project[] = [
     category: "Cloud Solutions",
     industry: "Logistics",
     technologies: ["Go", "gRPC", "TimescaleDB", "GCP", "Terraform"],
-    image: "/images/projects/supplychain.jpg",
     results: ["22% cost reduction", "Real-time tracking", "Predictive disruption alerts"],
-    href: "/portfolio/supplychain",
+    href: "/contact",
   },
   {
     id: 6,
@@ -81,9 +74,8 @@ const projects: Project[] = [
     category: "Digital Transformation",
     industry: "Manufacturing",
     technologies: ["C++", "MQTT", "InfluxDB", "Azure IoT", "React"],
-    image: "/images/projects/factoryos.jpg",
     results: ["30% downtime reduction", "500+ connected devices", "Predictive accuracy 94%"],
-    href: "/portfolio/factoryos",
+    href: "/contact",
   },
 ];
 
@@ -207,16 +199,6 @@ export function Portfolio() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                 </div>
-                {/* Placeholder for actual image */}
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  placeholder="blur"
-                  blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
-                />
 
                 {/* Category Badge */}
                 <div className="absolute top-4 left-4">

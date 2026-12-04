@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { getSiteBaseUrl } from "@/lib/blogApi";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteBaseUrl()),
   title: {
     default: "Vionsys Global | Website Design Agency for Bold Brands & Digital Growth",
     template: "%s | Vionsys Global",

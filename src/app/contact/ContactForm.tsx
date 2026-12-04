@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, FormEvent, ChangeEvent } from "react";
+import { useEffect, useRef, useState, FormEvent, ChangeEvent } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { validateEnquiryPayload, type EnquiryFieldErrors } from "@/lib/enquiryValidation";
 
 const formFields = [
   { name: "firstName", label: "First Name", type: "text", required: true, placeholder: "John" },
   { name: "lastName", label: "Last Name", type: "text", required: true, placeholder: "Doe" },
   { name: "email", label: "Work Email", type: "email", required: true, placeholder: "john@company.com" },
   { name: "company", label: "Company", type: "text", required: false, placeholder: "Acme Inc." },
-  { name: "phone", label: "Phone Number", type: "tel", required: false, placeholder: "+1 (555) 000-0000" },
+  { name: "phone", label: "Phone Number", type: "tel", required: true, placeholder: "+1 (555) 000-0000" },
   { name: "projectType", label: "Project Type", type: "select", required: true, options: [
     "Digital Transformation",
     "Custom Software Development",
@@ -38,24 +40,92 @@ const formFields = [
 
 export function ContactForm() {
   const [formData, setFormData] = useState<Record<string, string>>({});
+  const [website, setWebsite] = useState("");
+  const formLoadedAtRef = useRef<number>(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<EnquiryFieldErrors>({});
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    if (errorMessage) setErrorMessage("");
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    const fullName = [formData.firstName, formData.lastName]
+      .map((v) => (v || "").trim())
+      .filter(Boolean)
+      .join(" ");
+
+    const detailsParts = [
+      (formData.message || "").trim(),
+      formData.budget ? `Budget Range: ${formData.budget}` : "",
+      formData.timeline ? `Timeline: ${formData.timeline}` : "",
+    ].filter(Boolean);
+
+    const payload = {
+      fullName,
+      email: formData.email || "",
+      phone: formData.phone || "",
+      company: formData.company || "",
+      service: formData.projectType || "",
+      message: detailsParts.join("\n\n"),
+      sourceUrl: typeof window !== "undefined" ? window.location.href : "/contact",
+      website,
+      formLoadedAt: formLoadedAtRef.current,
+    };
+
+    const validation = validateEnquiryPayload(payload);
+    if (!validation.valid) {
+      setFieldErrors(validation.errors);
+      setSubmitStatus("error");
+      setErrorMessage("Please fill out all required fields accurately (including valid email, phone, project type, and at least 10 characters in project details).");
+      return;
+    }
+
+    setFieldErrors({});
     setIsSubmitting(true);
     setSubmitStatus("idle");
+    setErrorMessage("");
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      const response = await fetch("/api/service-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = (await response.json()) as {
+        success?: boolean;
+        error?: string;
+        fieldErrors?: EnquiryFieldErrors;
+      };
 
-    setIsSubmitting(false);
-    setSubmitStatus("success");
-    setFormData({});
+      if (!response.ok || !json.success) {
+        if (json.fieldErrors) setFieldErrors(json.fieldErrors);
+        setSubmitStatus("error");
+        setErrorMessage(
+          json.error || "Unable to send your message right now. Please email info@vionsysglobal.com."
+        );
+        return;
+      }
+
+      setSubmitStatus("success");
+      setFormData({});
+      setWebsite("");
+    } catch {
+      setSubmitStatus("error");
+      setErrorMessage("Network error while sending your message. Please try again shortly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -75,6 +145,34 @@ export function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+          <div className="sr-only" aria-hidden="true">
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
+          {submitStatus === "error" && errorMessage && (
+            <div
+              role="alert"
+              className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+            >
+              <p>{errorMessage}</p>
+              {Object.values(fieldErrors).length > 0 && (
+                <ul className="mt-1 list-disc list-inside text-xs space-y-0.5">
+                  {Object.values(fieldErrors).map((err, i) => (
+                    <li key={i}>{err}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
           <div className="grid sm:grid-cols-2 gap-6">
             {formFields.slice(0, 5).map((field) => (
               <div key={field.name} className={cn(field.name === "company" && "sm:col-span-2")}>
@@ -160,7 +258,7 @@ export function ContactForm() {
           </Button>
 
           <p className="text-center text-sm text-muted">
-            By submitting this form, you agree to our <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> and <a href="/terms" className="text-accent hover:underline">Terms of Service</a>.
+            By submitting this form, you agree to our <Link href="/privacy-policy" className="text-accent hover:underline">Privacy Policy</Link> and <Link href="/terms-and-conditions" className="text-accent hover:underline">Terms of Service</Link>.
           </p>
         </form>
       )}

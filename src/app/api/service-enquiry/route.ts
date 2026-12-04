@@ -11,6 +11,10 @@ const RATE_LIMIT_MAX_REQUESTS = 5;
 const ipSubmissionLog = new Map<string, number[]>();
 
 function getClientIp(request: Request): string {
+  const cfConnectingIp = request.headers.get("cf-connecting-ip");
+  if (cfConnectingIp) {
+    return cfConnectingIp.trim();
+  }
   const forwardedFor = request.headers.get("x-forwarded-for");
   if (forwardedFor) {
     return forwardedFor.split(",")[0].trim();
@@ -24,6 +28,13 @@ function getClientIp(request: Request): string {
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  if (ipSubmissionLog.size > 500) {
+    for (const [key, entries] of ipSubmissionLog.entries()) {
+      if (entries.every((ts) => now - ts >= RATE_LIMIT_WINDOW_MS)) {
+        ipSubmissionLog.delete(key);
+      }
+    }
+  }
   const timestamps = ipSubmissionLog.get(ip) ?? [];
   const recent = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
 
@@ -203,12 +214,16 @@ export async function POST(request: Request) {
     submittedAtIso
   );
 
-  const smtpHost = process.env.SMTP_HOST?.trim();
+  const smtpHostRaw = process.env.SMTP_HOST?.trim();
+  const smtpHost =
+    smtpHostRaw && smtpHostRaw !== "smtp.example.com" ? smtpHostRaw : undefined;
   const smtpPort = Number(process.env.SMTP_PORT || "587");
   const smtpSecure =
     process.env.SMTP_SECURE === "true" || smtpPort === 465;
   const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS;
+  const smtpPassRaw = process.env.SMTP_PASS;
+  const smtpPass =
+    smtpPassRaw && smtpPassRaw !== "your-smtp-app-password" ? smtpPassRaw : undefined;
   const smtpFrom =
     process.env.SMTP_FROM?.trim() || smtpUser || recipientEmail;
 

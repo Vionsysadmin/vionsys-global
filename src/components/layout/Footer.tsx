@@ -8,6 +8,7 @@ export function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [agreed, setAgreed] = useState(false);
+  const [subscribeError, setSubscribeError] = useState("");
 
   const footerRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -181,9 +182,18 @@ export function Footer() {
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail) {
-      setSubscribed(true);
+    const trimmed = newsletterEmail.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setSubscribeError("Please enter a valid email address.");
+      return;
     }
+    if (!agreed) {
+      setSubscribeError("Please check the consent box to subscribe.");
+      return;
+    }
+    setSubscribeError("");
+    setSubscribed(true);
+    setNewsletterEmail("");
   };
 
   return (
@@ -243,7 +253,7 @@ export function Footer() {
                 <svg className="h-4 w-4 text-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <a href="mailto:hello@vionsysglobal.com" className="hover:text-accent transition-colors">info@vionsysglobal.com</a>
+                <a href="mailto:info@vionsysglobal.com" className="hover:text-accent transition-colors">info@vionsysglobal.com</a>
               </div>
             </div>
 
@@ -331,11 +341,19 @@ export function Footer() {
                   <input
                     type="checkbox"
                     checked={agreed}
-                    onChange={(e) => setAgreed(e.target.checked)}
+                    onChange={(e) => {
+                      setAgreed(e.target.checked);
+                      if (e.target.checked) setSubscribeError("");
+                    }}
                     className="mt-0.5 accent-accent"
                   />
                   <span>Yes, subscribe me to your newsletter.</span>
                 </label>
+                {subscribeError && (
+                  <p className="text-[11px] text-red-500" role="alert">
+                    {subscribeError}
+                  </p>
+                )}
               </form>
             )}
 
