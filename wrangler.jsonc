@@ -18,10 +18,16 @@
     }
   ],
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://vionsysglobal.com",
     "CMS_API_URL": "https://swapnil-cms-vionsys.vercel.app",
+    "ENQUIRY_TO_EMAIL": "info@vionsysglobal.com",
     "NEXT_PUBLIC_CMS_API_URL": "https://swapnil-cms-vionsys.vercel.app",
-    "ENQUIRY_TO_EMAIL": "info@vionsysglobal.com"
+    "NEXT_PUBLIC_SITE_URL": "https://vionsysglobal.com",
+    "SMTP_FROM": "info@vionsysglobal.com",
+    "SMTP_HOST": "smtp.example.com",
+    "SMTP_PASS": "your-smtp-app-password",
+    "SMTP_PORT": "587",
+    "SMTP_SECURE": "false",
+    "SMTP_USER": "info@vionsysglobal.com"
   },
   "observability": {
     "enabled": true,
