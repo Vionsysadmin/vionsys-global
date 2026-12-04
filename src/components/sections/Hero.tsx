@@ -40,7 +40,7 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-28 pb-20 bg-background">
-      {/* Background Video */}
+      {/* Background Video (themed for both dark & light modes) */}
       <video
         autoPlay
         loop
@@ -48,10 +48,20 @@ export function Hero() {
         playsInline
         preload="metadata"
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover opacity-28 light:opacity-15 pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover opacity-28 light:opacity-40 light:invert light:-hue-rotate-15 light:saturate-150 light:contrast-105 light:brightness-105 light:mix-blend-multiply transition-[opacity,filter] duration-300 pointer-events-none"
       >
         <source src="/videos/hero-bg.mp4" type="video/mp4" />
       </video>
+
+      {/* Light-theme subtle readability & bottom-edge fade above video */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-[1] hidden light:block bg-gradient-to-b from-white/45 via-white/20 to-background pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 z-[1] h-32 bg-gradient-to-t from-background to-transparent pointer-events-none"
+      />
 
       {/* Movable Interactive Background */}
       <MovableBackground
@@ -62,7 +72,7 @@ export function Hero() {
         className="absolute inset-0 -z-10"
       >
         {/* Video overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/80 light:from-white/85 light:via-white/75 light:to-white/95 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/80 light:from-white/75 light:via-white/60 light:to-white/90 pointer-events-none" />
 
         {/* Bottom fade */}
         <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none" />

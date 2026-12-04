@@ -55,8 +55,8 @@ export default function ContactPage() {
                           </svg>
                         ),
                         title: "Email Us",
-                        value: "hello@vionsysglobal.com",
-                        href: "mailto:hello@vionsysglobal.com",
+                        value: "info@vionsysglobal.com",
+                        href: "mailto:info@vionsysglobal.com",
                       },
                       {
                         icon: (
@@ -65,8 +65,8 @@ export default function ContactPage() {
                           </svg>
                         ),
                         title: "Call Us",
-                        value: "+1 (800) 555-0199",
-                        href: "tel:+18005550199",
+                        value: "+91 9223001982",
+                        href: "tel:+919223001982",
                       },
                       {
                         icon: (
@@ -76,8 +76,8 @@ export default function ContactPage() {
                           </svg>
                         ),
                         title: "Visit Us",
-                        value: "100 Tech Plaza, San Francisco, CA 94105",
-                        href: "https://maps.google.com/?q=100+Tech+Plaza,+San+Francisco,+CA+94105",
+                        value: "502, Tower 1, World Trade Center Kharadi, Pune - 411014",
+                        href: "https://www.google.com/maps/search/?api=1&query=502+Tower+1,+World+Trade+Center+Kharadi,+Pune+411014",
                       },
                     ].map((item) => (
                       <a
@@ -99,21 +99,42 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Office Hours */}
-                <div className="bg-surface/90 backdrop-blur-sm border border-border rounded-3xl p-8 lg:p-10">
-                  <h2 className="font-display font-bold text-2xl text-primary mb-6">Office Hours</h2>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {[
-                      { days: "Monday - Friday", hours: "9:00 AM - 6:00 PM (EST)" },
-                      { days: "Saturday", hours: "10:00 AM - 4:00 PM (EST)" },
-                      { days: "Sunday", hours: "Closed" },
-                      { days: "Emergency Support", hours: "24/7/365" },
-                    ].map((item) => (
-                      <div key={item.days} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
-                        <span className="font-medium text-primary">{item.days}</span>
-                        <span className="text-muted">{item.hours}</span>
-                      </div>
-                    ))}
+                {/* Office Location Map */}
+                <div className="bg-surface/90 backdrop-blur-sm border border-border rounded-3xl p-6 sm:p-8 lg:p-10 space-y-5">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                        Our Location
+                      </span>
+                      <h2 className="font-display font-bold text-2xl text-primary mt-1">
+                        Find Us on Google Maps
+                      </h2>
+                      <p className="text-sm text-muted mt-1">
+                        502, Tower 1, World Trade Center Kharadi, Pune - 411014
+                      </p>
+                    </div>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=502+Tower+1,+World+Trade+Center+Kharadi,+Pune+411014"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-accent hover:bg-accent hover:text-accent-contrast transition-colors shrink-0"
+                    >
+                      <span>Open Map</span>
+                      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </a>
+                  </div>
+
+                  <div className="relative w-full h-[300px] sm:h-[340px] overflow-hidden rounded-2xl border border-border bg-surface-muted">
+                    <iframe
+                      title="Vionsys Global — 502, Tower 1, World Trade Center Kharadi, Pune - 411014"
+                      src="https://www.google.com/maps?q=World%20Trade%20Center%20Kharadi%2C%20Tower%201%2C%20Pune%20411014&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+                      className="w-full h-full border-0"
+                      loading="lazy"
+                      allowFullScreen
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
                   </div>
                 </div>
               </div>
