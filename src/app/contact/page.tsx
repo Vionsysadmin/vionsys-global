@@ -27,12 +27,12 @@ export default function ContactPage() {
                 Get in Touch
               </span>
               <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-primary mb-6">
-                Let's Start a
+                Let&apos;s Start a
                 <br />
                 <span className="text-gradient">Conversation</span>
               </h1>
               <p className="text-lg text-muted leading-relaxed">
-                Have a project in mind? We'd love to hear about it. Fill out the form and our team
+                Have a project in mind? We&apos;d love to hear about it. Fill out the form and our team
                 will get back to you within 24 hours.
               </p>
             </div>
@@ -43,7 +43,7 @@ export default function ContactPage() {
 
               {/* Contact Info */}
               <div className="space-y-8">
-                <div className="bg-white/80 backdrop-blur-sm border border-border rounded-3xl p-8 lg:p-10">
+                <div className="bg-surface/90 backdrop-blur-sm border border-border rounded-3xl p-8 lg:p-10">
                   <h2 className="font-display font-bold text-2xl text-primary mb-6">Other Ways to Connect</h2>
 
                   <div className="space-y-6">
@@ -100,7 +100,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Office Hours */}
-                <div className="bg-white/80 backdrop-blur-sm border border-border rounded-3xl p-8 lg:p-10">
+                <div className="bg-surface/90 backdrop-blur-sm border border-border rounded-3xl p-8 lg:p-10">
                   <h2 className="font-display font-bold text-2xl text-primary mb-6">Office Hours</h2>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {[

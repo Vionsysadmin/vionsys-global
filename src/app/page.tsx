@@ -7,14 +7,13 @@ import { Industries } from "@/components/sections/Industries";
 import { ClientsShowcase } from "@/components/sections/ClientsShowcase";
 import { AgencyStory } from "@/components/sections/AgencyStory";
 import { FirmGlimpse } from "@/components/sections/FirmGlimpse";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { CTA } from "@/components/sections/CTA";
 
 export default function Home() {
   return (
     <>
       <Header />
-      <main id="main-content" className="flex-1 bg-black">
+      <main id="main-content" className="flex-1 bg-background">
         {/* 1. Hero Section */}
         <Hero />
 
@@ -22,7 +21,7 @@ export default function Home() {
         <Statement />
 
         {/* 3. Core Services Grid (The 6 Pillars) */}
-        <Services />
+        <Services /> 
 
         {/* 4. Industry-Specific Expertise (Industries 1 - 6) */}
         <Industries />
@@ -36,10 +35,7 @@ export default function Home() {
         {/* 7. Key Firm Metrics: A Glimpse into Our Firm */}
         <FirmGlimpse />
 
-        {/* 8. Client Testimonials */}
-        <Testimonials />
-
-        {/* 9. Pre-Footer Call to Action */}
+        {/* 8. Pre-Footer Call to Action */}
         <CTA />
       </main>
       <Footer />

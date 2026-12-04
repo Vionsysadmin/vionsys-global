@@ -1,43 +1,61 @@
 import type { Metadata, Viewport } from "next";
+import { getSiteBaseUrl } from "@/lib/blogApi";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteBaseUrl()),
   title: {
-    default: "Vionsys Digital | Website Design Agency for Bold Brands & Digital Growth",
-    template: "%s | Vionsys Digital",
+    default: "Vionsys Global | Website Design Agency for Bold Brands & Digital Growth",
+    template: "%s | Vionsys Global",
   },
   description:
-    "Vionsys Digital is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
+    "Vionsys Global is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
   keywords: [
     "website design agency",
-    "Vionsys Digital",
+    "Vionsys Global",
     "branding agency",
     "digital marketing",
     "SEO services",
-    "website maintenance",
+    "website Development",
     "custom software",
     "enterprise web design",
   ],
-  authors: [{ name: "Vionsys Digital" }],
-  creator: "Vionsys Digital",
-  publisher: "Vionsys Digital",
+  authors: [{ name: "Vionsys Global" }],
+  creator: "Vionsys Global",
+  publisher: "Vionsys Global",
   openGraph: {
+
     type: "website",
     locale: "en_US",
     url: "https://vionsysglobal.com",
-    siteName: "Vionsys Digital",
-    title: "Vionsys Digital | Website Design Agency for Bold Brands & Digital Growth",
+    siteName: "Vionsys Global",
+    title: "Vionsys Global | Website Design Agency for Bold Brands & Digital Growth",
     description:
-      "Vionsys Digital is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
+      "Vionsys Global is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('theme');
+    var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -45,8 +63,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full bg-black text-white antialiased">
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning className="h-full bg-background text-foreground antialiased">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -54,7 +73,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-black text-[#d6dcdc] font-sans selection:bg-[#00fffc] selection:text-black">
+      <body className="min-h-full flex flex-col bg-background text-foreground-body font-sans selection:bg-accent selection:text-accent-contrast">
         {children}
       </body>
     </html>

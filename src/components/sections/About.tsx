@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,19 @@ interface Value {
   icon: React.ReactNode;
   title: string;
   description: string;
+}
+
+interface Leader {
+  id: "govind-rathod" | "pankaj-kandhare";
+  profileLabel: string;
+  name: string;
+  role: string;
+  image: string;
+  linkedinUrl?: string;
+  bio: string;
+  visionLabel: string;
+  vision: string;
+  highlights: string[];
 }
 
 const values: Value[] = [
@@ -50,17 +64,45 @@ const values: Value[] = [
   },
 ];
 
-const teamMembers = [
-  { name: "Sarah Chen", role: "CEO & Co-Founder", initials: "SC" },
-  { name: "Marcus Johnson", role: "CTO & Co-Founder", initials: "MJ" },
-  { name: "Priya Sharma", role: "VP of Engineering", initials: "PS" },
-  { name: "David Rodriguez", role: "VP of Product", initials: "DR" },
-  { name: "Emma Thompson", role: "Head of AI/ML", initials: "ET" },
-  { name: "James Wilson", role: "Head of Cloud", initials: "JW" },
+const leaders: Leader[] = [
+  {
+    id: "govind-rathod",
+    profileLabel: "Leadership Profile",
+    name: "Mr. Govind Rathod",
+    role: "Founder & CEO",
+    image: "/images/govind-rathod.jpg",
+    linkedinUrl: "https://www.linkedin.com/company/vionsys-marketing-solutions/",
+    bio: "As the visionary leader behind Vionsys IT Solutions India Pvt. Ltd., Mr. Govind Rathod guides the company's growth through an unwavering dedication to innovation, emerging technologies, and client-centered digital solutions.",
+    visionLabel: "Leadership Vision",
+    vision:
+      "Empowering ambitious organizations to turn emerging technology, clear brand strategy, and modern digital engineering into lasting market authority and measurable global impact.",
+    highlights: [
+      "Strategic Vision & Innovation",
+      "Digital Transformation",
+      "Global Client Partnerships",
+    ],
+  },
+  {
+    id: "pankaj-kandhare",
+    profileLabel: "Technical Profile",
+    name: "Mr. Pankaj Kandhare",
+    role: "Head of Technical Operations",
+    image: "/images/pankaj-kandhare.jpg",
+    bio: "Mr. Pankaj Kandhare leads technical operations at Vionsys, combining deep engineering knowledge with a client-focused perspective to align delivery frameworks with business objectives.",
+    visionLabel: "Expertise & Operations",
+    vision:
+      "Uniting scalable software architecture, agile engineering execution, and technical sales strategy to translate bold ideas into resilient, high-performing digital outcomes.",
+    highlights: [
+      "Technical Operations",
+      "Delivery Architecture",
+      "Agile Execution & QA",
+    ],
+  },
 ];
 
 export function About() {
   const [isVisible, setIsVisible] = useState(false);
+  const [activeLeaderId, setActiveLeaderId] = useState<Leader["id"] | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -77,155 +119,431 @@ export function About() {
     return () => observer.disconnect();
   }, []);
 
+  const toggleLeader = (id: Leader["id"]) => {
+    setActiveLeaderId((prev) => (prev === id ? null : id));
+  };
+
+  const activeLeader = leaders.find((l) => l.id === activeLeaderId) ?? null;
+
   return (
     <section
       id="about"
-      className="relative section-padding overflow-hidden"
+      className="relative z-0 overflow-hidden bg-background"
       aria-labelledby="about-heading"
     >
-      {/* Background */}
-      <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="gradient-orb orb-1" style={{ top: "0", left: "0" }} />
-        <div className="gradient-orb orb-2" style={{ bottom: "0", right: "0" }} />
-        <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+      {/* About Hero Section with Background Image */}
+      <div className="relative flex items-center min-h-[460px] lg:min-h-[530px] pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 overflow-hidden bg-background border-b border-border-faint">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <Image
+            src="/images/about-hero-bg.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-right light:invert light:hue-rotate-180 light:brightness-105 light:contrast-95 light:opacity-85"
+          />
+          <div className="opacity-0 dark:opacity-100 transition-opacity duration-300 absolute inset-0 bg-black/75 md:bg-transparent md:bg-gradient-to-r md:from-black md:from-30% md:via-black/75 md:via-50% md:to-transparent" />
+          <div className="opacity-0 light:opacity-100 transition-opacity duration-300 absolute inset-0 bg-white/80 md:bg-transparent md:bg-gradient-to-r md:from-white md:from-35% md:via-white/80 md:via-55% md:to-transparent" />
+        </div>
+
+        <div className="container-custom relative z-10 w-full">
+          <div
+            className={cn(
+              "max-w-xl lg:max-w-[560px]",
+              "reveal",
+              isVisible ? "visible" : ""
+            )}
+          >
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent dark:bg-[#2a1208]/90 dark:border-[#f3472e]/25 dark:text-[#ef8229] text-xs font-medium mb-5">
+              <span className="h-2 w-2 rounded-full bg-[#f3472e]" aria-hidden="true" />
+              About Vionsys Global
+            </span>
+            <h1
+              id="about-heading"
+              className="font-display font-bold text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] text-foreground mb-5 leading-[1.08] tracking-tight"
+            >
+              <span className="block sm:whitespace-nowrap">Turning Business Vision Into</span>
+              <span className="block bg-gradient-to-r from-[#f3472e] via-[#ef8229] to-[#224fa3] bg-clip-text text-transparent">
+                Brand Value
+              </span>
+            </h1>
+            <p className="text-xs sm:text-[13px] text-foreground-body dark:text-zinc-200/95 leading-[1.65]">
+              We are Vionsys Global a B2B brand strategy and marketing agency that began with a simple but uncomfortable observation: most B2B companies are spending on marketing for brands that buyers have no particular reason to believe in yet. The campaigns run. The budget moves. The results are fine until they are not. We built Vionsys Global to work upstream of that problem. To ask the harder questions first: what does this brand actually stand for, who is it really for, and what would make a buyer choose it before they have compared it to anyone else? When those questions have clear answers, everything the content.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="container-custom relative">
-        {/* Section Header */}
-        <div
-          className={cn(
-            "max-w-3xl mb-16 lg:mb-20",
-            "reveal",
-            isVisible ? "visible" : ""
-          )}
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-6">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-            About Vionsys Global
-          </span>
-          <h2
-            id="about-heading"
-            className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-primary mb-6"
+      {/* Values & Leadership Content */}
+      <div className="relative py-16 sm:py-24 lg:py-28">
+        <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+          <div className="gradient-orb orb-1" style={{ top: "0", left: "0" }} />
+          <div className="gradient-orb orb-2" style={{ bottom: "0", right: "0" }} />
+          <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+        </div>
+
+        <div className="container-custom relative">
+
+          {/* Values Grid */}
+          <div
+            className={cn(
+              "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-20",
+              "reveal",
+              isVisible ? "visible" : ""
+            )}
+            role="list"
+            aria-label="Company values"
           >
-            Building Technology
-            <br />
-            <span className="text-gradient">That Matters</span>
-          </h2>
-          <p className="text-lg text-muted leading-relaxed">
-            Founded in 2009, Vionsys Global has grown from a small team of passionate engineers
-            into a global technology partner trusted by startups and Fortune 500 companies alike.
-            Our mission remains unchanged: deliver exceptional digital solutions that drive real business impact.
-          </p>
-        </div>
+            {values.map((value, index) => (
+              <article
+                key={value.title}
+                className="p-6 bg-surface/90 backdrop-blur-sm border border-border rounded-2xl shadow-sm dark:shadow-none card-hover"
+                role="listitem"
+                style={{ transitionDelay: `${index * 0.1}s` }}
+              >
+                <div className="relative inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent mb-4">
+                  {value.icon}
+                </div>
+                <h3 className="font-display font-semibold text-xl text-primary mb-2">
+                  {value.title}
+                </h3>
+                <p className="text-muted leading-relaxed">
+                  {value.description}
+                </p>
+              </article>
+            ))}
+          </div>
 
-        {/* Values Grid */}
-        <div
-          className={cn(
-            "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-20",
-            "reveal",
-            isVisible ? "visible" : ""
-          )}
-          role="list"
-          aria-label="Company values"
-        >
-          {values.map((value, index) => (
-            <article
-              key={value.title}
-              className="p-6 bg-white/80 backdrop-blur-sm border border-border rounded-2xl card-hover"
-              role="listitem"
-              style={{ transitionDelay: `${index * 0.1}s` }}
-            >
-              <div className="relative inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent mb-4">
-                {value.icon}
-              </div>
-              <h3 className="font-display font-semibold text-xl text-primary mb-2">
-                {value.title}
+          {/* Interactive "From leadership's desk" Section */}
+          <div className={cn("reveal", isVisible ? "visible" : "")}>
+            <div className="text-center mb-10 lg:mb-12 space-y-2">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                Executive Leadership
+              </span>
+              <h3 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground">
+                From leadership&apos;s desk
               </h3>
-              <p className="text-muted leading-relaxed">
-                {value.description}
+              <p className="text-xs sm:text-sm text-muted max-w-xl mx-auto">
+                Select a leader profile below to explore their vision, operational expertise, and role at Vionsys Global.
               </p>
-            </article>
-          ))}
-        </div>
+            </div>
 
-        {/* Team & Stats Section */}
-        <div
-          className={cn(
-            "grid lg:grid-cols-2 gap-12 lg:gap-16 items-start",
-            "reveal",
-            isVisible ? "visible" : ""
-          )}
-        >
-          {/* Leadership Team */}
-          <div>
-            <h3 className="font-display font-bold text-3xl sm:text-4xl text-primary mb-8">
-              Leadership Team
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {teamMembers.map((member, index) => (
-                <div
-                  key={member.name}
-                  className="group relative aspect-square rounded-2xl overflow-hidden bg-primary-light card-hover"
-                  style={{ transitionDelay: `${index * 0.05}s` }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center p-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                      <div className="font-display font-semibold text-white text-lg mb-1">{member.name}</div>
-                      <div className="text-accent text-sm font-medium">{member.role}</div>
-                    </div>
-                    <div className="flex items-center justify-center h-20 w-20 rounded-full bg-primary text-white font-display font-bold text-2xl">
-                      {member.initials}
-                    </div>
-                  </div>
-                </div>
-              ))}
+            <div
+              className={cn(
+                "mx-auto transition-[max-width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                activeLeader ? "max-w-6xl" : "max-w-3xl"
+              )}
+            >
+              <div className="flex flex-col md:flex-row items-stretch">
+                {(() => {
+                  const govind = leaders[0];
+                  const pankaj = leaders[1];
+
+                  const renderLeaderCard = (
+                    leader: Leader,
+                    side: "left" | "right"
+                  ) => {
+                    const isSelected = activeLeaderId === leader.id;
+                    const isCompact =
+                      activeLeaderId !== null && !isSelected;
+
+                    const widthClasses =
+                      activeLeaderId === null
+                        ? side === "left"
+                          ? "md:w-[calc(50%-0.75rem)] md:mr-3"
+                          : "md:w-[calc(50%-0.75rem)] md:ml-3 mt-6 md:mt-0"
+                        : isSelected
+                          ? "md:w-[290px] lg:w-[340px] mt-0"
+                          : "md:w-[88px] lg:w-[104px] mt-5 md:mt-0";
+
+                    const mobileOrderClass =
+                      activeLeaderId === null
+                        ? side === "left"
+                          ? "order-1"
+                          : "order-3"
+                        : isSelected
+                          ? "order-1"
+                          : "order-3";
+
+                    return (
+                      <button
+                        key={leader.id}
+                        type="button"
+                        onClick={() => toggleLeader(leader.id)}
+                        aria-expanded={isSelected}
+                        aria-label={
+                          isSelected
+                            ? `Collapse ${leader.name} profile`
+                            : `Expand ${leader.name}, ${leader.role} profile`
+                        }
+                        className={cn(
+                          "group relative w-full shrink-0 text-left rounded-2xl overflow-hidden border bg-surface transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                          "md:h-[440px] lg:h-[468px] flex flex-col justify-between",
+                          side === "left" ? "md:order-1" : "md:order-3",
+                          mobileOrderClass,
+                          widthClasses,
+                          isSelected
+                            ? "border-[#f3472e]/65 shadow-[0_20px_50px_rgba(243,71,46,0.18)]"
+                            : "border-border hover:border-accent/50 shadow-lg hover:shadow-xl",
+                          isCompact && "md:opacity-80 md:hover:opacity-100"
+                        )}
+                      >
+                        {/* Photo Container */}
+                        <div
+                          className={cn(
+                            "transition-all duration-500",
+                            isCompact ? "p-3 sm:p-4 md:p-2 md:h-full" : "p-3 sm:p-4 pb-0"
+                          )}
+                        >
+                          <div
+                            className={cn(
+                              "relative w-full rounded-xl overflow-hidden bg-surface-muted transition-all duration-700",
+                              isCompact
+                                ? "aspect-[4/4.4] md:aspect-auto md:h-full"
+                                : "aspect-[4/4.4] md:aspect-auto md:h-[340px] lg:h-[365px]"
+                            )}
+                          >
+                            <Image
+                              src={leader.image}
+                              alt={`${leader.name} — ${leader.role}`}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 360px"
+                              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                            />
+
+                            {/* Vertical Overlay Label in Compact Desktop State */}
+                            {isCompact && (
+                              <div
+                                aria-hidden="true"
+                                className="hidden md:flex absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 flex-col items-center justify-between py-4 px-2"
+                              >
+                                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 border border-white/25 text-white backdrop-blur-sm group-hover:bg-accent group-hover:border-accent transition-colors">
+                                  <svg
+                                    className="h-3.5 w-3.5"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2.2}
+                                      d="M12 5v14m-7-7h14"
+                                    />
+                                  </svg>
+                                </span>
+                                <span className="[writing-mode:vertical-rl] rotate-180 font-display font-semibold text-sm tracking-wide text-white whitespace-nowrap">
+                                  {leader.name}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Card Footer (Name, Role & +/- Toggle) */}
+                        <div
+                          className={cn(
+                            "flex items-center justify-between gap-4 px-5 sm:px-6 py-4 transition-all duration-300",
+                            isCompact && "md:hidden"
+                          )}
+                        >
+                          <div className="min-w-0">
+                            <h4 className="font-display font-bold text-lg sm:text-xl text-foreground group-hover:text-accent transition-colors truncate">
+                              {leader.name}
+                            </h4>
+                            <p className="text-sm text-muted mt-0.5 truncate">
+                              {leader.role}
+                            </p>
+                          </div>
+
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300",
+                              isSelected
+                                ? "bg-accent text-accent-contrast shadow-[0_0_20px_rgba(243,71,46,0.35)]"
+                                : "bg-accent-blue/10 text-[#224fa3] dark:bg-white/10 dark:text-white group-hover:bg-accent group-hover:text-accent-contrast"
+                            )}
+                          >
+                            <svg
+                              className="h-4 w-4 transition-transform duration-300"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              {isSelected ? (
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2.2}
+                                  d="M5 12h14"
+                                />
+                              ) : (
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2.2}
+                                  d="M12 5v14m-7-7h14"
+                                />
+                              )}
+                            </svg>
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  };
+
+                  return (
+                    <>
+                      {/* Slot 1: Govind Rathod (Left) */}
+                      {renderLeaderCard(govind, "left")}
+
+                      {/* Slot 2: Dynamic Expanded Info Panel (Expands Right of Govind OR Left of Pankaj) */}
+                      <div
+                        role="region"
+                        aria-live="polite"
+                        aria-label={
+                          activeLeader
+                            ? `${activeLeader.name} detailed profile`
+                            : undefined
+                        }
+                        className={cn(
+                          "order-2 md:order-2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none overflow-hidden",
+                          activeLeader
+                            ? "mt-5 md:mt-0 md:flex-1 md:mx-5 opacity-100 max-h-[820px] md:h-[440px] lg:h-[468px]"
+                            : "max-h-0 md:h-[440px] lg:h-[468px] md:w-0 md:flex-[0_0_0px] opacity-0 pointer-events-none"
+                        )}
+                      >
+                        {activeLeader && (
+                          <div
+                            key={activeLeader.id}
+                            className={cn(
+                              "h-full rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col justify-between shadow-xl md:overflow-y-auto",
+                              activeLeader.id === "govind-rathod"
+                                ? "animate-slide-left"
+                                : "animate-slide-right"
+                            )}
+                          >
+                            <div className="space-y-4">
+                              <div className="flex items-start justify-between gap-4">
+                                <div>
+                                  <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                                    {activeLeader.profileLabel}
+                                  </span>
+                                  <h4 className="mt-1.5 font-display font-bold text-2xl sm:text-3xl text-foreground">
+                                    {activeLeader.name}
+                                  </h4>
+                                  <p className="text-sm sm:text-base font-medium text-[#224fa3] dark:text-[#6b9dff]">
+                                    {activeLeader.role}
+                                  </p>
+                                </div>
+
+                                <div className="flex items-center gap-2 shrink-0">
+                                  {activeLeader.linkedinUrl && (
+                                    <a
+                                      href={activeLeader.linkedinUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      aria-label={`${activeLeader.name} on LinkedIn`}
+                                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-muted text-[#0a66c2] dark:text-[#5ba4f5] hover:border-accent transition-colors"
+                                    >
+                                      <svg
+                                        className="h-4 w-4 fill-current"
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                                      </svg>
+                                    </a>
+                                  )}
+
+                                  <button
+                                    type="button"
+                                    onClick={() => setActiveLeaderId(null)}
+                                    aria-label="Collapse expanded profile"
+                                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-muted text-muted hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                                  >
+                                    <svg
+                                      className="h-4 w-4"
+                                      fill="none"
+                                      viewBox="0 0 24 24"
+                                      stroke="currentColor"
+                                      aria-hidden="true"
+                                    >
+                                      <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2.2}
+                                        d="M5 12h14"
+                                      />
+                                    </svg>
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div className="h-px w-full bg-border" />
+
+                              <p className="text-sm text-foreground-body leading-relaxed">
+                                {activeLeader.bio}
+                              </p>
+
+                              <div className="rounded-xl border border-border-faint bg-surface-muted/70 p-4">
+                                <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent mb-1">
+                                  {activeLeader.visionLabel}
+                                </div>
+                                <p className="text-xs sm:text-sm text-foreground-body leading-relaxed">
+                                  {activeLeader.vision}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="pt-4 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border-faint">
+                              <div className="flex flex-wrap gap-2">
+                                {activeLeader.highlights.map((tag) => (
+                                  <span
+                                    key={tag}
+                                    className="rounded-full border border-border bg-surface-muted px-3 py-1 text-[11px] font-medium text-foreground-body"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+
+                              <span className="text-[11px] font-medium text-muted">
+                                Click active photo or &minus; to close
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Slot 3: Pankaj Kandhare (Right) */}
+                      {renderLeaderCard(pankaj, "right")}
+                    </>
+                  );
+                })()}
+              </div>
             </div>
           </div>
 
-          {/* Key Metrics */}
-          <div className="space-y-6">
-            <h3 className="font-display font-bold text-3xl sm:text-4xl text-primary">
-              Our Impact in Numbers
-            </h3>
-            <div className="grid grid-cols-2 gap-6">
-              {[
-                { value: "98%", label: "Client Retention Rate" },
-                { value: "24/7", label: "Global Support Coverage" },
-                { value: "< 4h", label: "Average Response Time" },
-                { value: "40+", label: "Countries Served" },
-              ].map((metric, index) => (
-                <div
-                  key={metric.label}
-                  className="p-6 bg-white/80 backdrop-blur-sm border border-border rounded-2xl card-hover"
-                  style={{ transitionDelay: `${index * 0.1}s` }}
-                >
-                  <div className="font-display font-bold text-4xl sm:text-5xl text-primary mb-1">
-                    {metric.value}
-                  </div>
-                  <div className="text-muted font-medium">{metric.label}</div>
-                </div>
-              ))}
-            </div>
+          {/* CTA */}
+          <div
+            className={cn(
+              "mt-16 lg:mt-20 text-center",
+              "reveal",
+              isVisible ? "visible" : ""
+            )}
+          >
+            <Link href="/about">
+              <Button variant="secondary" size="lg">
+                Learn More About Us
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Button>
+            </Link>
           </div>
-        </div>
-
-        {/* CTA */}
-        <div
-          className={cn(
-            "mt-16 lg:mt-20 text-center",
-            "reveal",
-            isVisible ? "visible" : ""
-          )}
-        >
-          <Link href="/about">
-            <Button variant="secondary" size="lg">
-              Learn More About Us
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Button>
-          </Link>
         </div>
       </div>
     </section>
