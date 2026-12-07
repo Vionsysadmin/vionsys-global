@@ -92,7 +92,7 @@ function buildEmailBodies(
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #0f172a; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;">
-      <div style="background: linear-gradient(135deg, #6d28d9, #7c3aed); padding: 24px 28px; color: #ffffff;">
+      <div style="background: linear-gradient(135deg, #f3472e, #ef8229 52%, #224fa3); padding: 24px 28px; color: #ffffff;">
         <div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; font-weight: 700;">Vionsys Global &bull; Service Enquiry</div>
         <h1 style="margin: 8px 0 0; font-size: 22px; line-height: 1.3;">New ${safeService} Enquiry</h1>
       </div>
@@ -104,7 +104,7 @@ function buildEmailBodies(
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Email Address</td>
-            <td style="padding: 8px 0;"><a href="mailto:${safeEmail}" style="color: #6d28d9; text-decoration: none;">${safeEmail}</a></td>
+            <td style="padding: 8px 0;"><a href="mailto:${safeEmail}" style="color: #f3472e; text-decoration: none;">${safeEmail}</a></td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Phone Number</td>

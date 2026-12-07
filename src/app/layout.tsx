@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import { getSiteBaseUrl } from "@/lib/blogApi";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground-body font-sans selection:bg-accent selection:text-accent-contrast">
+        <CustomCursor />
         {children}
       </body>
     </html>

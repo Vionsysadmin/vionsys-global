@@ -52,8 +52,8 @@ export default async function ServiceSubpage({
       <Header />
       <main id="main-content" className="flex-1">
         <ServiceDetailPage service={service} />
-        <CTA />
         <ServiceEnquiryForm key={service.slug} defaultService={service.title} />
+        <CTA />
       </main>
       <Footer />
     </>

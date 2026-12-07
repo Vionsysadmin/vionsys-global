@@ -169,7 +169,7 @@ export function ServiceEnquiryForm({
       "focus:outline-none focus:ring-2 focus:border-transparent",
       hasError
         ? "border-red-500/80 dark:border-red-400/80 bg-red-500/[0.04] focus:ring-red-500/60"
-        : "border-border hover:border-purple-400/50 focus:ring-purple-500"
+        : "border-border hover:border-[#ef8229]/50 focus:ring-[#ef8229]"
     );
 
   return (
@@ -183,22 +183,22 @@ export function ServiceEnquiryForm({
       padding="lg"
       className="relative overflow-hidden"
     >
-      {/* Purple Ambient Accent Backdrop */}
+      {/* Orange & Blue Ambient Accent Backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-purple-600/12 dark:bg-purple-600/20 blur-3xl" />
-        <div className="absolute -bottom-24 right-1/5 h-96 w-96 rounded-full bg-fuchsia-500/10 dark:bg-purple-700/15 blur-3xl" />
+        <div className="absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[#f3472e]/10 dark:bg-[#f3472e]/18 blur-3xl" />
+        <div className="absolute -bottom-24 right-1/5 h-96 w-96 rounded-full bg-[#224fa3]/12 dark:bg-[#224fa3]/22 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Editorial Intro Column */}
           <RevealBlock className="lg:col-span-5 space-y-6" delayMs={40}>
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-700 dark:text-purple-300 text-xs font-bold uppercase tracking-[0.18em]">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#f3472e]/12 via-[#ef8229]/10 to-[#224fa3]/12 border border-[#ef8229]/35 text-[#d94814] dark:text-[#ef8229] text-xs font-bold uppercase tracking-[0.18em]">
               <span
-                className="h-2 w-2 rounded-full bg-purple-500 animate-pulse"
+                className="h-2 w-2 rounded-full bg-[#f3472e] animate-pulse"
                 aria-hidden="true"
               />
               <span>Project Enquiry</span>
@@ -209,7 +209,7 @@ export function ServiceEnquiryForm({
               className="ny7-h2 !text-3xl sm:!text-4xl lg:!text-[44px] leading-[1.08]"
             >
               Let&apos;s Discuss Your{" "}
-              <span className="bg-gradient-to-r from-[#7c3aed] via-[#9333ea] to-[#c084fc] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#f3472e] via-[#ef8229] to-[#224fa3] bg-clip-text text-transparent">
                 Project
               </span>
             </h2>
@@ -244,11 +244,11 @@ export function ServiceEnquiryForm({
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="flex items-start gap-3.5 rounded-2xl border border-border/80 bg-surface/75 p-4 transition-all duration-300 hover:border-purple-500/40"
+                  className="flex items-start gap-3.5 rounded-2xl border border-border/80 bg-surface/75 p-4 transition-all duration-300 hover:border-[#ef8229]/45"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-purple-500/12 text-purple-600 dark:text-purple-300 border border-purple-500/25"
+                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f3472e]/15 via-[#ef8229]/12 to-[#224fa3]/18 text-[#f3472e] dark:text-[#ef8229] border border-[#ef8229]/30"
                   >
                     <svg
                       className="h-4 w-4"
@@ -279,10 +279,10 @@ export function ServiceEnquiryForm({
 
           {/* Right Form Card */}
           <RevealBlock className="lg:col-span-7" delayMs={140}>
-            <div className="rounded-3xl border border-slate-200/90 dark:border-purple-500/25 bg-surface/95 backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-xl dark:shadow-[0_24px_70px_rgba(124,58,237,0.14)]">
+            <div className="rounded-3xl border border-slate-200/90 dark:border-[#ef8229]/25 bg-surface/95 backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-xl dark:shadow-[0_24px_70px_rgba(243,71,46,0.10),0_12px_40px_rgba(34,79,163,0.12)]">
               {submitStatus === "success" ? (
                 <div className="py-10 text-center space-y-5" role="status">
-                  <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-300">
+                  <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#f3472e]/15 to-[#224fa3]/20 border border-[#ef8229]/35 text-[#f3472e] dark:text-[#ef8229]">
                     <svg
                       className="h-8 w-8"
                       fill="none"
@@ -308,7 +308,7 @@ export function ServiceEnquiryForm({
                         {values.fullName}
                       </span>
                       . Your{" "}
-                      <span className="font-semibold text-purple-600 dark:text-purple-300">
+                      <span className="font-semibold bg-gradient-to-r from-[#f3472e] via-[#ef8229] to-[#224fa3] bg-clip-text text-transparent">
                         {values.service}
                       </span>{" "}
                       enquiry has been sent to our team. We&apos;ll reply to{" "}
@@ -320,7 +320,7 @@ export function ServiceEnquiryForm({
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-purple-500/40 bg-purple-500/10 px-6 py-3 text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 hover:bg-purple-600 hover:text-white transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#ef8229]/40 bg-gradient-to-r from-[#f3472e]/10 to-[#224fa3]/10 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#d94814] dark:text-[#ef8229] hover:from-[#f3472e] hover:via-[#ef8229] hover:to-[#224fa3] hover:text-white hover:border-transparent transition-all cursor-pointer"
                     >
                       Send Another Enquiry
                     </button>
@@ -378,7 +378,7 @@ export function ServiceEnquiryForm({
                         className="block text-xs font-bold uppercase tracking-[0.14em] text-foreground mb-2"
                       >
                         Full Name{" "}
-                        <span className="text-purple-600 dark:text-purple-400" aria-hidden="true">
+                        <span className="text-[#f3472e] dark:text-[#ef8229]" aria-hidden="true">
                           *
                         </span>
                       </label>
@@ -418,7 +418,7 @@ export function ServiceEnquiryForm({
                         className="block text-xs font-bold uppercase tracking-[0.14em] text-foreground mb-2"
                       >
                         Email Address{" "}
-                        <span className="text-purple-600 dark:text-purple-400" aria-hidden="true">
+                        <span className="text-[#f3472e] dark:text-[#ef8229]" aria-hidden="true">
                           *
                         </span>
                       </label>
@@ -457,7 +457,7 @@ export function ServiceEnquiryForm({
                         className="block text-xs font-bold uppercase tracking-[0.14em] text-foreground mb-2"
                       >
                         Phone Number{" "}
-                        <span className="text-purple-600 dark:text-purple-400" aria-hidden="true">
+                        <span className="text-[#f3472e] dark:text-[#ef8229]" aria-hidden="true">
                           *
                         </span>
                       </label>
@@ -535,7 +535,7 @@ export function ServiceEnquiryForm({
                       className="block text-xs font-bold uppercase tracking-[0.14em] text-foreground mb-2"
                     >
                       Service Interested In{" "}
-                      <span className="text-purple-600 dark:text-purple-400" aria-hidden="true">
+                      <span className="text-[#f3472e] dark:text-[#ef8229]" aria-hidden="true">
                         *
                       </span>
                     </label>
@@ -577,7 +577,7 @@ export function ServiceEnquiryForm({
                         className="block text-xs font-bold uppercase tracking-[0.14em] text-foreground"
                       >
                         Message{" "}
-                        <span className="text-purple-600 dark:text-purple-400" aria-hidden="true">
+                        <span className="text-[#f3472e] dark:text-[#ef8229]" aria-hidden="true">
                           *
                         </span>
                       </label>
@@ -622,8 +622,8 @@ export function ServiceEnquiryForm({
                     disabled={isSubmitting}
                     className={cn(
                       "w-full inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 cursor-pointer",
-                      "bg-gradient-to-r from-[#7c3aed] via-[#9333ea] to-[#6d28d9] shadow-[0_10px_30px_rgba(124,58,237,0.35)]",
-                      "hover:brightness-110 hover:shadow-[0_14px_38px_rgba(147,51,234,0.45)] active:scale-[0.99]",
+                      "bg-gradient-to-r from-[#f3472e] via-[#ef8229] to-[#224fa3] shadow-[0_10px_30px_rgba(243,71,46,0.30)]",
+                      "hover:brightness-110 hover:shadow-[0_14px_38px_rgba(34,79,163,0.40)] active:scale-[0.99]",
                       "disabled:opacity-65 disabled:cursor-not-allowed"
                     )}
                   >
@@ -676,7 +676,7 @@ export function ServiceEnquiryForm({
                     Protected against spam &bull; Or reach us directly at{" "}
                     <Link
                       href="mailto:info@vionsysglobal.com"
-                      className="text-purple-600 dark:text-purple-400 hover:underline font-medium"
+                      className="text-[#f3472e] dark:text-[#ef8229] hover:text-[#224fa3] dark:hover:text-[#60a5fa] hover:underline font-medium transition-colors"
                     >
                       info@vionsysglobal.com
                     </Link>
