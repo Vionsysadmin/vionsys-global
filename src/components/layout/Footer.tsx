@@ -281,7 +281,7 @@ export function Footer() {
           {/* Quick Links Column */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground mb-5">
-              Menu
+              Menu  
             </h4>
             <ul className="space-y-3 text-xs tracking-wider uppercase font-semibold text-muted">
               <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
