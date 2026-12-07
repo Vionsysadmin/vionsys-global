@@ -282,7 +282,7 @@ export function Footer() {
   };
 
   const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault(); 
     const trimmed = newsletterEmail.trim();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setSubscribeError("Please enter a valid email address.");
