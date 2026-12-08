@@ -26,7 +26,7 @@ export function BlogCard({ blog, index = 0 }: BlogCardProps) {
 
   return (
     <RevealBlock delayMs={(index % 6) * 70} className="h-full">
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm dark:shadow-none transition-all duration-300 hover:-translate-y-1.5 hover:border-[#f3472e]/50 hover:shadow-xl dark:hover:shadow-[0_14px_40px_rgba(243,71,46,0.16)]">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm dark:shadow-none transition-all duration-300 hover:-translate-y-1.5 hover:border-[#f3472e]/50 hover:shadow-[0_14px_40px_rgba(243,71,46,0.18)] dark:hover:shadow-[0_14px_40px_rgba(243,71,46,0.16)]">
         {/* Image Container */}
         <Link
           href={`/blog/${blog.slug}`}

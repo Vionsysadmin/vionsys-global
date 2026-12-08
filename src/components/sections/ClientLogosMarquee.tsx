@@ -112,7 +112,7 @@ function MarqueeRow({
             "transition-all duration-300 ease-out cursor-pointer outline-none",
             "hover:scale-[1.06] focus-visible:scale-[1.06]",
             "hover:border-[#ef8229]/75 focus-visible:border-[#ef8229]",
-            "hover:shadow-[0_10px_30px_rgba(243,71,46,0.18)] dark:hover:shadow-[0_0_32px_rgba(239,130,41,0.38)]"
+            "hover:shadow-[0_0_32px_rgba(243,71,46,0.28)] dark:hover:shadow-[0_0_32px_rgba(239,130,41,0.38)]"
           )}
         >
           {/* Subtle glowing ring highlight on hover */}

@@ -26,7 +26,7 @@ export function FeaturedBlog({ blog }: FeaturedBlogProps) {
 
   return (
     <RevealBlock className="mb-14 lg:mb-16" delayMs={60}>
-      <article className="group relative overflow-hidden rounded-3xl border border-border bg-surface shadow-lg dark:shadow-none transition-all duration-500 hover:border-[#f3472e]/50 hover:shadow-2xl dark:hover:shadow-[0_20px_60px_rgba(243,71,46,0.16)]">
+      <article className="group relative overflow-hidden rounded-3xl border border-border bg-surface shadow-lg dark:shadow-none transition-all duration-500 hover:border-[#f3472e]/50 hover:shadow-[0_20px_60px_rgba(243,71,46,0.18)] dark:hover:shadow-[0_20px_60px_rgba(243,71,46,0.16)]">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Featured Image */}
           <Link

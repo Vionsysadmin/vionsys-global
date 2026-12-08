@@ -72,8 +72,8 @@
   --grid-line: rgba(15, 23, 42, 0.05);
   --header-bg: rgba(255, 255, 255, 0.92);
   --pill-bg: rgba(255, 255, 255, 0.88);
-  --card-overlay-mid: rgba(255, 255, 255, 0.65);
-  --card-overlay-end: rgba(255, 255, 255, 0.96);
+  --card-overlay-mid: rgba(255, 255, 255, 0.36);
+  --card-overlay-end: rgba(255, 255, 255, 0.92);
   --orb-cyan: rgba(239, 130, 41, 0.14);
   --orb-blue: rgba(34, 79, 163, 0.12);
   --scrollbar-track: #f1f5f9;

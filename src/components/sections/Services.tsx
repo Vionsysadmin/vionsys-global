@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 
 interface ServiceItem {
-  letter: string;
+  letter: "A" | "B" | "C" | "D" | "E";
   title: string;
   description: string;
   href: string;
@@ -70,7 +70,7 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
           <radialGradient id="fiberGlow" cx="50%" cy="0%" r="90%">
             <stop offset="0%" stopColor="#ef8229" stopOpacity="0.28" />
             <stop offset="60%" stopColor="#224fa3" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="100%" stopColor="var(--surface)" stopOpacity="0" />
           </radialGradient>
           <filter id="cyanBlur" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3" result="blur" />
@@ -148,7 +148,7 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
           <linearGradient id="circuitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#f3472e" stopOpacity="0.22" />
             <stop offset="60%" stopColor="#224fa3" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="100%" stopColor="var(--surface)" stopOpacity="0" />
           </linearGradient>
           <filter id="circuitGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="2.5" result="blur" />
@@ -184,7 +184,7 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
           { cx: 210, cy: 200 },
         ].map((via, idx) => (
           <g key={idx}>
-            <circle cx={via.cx} cy={via.cy} r="4" fill="#000000" stroke="#ef8229" strokeWidth="1.2" />
+            <circle cx={via.cx} cy={via.cy} r="4" fill="var(--surface)" stroke="#ef8229" strokeWidth="1.2" />
             <circle cx={via.cx} cy={via.cy} r="2" fill="#f3472e" filter="url(#circuitGlow)" />
           </g>
         ))}
@@ -205,7 +205,7 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
           <radialGradient id="netGlow" cx="80%" cy="30%" r="80%">
             <stop offset="0%" stopColor="#ef8229" stopOpacity="0.24" />
             <stop offset="60%" stopColor="#224fa3" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="100%" stopColor="var(--surface)" stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="400" height="340" fill="url(#netGlow)" />
@@ -254,7 +254,7 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
           <radialGradient id="shieldGlow" cx="70%" cy="40%" r="75%">
             <stop offset="0%" stopColor="#f3472e" stopOpacity="0.22" />
             <stop offset="60%" stopColor="#224fa3" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="100%" stopColor="var(--surface)" stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="400" height="340" fill="url(#shieldGlow)" />
@@ -273,7 +273,7 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="210" cy="170" r="3.5" fill="#ffffff" />
+        <circle cx="210" cy="170" r="3.5" fill="var(--foreground)" />
       </svg>
     );
   }
@@ -291,7 +291,7 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
           <radialGradient id="prismGlow" cx="65%" cy="35%" r="75%">
             <stop offset="0%" stopColor="#ef8229" stopOpacity="0.25" />
             <stop offset="50%" stopColor="#224fa3" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="100%" stopColor="var(--surface)" stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="400" height="340" fill="url(#prismGlow)" />
@@ -321,7 +321,7 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
         <radialGradient id="apertureGlow" cx="70%" cy="35%" r="75%">
           <stop offset="0%" stopColor="#f3472e" stopOpacity="0.25" />
           <stop offset="60%" stopColor="#224fa3" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          <stop offset="100%" stopColor="var(--surface)" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width="400" height="340" fill="url(#apertureGlow)" />
@@ -337,6 +337,127 @@ function CardBackgroundGraphic({ type }: { type: ServiceItem["svgType"] }) {
       </g>
     </svg>
   );
+}
+
+function ServiceCardIcon({ letter }: { letter: ServiceItem["letter"] }) {
+  switch (letter) {
+    case "A":
+      // Web Design: Responsive desktop & mobile screen layout
+      return (
+        <svg
+          viewBox="0 0 28 28"
+          className="h-6 w-6 sm:h-7 sm:w-7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4.5" width="17.5" height="13.5" rx="2.2" />
+          <path d="M3 8.5h17.5" />
+          <path d="M6.5 12h6" strokeOpacity="0.5" />
+          <path d="M6.5 14.8h4" strokeOpacity="0.4" />
+          <path d="M8.5 18v3.5M6 21.5h5.5" />
+          <rect
+            x="16.5"
+            y="10.5"
+            width="8.5"
+            height="13.5"
+            rx="1.8"
+            fill="var(--surface)"
+            stroke="var(--accent)"
+          />
+          <path d="M19.75 21.25h2" stroke="var(--accent)" />
+        </svg>
+      );
+
+    case "B":
+      // Digital Marketing: Megaphone & campaign analytics signal
+      return (
+        <svg
+          viewBox="0 0 28 28"
+          className="h-6 w-6 sm:h-7 sm:w-7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12.5v3a2 2 0 0 0 2 2h2.2l6.8 3.8V6.7L9.2 10.5H7a2 2 0 0 0-2 2Z" />
+          <path d="M8.2 17.5 9.6 22a1.4 1.4 0 0 0 1.35 1h1.1a1.2 1.2 0 0 0 1.15-1.55L12.3 18.7" />
+          <path d="M19 10.2a4.6 4.6 0 0 1 0 7.6" stroke="var(--accent)" />
+          <path d="M22 7.5a8.2 8.2 0 0 1 0 13" stroke="var(--accent)" strokeOpacity="0.7" />
+          <circle cx="19.5" cy="14" r="1.1" fill="var(--accent)" stroke="none" />
+        </svg>
+      );
+
+    case "C":
+      // Website Development: Laptop & code brackets
+      return (
+        <svg
+          viewBox="0 0 28 28"
+          className="h-6 w-6 sm:h-7 sm:w-7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="4" y="5.5" width="20" height="13.5" rx="2" />
+          <path d="M2.5 22h23" />
+          <path d="M10.5 19h7" strokeOpacity="0.5" />
+          <path d="m10.5 10.2-2.5 2 2.5 2" stroke="var(--accent)" />
+          <path d="m17.5 10.2 2.5 2-2.5 2" stroke="var(--accent)" />
+          <path d="m15 9.4-2 5.6" stroke="var(--accent)" />
+        </svg>
+      );
+
+    case "D":
+      // Branding & Visual Identity: Creative palette & vector identity mark
+      return (
+        <svg
+          viewBox="0 0 28 28"
+          className="h-6 w-6 sm:h-7 sm:w-7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M14 4C8.48 4 4 8.25 4 13.5c0 4.6 3.35 8.15 7.45 8.48 1.28.1 2.05-.72 2.05-1.68 0-.65-.22-1.15-.22-1.72 0-.96.76-1.68 1.72-1.68h2.05c3.52 0 6.95-2.65 6.95-6.2C24 6.72 19.52 4 14 4Z" />
+          <circle cx="9.2" cy="11.5" r="1.2" fill="currentColor" stroke="none" opacity="0.7" />
+          <circle cx="13.2" cy="8.5" r="1.2" fill="var(--accent)" stroke="none" />
+          <circle cx="17.8" cy="9.6" r="1.2" fill="currentColor" stroke="none" opacity="0.7" />
+          <circle cx="18.8" cy="13.6" r="1.4" stroke="var(--accent)" />
+        </svg>
+      );
+
+    case "E":
+      // Search Engine Optimization (SEO): Search & ranking analytics
+      return (
+        <svg
+          viewBox="0 0 28 28"
+          className="h-6 w-6 sm:h-7 sm:w-7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="7.2" />
+          <path d="m17.4 17.4 5.8 5.8" />
+          <path d="M8.5 14.5v-2.2" stroke="var(--accent)" />
+          <path d="M12 14.5v-4.2" stroke="var(--accent)" />
+          <path d="M15.5 14.5V8.8" stroke="var(--accent)" />
+          <path d="m8.2 10.5 3.6-2.5 3.7.8" stroke="var(--accent)" strokeOpacity="0.65" />
+        </svg>
+      );
+  }
 }
 
 export function Services() {
@@ -367,11 +488,9 @@ export function Services() {
           <Link
             key={service.letter}
             href={service.href}
-            className="group min-h-[300px] sm:min-h-[340px] flex flex-col justify-between rounded-2xl p-7 sm:p-8 relative overflow-hidden bg-surface border border-border transition-all duration-500 hover:border-accent/50 hover:shadow-[0_0_35px_rgba(243,71,46,0.16)] dark:hover:shadow-[0_0_35px_rgba(239,130,41,0.18)] hover:-translate-y-1 block shadow-sm dark:shadow-none"
+            className="group min-h-[300px] sm:min-h-[340px] flex flex-col justify-between rounded-2xl p-7 sm:p-8 relative overflow-hidden bg-surface border border-border transition-all duration-500 hover:border-accent/50 hover:shadow-[0_0_35px_rgba(243,71,46,0.22)] dark:hover:shadow-[0_0_35px_rgba(239,130,41,0.18)] hover:-translate-y-1 block shadow-sm dark:shadow-none"
           >
-            <div className="light:brightness-95 light:contrast-110">
-              <CardBackgroundGraphic type={service.svgType} />
-            </div>
+            <CardBackgroundGraphic type={service.svgType} />
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -379,10 +498,13 @@ export function Services() {
                   "linear-gradient(to bottom, transparent, var(--card-overlay-mid), var(--card-overlay-end))",
               }}
             />
-            <div className="relative z-10">
+            <div className="relative z-10 flex items-start justify-between gap-4">
               <span className="text-4xl sm:text-5xl font-light text-foreground/90 tracking-normal font-sans">
                 {service.letter}
               </span>
+              <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl border border-border-subtle/80 bg-surface-muted/60 text-foreground/85 transition-all duration-500 group-hover:border-accent/45 group-hover:bg-accent/10 group-hover:scale-105">
+                <ServiceCardIcon letter={service.letter} />
+              </div>
             </div>
             <div className="relative z-10 pt-16 sm:pt-20">
               <h3 className="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-accent mb-3">

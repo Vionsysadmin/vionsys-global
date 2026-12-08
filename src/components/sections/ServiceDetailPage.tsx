@@ -249,7 +249,7 @@ export function ServiceDetailPage({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {service.capabilities.map((cap, idx) => (
               <RevealBlock key={cap.title} delayMs={idx * 75} className="h-full">
-                <article className="group h-full rounded-2xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-lg dark:hover:shadow-[0_14px_38px_rgba(239,130,41,0.14)]">
+                <article className="group h-full rounded-2xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_14px_38px_rgba(243,71,46,0.16)] dark:hover:shadow-[0_14px_38px_rgba(239,130,41,0.14)]">
                   <div className="flex items-center justify-between mb-5">
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 border border-accent/25 text-accent font-mono text-xs font-bold transition-transform duration-300 group-hover:scale-110">
                       0{idx + 1}
@@ -293,7 +293,7 @@ export function ServiceDetailPage({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {service.process.map((step, idx) => (
               <RevealBlock key={step.step} delayMs={idx * 90} className="h-full">
-                <div className="group relative h-full rounded-2xl border border-border bg-surface p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:shadow-lg dark:hover:shadow-[0_12px_32px_rgba(243,71,46,0.12)]">
+                <div className="group relative h-full rounded-2xl border border-border bg-surface p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:shadow-[0_12px_32px_rgba(243,71,46,0.15)] dark:hover:shadow-[0_12px_32px_rgba(243,71,46,0.12)]">
                   <div>
                     <span className="inline-block font-display font-extrabold text-3xl text-gradient transition-transform duration-300 group-hover:scale-105">
                       {step.step}
@@ -423,7 +423,7 @@ export function ServiceDetailPage({
                 >
                   <Link
                     href={`/services/${item.slug}`}
-                    className="group block h-full rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-md"
+                    className="group block h-full rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_12px_32px_rgba(243,71,46,0.14)] dark:hover:shadow-[0_12px_32px_rgba(239,130,41,0.14)]"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-xs font-bold uppercase tracking-widest text-accent">

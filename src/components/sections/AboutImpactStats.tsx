@@ -245,7 +245,7 @@ export function AboutImpactStats() {
             {STAT_CARDS.map((card, index) => (
               <div
                 key={card.id}
-                className="group relative rounded-3xl bg-[#f4f4f6] dark:bg-[#111217] border border-slate-200/75 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#f3472e]/35 hover:shadow-lg dark:hover:border-[#ef8229]/45 dark:hover:shadow-[0_12px_36px_rgba(243,71,46,0.12)]"
+                className="group relative rounded-3xl bg-[#f4f4f6] dark:bg-[#111217] border border-slate-200/75 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#f3472e]/45 hover:shadow-[0_12px_36px_rgba(243,71,46,0.15)] dark:hover:border-[#ef8229]/45 dark:hover:shadow-[0_12px_36px_rgba(243,71,46,0.12)]"
               >
                 <div className="flex items-center gap-5">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#f3472e]/10 text-[#f3472e] border border-[#f3472e]/15 dark:bg-[#ef8229]/15 dark:text-[#ef8229] dark:border-[#ef8229]/25 transition-transform duration-300 group-hover:scale-105">
