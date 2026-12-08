@@ -5,101 +5,68 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { FooterCertifications } from "@/components/layout/FooterCertifications";
 
-function CountryFlag({ id }: { id: "usa" | "uk" | "india" | "uae" }) {
-  const cls = "w-6 h-4 rounded-[3px] shrink-0 overflow-hidden ring-1 ring-black/15 dark:ring-white/15";
-  switch (id) {
-    case "usa":
-      return (
-        <svg viewBox="0 0 24 16" className={cls} aria-hidden="true">
-          <rect width="24" height="16" fill="#FFFFFF" />
-          <rect y="0" width="24" height="1.23" fill="#B22234" />
-          <rect y="2.46" width="24" height="1.23" fill="#B22234" />
-          <rect y="4.92" width="24" height="1.23" fill="#B22234" />
-          <rect y="7.38" width="24" height="1.23" fill="#B22234" />
-          <rect y="9.84" width="24" height="1.23" fill="#B22234" />
-          <rect y="12.3" width="24" height="1.23" fill="#B22234" />
-          <rect y="14.77" width="24" height="1.23" fill="#B22234" />
-          <rect width="10.5" height="8.61" fill="#3C3B6E" />
-          <g fill="#FFFFFF">
-            <circle cx="2" cy="1.7" r="0.45" />
-            <circle cx="4.2" cy="1.7" r="0.45" />
-            <circle cx="6.4" cy="1.7" r="0.45" />
-            <circle cx="8.6" cy="1.7" r="0.45" />
-            <circle cx="3.1" cy="3.4" r="0.45" />
-            <circle cx="5.3" cy="3.4" r="0.45" />
-            <circle cx="7.5" cy="3.4" r="0.45" />
-            <circle cx="2" cy="5.1" r="0.45" />
-            <circle cx="4.2" cy="5.1" r="0.45" />
-            <circle cx="6.4" cy="5.1" r="0.45" />
-            <circle cx="8.6" cy="5.1" r="0.45" />
-            <circle cx="3.1" cy="6.8" r="0.45" />
-            <circle cx="5.3" cy="6.8" r="0.45" />
-            <circle cx="7.5" cy="6.8" r="0.45" />
-          </g>
-        </svg>
-      );
-    case "uk":
-      return (
-        <svg viewBox="0 0 24 16" className={cls} aria-hidden="true">
-          <rect width="24" height="16" fill="#012169" />
-          <path d="M0 0 L24 16 M24 0 L0 16" stroke="#FFFFFF" strokeWidth="3.2" />
-          <path d="M0 0 L24 16 M24 0 L0 16" stroke="#C8102E" strokeWidth="1.6" />
-          <path d="M12 0 V16 M0 8 H24" stroke="#FFFFFF" strokeWidth="5" />
-          <path d="M12 0 V16 M0 8 H24" stroke="#C8102E" strokeWidth="3" />
-        </svg>
-      );
-    case "india":
-      return (
-        <svg viewBox="0 0 24 16" className={cls} aria-hidden="true">
-          <rect width="24" height="5.33" fill="#FF9933" />
-          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
-          <rect y="10.67" width="24" height="5.33" fill="#138808" />
-          <circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" strokeWidth="0.65" />
-          <circle cx="12" cy="8" r="0.45" fill="#000080" />
-        </svg>
-      );
-    case "uae":
-      return (
-        <svg viewBox="0 0 24 16" className={cls} aria-hidden="true">
-          <rect x="6" y="0" width="18" height="5.33" fill="#00732F" />
-          <rect x="6" y="5.33" width="18" height="5.34" fill="#FFFFFF" />
-          <rect x="6" y="10.67" width="18" height="5.33" fill="#000000" />
-          <rect x="0" y="0" width="6" height="16" fill="#FF0000" />
-        </svg>
-      );
-  }
-}
-
 function SocialIcon({ icon }: { icon: "linkedin" | "instagram" | "facebook" | "x" }) {
   switch (icon) {
     case "linkedin":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="4" />
-          <path d="M8 11v5" />
-          <path d="M8 8v.01" />
-          <path d="M12 16v-5" />
-          <path d="M16 16v-3a2 2 0 0 0-4 0" />
+        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#0A66C2" />
+          <path
+            d="M7.6 10.2h2.1v6.9H7.6v-6.9Zm1.05-3.4a1.22 1.22 0 1 1 0 2.44 1.22 1.22 0 0 1 0-2.44ZM11.2 10.2h2v.95h.03c.28-.53.96-1.1 1.98-1.1 2.12 0 2.51 1.4 2.51 3.21v3.84h-2.09v-3.4c0-.81-.02-1.86-1.13-1.86-1.13 0-1.31.88-1.31 1.8v3.46h-2.09v-6.9Z"
+            fill="#FFFFFF"
+          />
         </svg>
       );
     case "instagram":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerIgGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#FD5949" />
+              <stop offset="35%" stopColor="#D6249F" />
+              <stop offset="70%" stopColor="#285AEB" />
+              <stop offset="100%" stopColor="#FCAF45" />
+            </linearGradient>
+            <radialGradient id="footerIgWarm" cx="25%" cy="100%" r="105%">
+              <stop offset="0%" stopColor="#FFDC80" />
+              <stop offset="28%" stopColor="#F56040" />
+              <stop offset="60%" stopColor="#C13584" />
+              <stop offset="100%" stopColor="#405DE6" />
+            </radialGradient>
+          </defs>
+          <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#footerIgWarm)" />
+          <rect
+            x="6.2"
+            y="6.2"
+            width="11.6"
+            height="11.6"
+            rx="3.4"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="1.65"
+          />
+          <circle cx="12" cy="12" r="2.7" fill="none" stroke="#FFFFFF" strokeWidth="1.65" />
+          <circle cx="15.3" cy="8.7" r="0.95" fill="#FFFFFF" />
         </svg>
       );
     case "facebook":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#1877F2" />
+          <path
+            d="M15.12 13.43l.44-2.88h-2.76V8.68c0-.79.39-1.56 1.63-1.56h1.26V4.67s-1.14-.2-2.24-.2c-2.29 0-3.78 1.38-3.78 3.89v2.19H7.1v2.88h2.57v6.95a10.2 10.2 0 0 0 3.13 0v-6.95h2.32Z"
+            fill="#FFFFFF"
+          />
         </svg>
       );
     case "x":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#000000" stroke="rgba(255,255,255,0.22)" strokeWidth="0.8" />
+          <path
+            d="M16.18 6.4h1.95l-4.26 4.87 5.01 6.63h-3.92l-3.07-4.02-3.51 4.02H6.42l4.55-5.2L6.16 6.4h4.02l2.78 3.67L16.18 6.4Zm-.68 10.33h1.08L9.53 7.51H8.37l7.13 9.22Z"
+            fill="#FFFFFF"
+          />
         </svg>
       );
   }
@@ -153,7 +120,7 @@ export function Footer() {
 
     const waves = [
       {
-        baseY: 0.78,
+        baseY: 0.62,
         amp: 14,
         freq: 0.0045,
         speed: 0.9,
@@ -164,7 +131,7 @@ export function Footer() {
         hoverBoost: 36,
       },
       {
-        baseY: 0.83,
+        baseY: 0.74,
         amp: 11,
         freq: 0.0062,
         speed: 1.35,
@@ -175,7 +142,7 @@ export function Footer() {
         hoverBoost: 46,
       },
       {
-        baseY: 0.88,
+        baseY: 0.86,
         amp: 8,
         freq: 0.0085,
         speed: 1.85,
@@ -282,7 +249,7 @@ export function Footer() {
   };
 
   const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault(); 
+    e.preventDefault();
     const trimmed = newsletterEmail.trim();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setSubscribeError("Please enter a valid email address.");
@@ -313,13 +280,6 @@ export function Footer() {
     { label: "Branding & Identity", href: "/services/branding" },
     { label: "Search Optimization (SEO)", href: "/services/seo" },
   ];
-
-  const globalPresence = [
-    { id: "usa", label: "USA · North Carolina" },
-    { id: "uk", label: "UK · London" },
-    { id: "india", label: "India · Pune" },
-    { id: "uae", label: "UAE · Dubai" },
-  ] as const;
 
   const legalLinks = [
     { label: "Privacy Policy", href: "/privacy-policy" },
@@ -362,10 +322,10 @@ export function Footer() {
         className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-85 group-hover/footer:opacity-100 transition-opacity duration-500"
       />
 
-      <div className="container-ny7 pt-16 sm:pt-20 pb-8 relative z-10">
-        {/* Balanced 5-Column Top Row: Brand+Social, Company, Services, Get in Touch, Global Presence */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_0.75fr_0.95fr_1.1fr_1.15fr] gap-8 xl:gap-10 mb-12 items-start">
-          {/* Column 1: Brand Identity + Tagline + Circular Social Icons */}
+      <div className="container-ny7 pt-16 sm:pt-20 pb-12 sm:pb-14 relative z-10">
+        {/* Balanced 4-Column Top Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.45fr_0.85fr_1.05fr_1.15fr] gap-8 xl:gap-12 items-start pb-10">
+          {/* Column 1: Brand Identity + Tagline + Original Circular Social Logos */}
           <div className="space-y-5 md:col-span-2 lg:col-span-1">
             <Link href="/" className="group inline-flex items-center">
               <BrandLogo size="footer" />
@@ -380,7 +340,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-surface/50 text-muted hover:border-accent/60 hover:text-accent hover:bg-surface-hover transition-all duration-200"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-surface/60 hover:border-accent/60 hover:scale-105 hover:bg-surface-hover transition-all duration-200"
                   aria-label={s.name}
                   title={s.name}
                 >
@@ -435,8 +395,8 @@ export function Footer() {
                 <div className="min-w-0">
                   <p className="font-medium text-foreground">Email Us</p>
                   <a href="mailto:info@vionsysglobal.com" className="text-muted-subtle hover:text-accent transition-colors block truncate">info@vionsysglobal.com</a>
-                  <a href="mailto:sales@vionsysglobal.com" className="text-muted-subtle hover:text-accent transition-colors block mt-0.5 truncate">sales@vionsysglobal.com</a>
-                  <a href="mailto:careers@vionsysglobal.com" className="text-muted-subtle hover:text-accent transition-colors block mt-0.5 truncate">careers@vionsysglobal.com</a>
+                  {/* <a href="mailto:sales@vionsysglobal.com" className="text-muted-subtle hover:text-accent transition-colors block mt-0.5 truncate">sales@vionsysglobal.com</a>
+                  <a href="mailto:careers@vionsysglobal.com" className="text-muted-subtle hover:text-accent transition-colors block mt-0.5 truncate">careers@vionsysglobal.com</a> */}
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
@@ -448,51 +408,15 @@ export function Footer() {
                   <a href="tel:+919223001982" className="text-muted-subtle hover:text-accent transition-colors block">+91 9223001982 (India HQ)</a>
                   <a href="tel:+12125550198" className="text-muted-subtle hover:text-accent transition-colors block">+1 (212) 555-0198 (USA)</a>
                   <a href="tel:+442079460123" className="text-muted-subtle hover:text-accent transition-colors block">+44 20 7946 0123 (UK)</a>
-                  <a href="tel:+97145550198" className="text-muted-subtle hover:text-accent transition-colors block">+971 4 555 0198 (UAE)</a>
+                  {/* <a href="tel:+97145550198" className="text-muted-subtle hover:text-accent transition-colors block">+971 4 555 0198 (UAE)</a> */}
                 </div>
               </div>
             </div>
           </div>
-
-          {/* Column 5: Global Presence (Flags + Location Pin + Region Name Only) */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground mb-1">Global Presence</h4>
-            <div className="space-y-2.5">
-              {globalPresence.map((location) => (
-                <div
-                  key={location.id}
-                  className="flex items-center gap-3 rounded-xl border border-border-subtle bg-surface/45 px-3.5 py-2.5 transition-colors duration-200 hover:border-accent/40 hover:bg-surface-hover/60"
-                >
-                  <CountryFlag id={location.id} />
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-4 w-4 shrink-0 text-[#4f8cff]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  <span className="text-sm font-medium text-foreground-body whitespace-nowrap">
-                    {location.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Certifications & Partnerships Full-Width Band */}
-        <div className="pt-10 border-t border-border-subtle mb-12">
-          <FooterCertifications />
         </div>
 
         {/* Newsletter Section - Full Width */}
-        <div className="mb-16 p-6 sm:p-8 bg-surface-muted/50 border border-border-subtle rounded-2xl">
+        {/* <div className="mb-16 p-6 sm:p-8 bg-surface-muted/50 border border-border-subtle rounded-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 lg:gap-10 items-center">
             <div className="space-y-2">
               <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground mb-1">Stay Informed</h4>
@@ -548,28 +472,33 @@ export function Footer() {
               )}
             </div>
           </div>
-        </div>
+        </div> */}
 
-        {/* Legal & Copyright */}
-        <div className="pt-8 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-subtle">
-          <p className="text-foreground/60">© {new Date().getFullYear()} VIONSYS GLOBAL. ALL RIGHTS RESERVED.</p>
-          <div className="flex flex-wrap gap-6 uppercase tracking-wider text-[11px]">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="hover:text-foreground transition-colors duration-200 text-muted-subtle"
-              >
-                {link.label}
-              </Link>
-            ))}
+        {/* Merged Bottom Wave Band: Certifications & Partnerships + Legal & Copyright */}
+        <div className="pt-6 border-t border-border-subtle space-y-6">
+          {/* <FooterCertifications /> */}
+
+          {/* Legal & Copyright */}
+          <div className="pt-6 border-t border-border-subtle/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-subtle">
+            <p className="text-foreground/75">© {new Date().getFullYear()} VIONSYS GLOBAL. ALL RIGHTS RESERVED.</p>
+            <div className="flex flex-wrap gap-6 uppercase tracking-wider text-[11px]">
+              {legalLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="hover:text-foreground transition-colors duration-200 text-muted-subtle"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Monumental Full-Width Display Wordmark (UNION style) - PRESERVED EXACTLY */}
+        {/* Monumental Full-Width Display Wordmark wrapper kept hidden when empty so canvas wave aligns with bottom section */}
         <div
           ref={wordmarkRef}
-          className="mt-10 sm:mt-14 pt-2 select-none overflow-hidden"
+          className="hidden select-none overflow-hidden"
           aria-label="Vionsys Global"
         >
           <svg
@@ -600,7 +529,7 @@ export function Footer() {
                 letterSpacing: "0.02em",
               }}
             >
-              VIONSYS GLOBAL
+              {/* VIONSYS GLOBAL */}
             </text>
             {/* Hover Orange Wave Gradient Wordmark */}
             <text
@@ -619,7 +548,7 @@ export function Footer() {
                 filter: "drop-shadow(0 0 24px rgba(243, 71, 46, 0.38))",
               }}
             >
-              VIONSYS GLOBAL
+              {/* VIONSYS GLOBAL */}
             </text>
           </svg>
         </div>
