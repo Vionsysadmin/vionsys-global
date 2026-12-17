@@ -95,21 +95,21 @@ const SERVICES_LIST: ServiceDetail[] = [
     ],
     fallbackVariant: "seo",
   },
-  {
-    id: "photography",
-    letter: "F",
-    title: "Professional Photography",
-    shortTitle: "Photography",
-    href: "/contact",
-    description:
-      "High-impact corporate, commercial, and executive portrait imagery produced to elevate your digital presence and storytelling.",
-    deliverables: [
-      "Executive & Team Portraiture",
-      "Commercial & Product Visuals",
-      "Brand Editorial Art Direction",
-    ],
-    fallbackVariant: "photography",
-  },
+  // {
+  //   id: "photography",
+  //   letter: "F",
+  //   title: "Professional Photography",
+  //   shortTitle: "Photography",
+  //   href: "/contact",
+  //   description:
+  //     "High-impact corporate, commercial, and executive portrait imagery produced to elevate your digital presence and storytelling.",
+  //   deliverables: [
+  //     "Executive & Team Portraiture",
+  //     "Commercial & Product Visuals",
+  //     "Brand Editorial Art Direction",
+  //   ],
+  //   fallbackVariant: "photography",
+  // },
 ];
 
 function ServiceBackdropArt({
