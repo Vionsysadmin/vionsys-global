@@ -183,6 +183,7 @@ export async function POST(request: Request) {
     );
   }
 
+
   // Anti-spam honeypot field must remain empty
   if (sanitizeSingleLine(body.website, 200).length > 0) {
     return NextResponse.json(
@@ -234,7 +235,16 @@ export async function POST(request: Request) {
   const cfEnv = await resolveCloudflareEnv();
 
   const recipientEmail =
-    getEnvValue(cfEnv, "ENQUIRY_TO_EMAIL") || "info@vionsysglobal.com";
+    getEnvValue(cfEnv, "ENQUIRY_TO_EMAIL") || "govindrathod@vionsys.com";
+  const rawCcEnv =
+    process.env.ENQUIRY_CC_EMAIL ??
+    (typeof cfEnv.ENQUIRY_CC_EMAIL === "string"
+      ? cfEnv.ENQUIRY_CC_EMAIL
+      : undefined);
+  const ccEmails = (rawCcEnv !== undefined ? rawCcEnv : "pankajkandhare@vionsys.com")
+    .split(",")
+    .map((addr) => addr.trim())
+    .filter(Boolean);
   const submittedAtIso = new Date().toISOString();
   const { subject, text, html } = buildEmailBodies(
     validation.data,
@@ -257,17 +267,17 @@ export async function POST(request: Request) {
   const smtpPassRaw = getEnvValue(cfEnv, "SMTP_PASS");
   const smtpPass =
     smtpPassRaw &&
-    smtpPassRaw !== "your-smtp-app-password" &&
-    smtpPassRaw !== "your-email-account-password"
+      smtpPassRaw !== "your-smtp-app-password" &&
+      smtpPassRaw !== "your-email-account-password"
       ? smtpPassRaw
       : undefined;
   const smtpFrom =
-    getEnvValue(cfEnv, "SMTP_FROM") || smtpUser || recipientEmail;
+    getEnvValue(cfEnv, "SMTP_FROM") || smtpUser || "info@vionsysglobal.com";
 
   const resendApiKey = getEnvValue(cfEnv, "RESEND_API_KEY");
   const resendFrom =
     getEnvValue(cfEnv, "RESEND_FROM") ||
-    `Vionsys Global <${recipientEmail}>`;
+    `Vionsys Global <${smtpFrom}>`;
 
   try {
     if (smtpHost && smtpUser && smtpPass) {
@@ -278,6 +288,9 @@ export async function POST(request: Request) {
         connectionTimeout: 10_000,
         greetingTimeout: 10_000,
         socketTimeout: 15_000,
+        tls: {
+          servername: smtpHost,
+        },
         auth: {
           user: smtpUser,
           pass: smtpPass,
@@ -287,6 +300,7 @@ export async function POST(request: Request) {
       await transporter.sendMail({
         from: `"Vionsys Global Website" <${smtpFrom}>`,
         to: recipientEmail,
+        ...(ccEmails.length > 0 ? { cc: ccEmails } : {}),
         replyTo: `"${validation.data.fullName}" <${validation.data.email}>`,
         subject,
         text,
@@ -309,6 +323,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           from: resendFrom,
           to: [recipientEmail],
+          ...(ccEmails.length > 0 ? { cc: ccEmails } : {}),
           reply_to: validation.data.email,
           subject,
           text,
@@ -346,12 +361,24 @@ export async function POST(request: Request) {
       { status: 503 }
     );
   } catch (error) {
-    console.error("[service-enquiry] Email transport failure:", error);
+    const errObj = error as { code?: string; responseCode?: number; message?: string };
+    console.error("[service-enquiry] Email transport failure:", {
+      code: errObj?.code,
+      responseCode: errObj?.responseCode,
+      message: errObj?.message || String(error),
+    });
     return NextResponse.json(
       {
         success: false,
         error:
           "We encountered an error delivering your message. Please try again shortly or email info@vionsysglobal.com directly.",
+        ...(process.env.NODE_ENV === "development"
+          ? {
+            debugError: [errObj?.code, errObj?.responseCode, errObj?.message]
+              .filter(Boolean)
+              .join(" | "),
+          }
+          : {}),
       },
       { status: 502 }
     );

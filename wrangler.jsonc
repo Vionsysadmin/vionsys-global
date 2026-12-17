@@ -19,7 +19,8 @@
   ],
   "vars": {
     "CMS_API_URL": "https://swapnil-cms-vionsys.vercel.app",
-    "ENQUIRY_TO_EMAIL": "info@vionsysglobal.com",
+    "ENQUIRY_CC_EMAIL": "abc@abc.com",
+    "ENQUIRY_TO_EMAIL": "amolborse@vionsys.com",
     "NEXT_PUBLIC_CMS_API_URL": "https://swapnil-cms-vionsys.vercel.app",
     "NEXT_PUBLIC_SITE_URL": "https://vionsysglobal.com",
     "SMTP_HOST": "mail.vionsysglobal.com",
