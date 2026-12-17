@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Vionsys Global",
   },
   description:
-    "Vionsys Global is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
+    "Vionsys Global is a premier website design and digital strategy agency with over 7 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
   keywords: [
     "website design agency",
     "Vionsys Global",

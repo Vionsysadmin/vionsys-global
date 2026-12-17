@@ -59,7 +59,7 @@ export const SERVICE_SUBPAGES: Record<ServiceSlug, ServiceSubpageData> = {
       "Bespoke, responsive website design by Vionsys Global—combining strategic UX architecture, editorial visual craft, and conversion optimization.",
     heroDescription:
       "We design sleek, responsive websites that clarify your value proposition within seconds, elevate brand credibility, and guide high-intent buyers smoothly toward action.",
-    image: "/images/services/web-design.jpg",
+    image: "/images/services/webdesign.png",
     stats: [
       { value: "< 1.2s", label: "Target First Paint" },
       { value: "100%", label: "Responsive Across Screens" },
@@ -164,7 +164,7 @@ export const SERVICE_SUBPAGES: Record<ServiceSlug, ServiceSubpageData> = {
       "Data-driven B2B digital marketing by Vionsys Global—paid acquisition, account-based campaigns, social distribution, and pipeline attribution.",
     heroDescription:
       "We help B2B and growth-stage brands attract, nurture, and convert qualified pipeline through integrated paid media, content distribution, and conversion optimization.",
-    image: "/images/services/dm1.jpg",
+    image: "/images/services/digital- marketing.png",
     stats: [
       { value: "3x", label: "Pipeline Focus" },
       { value: "85%", label: "Client Retention" },
@@ -269,7 +269,7 @@ export const SERVICE_SUBPAGES: Record<ServiceSlug, ServiceSubpageData> = {
       "Modern Next.js, React, and full-stack website development by Vionsys Global—built for speed, security, SEO architecture, and reliability.",
     heroDescription:
       "We engineer modern, resilient web applications and marketing platforms with clean codebases, sub-second navigation, enterprise security, and seamless CMS workflows.",
-    image: "/images/services/webd1.jpg",
+    image: "/images/services/website development.png",
     stats: [
       { value: "99.9%", label: "Uptime Reliability" },
       { value: "Next.js", label: "Modern React Stack" },
@@ -479,7 +479,7 @@ export const SERVICE_SUBPAGES: Record<ServiceSlug, ServiceSubpageData> = {
       "Technical SEO, organic content strategy, and AI search visibility by Vionsys Global—built to earn compounding qualified traffic.",
     heroDescription:
       "We combine rock-solid technical architecture, intent-driven content strategy, and structured authority signals so your brand gets chosen in traditional and AI-assisted search.",
-    visualType: "seo",
+    image: "/images/services/Search Engine Optimization (SEO).png",
     stats: [
       { value: "Top 3", label: "High-Intent Focus" },
       { value: "Schema", label: "AI & Rich Search Ready" },

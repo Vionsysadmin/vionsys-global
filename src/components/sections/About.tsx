@@ -135,8 +135,8 @@ export function About() {
       <div className="relative flex items-center min-h-[460px] lg:min-h-[530px] pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 overflow-hidden bg-background border-b border-border-faint">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <Image
-            src="/images/about-hero-bg.jpg"
-            alt=""
+            src="/images/about-hero-bg1.jpg"
+            alt="aboutus"
             fill
             priority
             sizes="100vw"

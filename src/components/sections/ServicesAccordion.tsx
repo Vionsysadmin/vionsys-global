@@ -32,7 +32,7 @@ const SERVICES_LIST: ServiceDetail[] = [
       "Responsive Next.js & Modern Web",
       "Conversion-Centered Landing Systems",
     ],
-    image: "/images/services/web-design.jpg",
+    image: "/images/services/webdesign.png",
   },
   {
     id: "digital-marketing",
@@ -47,7 +47,7 @@ const SERVICES_LIST: ServiceDetail[] = [
       "Multi-Channel Campaign Strategy",
       "Pipeline & ROI Attribution",
     ],
-    image: "/images/services/dm1.jpg",
+    image: "/images/services/digital- marketing.png",
   },
   {
     id: "website-development",
@@ -62,7 +62,7 @@ const SERVICES_LIST: ServiceDetail[] = [
       "Core Web Vitals Speed Tuning",
       "24/7 Monitoring & Backups",
     ],
-    image: "/images/services/webd1.jpg",
+    image: "/images/services/website development.png",
   },
   {
     id: "branding",
@@ -91,6 +91,7 @@ const SERVICES_LIST: ServiceDetail[] = [
       "Technical SEO & Schema Audits",
       "High-Intent Content Strategy",
       "AI & Organic Search Visibility",
+
     ],
     fallbackVariant: "seo",
   },
@@ -320,12 +321,12 @@ export function ServicesAccordion() {
               {/* Readability Scrims */}
               <div
                 aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute inset-0 transition-opacity duration-500",
-                  isActive
-                    ? "bg-gradient-to-t from-black/95 via-black/45 to-black/15"
-                    : "bg-gradient-to-t from-black/90 via-black/35 to-black/20"
-                )}
+                className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+                style={{
+                  background: isActive
+                    ? "linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.78) 28%, rgba(0, 0, 0, 0.35) 58%, rgba(0, 0, 0, 0.04) 85%, transparent 100%)"
+                    : "linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.68) 28%, rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.04) 85%, transparent 100%)",
+                }}
               />
 
               {/* Top Letter Indicator */}
@@ -458,7 +459,10 @@ export function ServicesAccordion() {
 
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background: "linear-gradient(to top, #000000 0%, rgba(0,0,0,0.7) 60%, transparent 100%)",
+                }}
               />
 
               <div className="relative z-10 flex items-center justify-between">
