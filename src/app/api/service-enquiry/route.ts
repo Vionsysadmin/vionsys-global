@@ -1,10 +1,35 @@
 import { NextResponse } from "next/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import nodemailer from "nodemailer";
 import {
   sanitizeSingleLine,
   validateEnquiryPayload,
   type EnquiryFormValues,
 } from "@/lib/enquiryValidation";
+
+type RuntimeEnvMap = Record<string, unknown>;
+
+async function resolveCloudflareEnv(): Promise<RuntimeEnvMap> {
+  try {
+    const { env } = await getCloudflareContext({ async: true });
+    return (env as unknown as RuntimeEnvMap) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function getEnvValue(cfEnv: RuntimeEnvMap, key: string): string | undefined {
+  const processVal = process.env[key]?.trim();
+  if (processVal) {
+    return processVal;
+  }
+  const cfVal = cfEnv[key];
+  if (typeof cfVal === "string") {
+    const trimmed = cfVal.trim();
+    return trimmed || undefined;
+  }
+  return undefined;
+}
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -206,30 +231,42 @@ export async function POST(request: Request) {
     );
   }
 
+  const cfEnv = await resolveCloudflareEnv();
+
   const recipientEmail =
-    process.env.ENQUIRY_TO_EMAIL?.trim() || "info@vionsysglobal.com";
+    getEnvValue(cfEnv, "ENQUIRY_TO_EMAIL") || "info@vionsysglobal.com";
   const submittedAtIso = new Date().toISOString();
   const { subject, text, html } = buildEmailBodies(
     validation.data,
     submittedAtIso
   );
 
-  const smtpHostRaw = process.env.SMTP_HOST?.trim();
+  const smtpHostRaw = getEnvValue(cfEnv, "SMTP_HOST");
   const smtpHost =
     smtpHostRaw && smtpHostRaw !== "smtp.example.com" ? smtpHostRaw : undefined;
-  const smtpPort = Number(process.env.SMTP_PORT || "587");
-  const smtpSecure =
-    process.env.SMTP_SECURE === "true" || smtpPort === 465;
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPassRaw = process.env.SMTP_PASS;
+  const smtpSecureRaw = getEnvValue(cfEnv, "SMTP_SECURE");
+  const parsedPort = Number(getEnvValue(cfEnv, "SMTP_PORT") || "");
+  const smtpPort =
+    Number.isInteger(parsedPort) && parsedPort > 0
+      ? parsedPort
+      : smtpSecureRaw === "true"
+        ? 465
+        : 587;
+  const smtpSecure = smtpSecureRaw === "true" || smtpPort === 465;
+  const smtpUser = getEnvValue(cfEnv, "SMTP_USER");
+  const smtpPassRaw = getEnvValue(cfEnv, "SMTP_PASS");
   const smtpPass =
-    smtpPassRaw && smtpPassRaw !== "your-smtp-app-password" ? smtpPassRaw : undefined;
+    smtpPassRaw &&
+    smtpPassRaw !== "your-smtp-app-password" &&
+    smtpPassRaw !== "your-email-account-password"
+      ? smtpPassRaw
+      : undefined;
   const smtpFrom =
-    process.env.SMTP_FROM?.trim() || smtpUser || recipientEmail;
+    getEnvValue(cfEnv, "SMTP_FROM") || smtpUser || recipientEmail;
 
-  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const resendApiKey = getEnvValue(cfEnv, "RESEND_API_KEY");
   const resendFrom =
-    process.env.RESEND_FROM?.trim() ||
+    getEnvValue(cfEnv, "RESEND_FROM") ||
     `Vionsys Global <${recipientEmail}>`;
 
   try {
@@ -238,6 +275,9 @@ export async function POST(request: Request) {
         host: smtpHost,
         port: smtpPort,
         secure: smtpSecure,
+        connectionTimeout: 10_000,
+        greetingTimeout: 10_000,
+        socketTimeout: 15_000,
         auth: {
           user: smtpUser,
           pass: smtpPass,

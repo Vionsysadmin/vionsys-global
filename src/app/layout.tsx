@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Vionsys Global",
     title: "Vionsys Global | Website Design Agency for Bold Brands & Digital Growth",
     description:
-      "Vionsys Global is a premier website design and digital strategy agency with over 20 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
+      "Vionsys Global is a premier website design and digital strategy agency with over 07 years of experience. We create powerful, SEO-optimized websites and branding solutions that drive real business results.",
   },
 };
 

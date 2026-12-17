@@ -21,7 +21,12 @@
     "CMS_API_URL": "https://swapnil-cms-vionsys.vercel.app",
     "ENQUIRY_TO_EMAIL": "info@vionsysglobal.com",
     "NEXT_PUBLIC_CMS_API_URL": "https://swapnil-cms-vionsys.vercel.app",
-    "NEXT_PUBLIC_SITE_URL": "https://vionsysglobal.com"
+    "NEXT_PUBLIC_SITE_URL": "https://vionsysglobal.com",
+    "SMTP_HOST": "mail.vionsysglobal.com",
+    "SMTP_PORT": "465",
+    "SMTP_SECURE": "true",
+    "SMTP_USER": "info@vionsysglobal.com",
+    "SMTP_FROM": "info@vionsysglobal.com"
   },
   "observability": {
     "enabled": true,

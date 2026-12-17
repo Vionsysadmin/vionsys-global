@@ -138,7 +138,7 @@ export function Hero() {
           {/* Floating Trust Pills */}
           <div className="pt-10 grid grid-cols-2 md:grid-cols-3 gap-3 max-w-3xl mx-auto text-center">
             {[
-              { title: "20+ Years", desc: "Digital Experience" },
+              { title: "07+ Years", desc: "Digital Experience" },
               { title: "100%", desc: "Client Satisfaction" },
               { title: "VIONSYS", desc: "Global Reach" },
             ].map((item, idx) => (
