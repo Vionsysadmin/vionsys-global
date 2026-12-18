@@ -210,17 +210,17 @@ export function AboutImpactStats() {
         >
           {/* Editorial Photo Card */}
           <div className="lg:col-span-5">
-            <div className="group relative min-h-[340px] sm:min-h-[400px] lg:h-full rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 shadow-md">
+            <div className="group relative aspect-[4/5] lg:aspect-auto lg:min-h-[500px] lg:h-full w-full rounded-3xl overflow-hidden bg-[#090808] border border-slate-200/80 dark:border-white/10 shadow-md">
               <Image
-                src="/images/approach-editorial.jpg"
-                alt="Creative brand strategists collaborating optimistically in studio"
+                src="/images/approach-editorial1.png"
+                alt="Strategy, Creativity, Growth — Vionsys digital services overview"
                 fill
                 sizes="(max-width: 1024px) 100vw, 460px"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(9,8,8,0.85)_100%)]"
               />
 
               {/* Subtle Editorial Spark Accent */}
