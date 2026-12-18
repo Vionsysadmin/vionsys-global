@@ -1,6 +1,9 @@
+import net from "node:net";
+import tls from "node:tls";
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import nodemailer from "nodemailer";
+import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import {
   sanitizeSingleLine,
   validateEnquiryPayload,
@@ -281,6 +284,60 @@ export async function POST(request: Request) {
 
   try {
     if (smtpHost && smtpUser && smtpPass) {
+      // Connect by hostname directly so Cloudflare Workers outbound sockets do not receive a bare IP from Nodemailer DNS pre-resolution.
+      const createHostnameSocket: SMTPTransport.Options["getSocket"] = (
+        _opts,
+        callback
+      ) => {
+        let settled = false;
+        const done = (
+          err: Error | null,
+          socketOptions?: { connection: net.Socket; secured: boolean }
+        ) => {
+          if (settled) return;
+          settled = true;
+          callback(err, socketOptions ?? {});
+        };
+
+        const onConnectError = (err: Error) => {
+          clearTimeout(connectTimer);
+          done(err);
+        };
+
+        const socket = smtpSecure
+          ? tls.connect(
+              {
+                host: smtpHost,
+                port: smtpPort,
+                servername: smtpHost,
+              },
+              () => {
+                clearTimeout(connectTimer);
+                socket.removeListener("error", onConnectError);
+                done(null, { connection: socket, secured: true });
+              }
+            )
+          : net.connect(
+              {
+                host: smtpHost,
+                port: smtpPort,
+              },
+              () => {
+                clearTimeout(connectTimer);
+                socket.removeListener("error", onConnectError);
+                done(null, { connection: socket, secured: false });
+              }
+            );
+
+        const connectTimer = setTimeout(() => {
+          const timeoutErr = new Error("SMTP socket connection timed out");
+          socket.destroy(timeoutErr);
+          done(timeoutErr);
+        }, 10_000);
+
+        socket.once("error", onConnectError);
+      };
+
       const transporter = nodemailer.createTransport({
         host: smtpHost,
         port: smtpPort,
@@ -291,6 +348,7 @@ export async function POST(request: Request) {
         tls: {
           servername: smtpHost,
         },
+        getSocket: createHostnameSocket,
         auth: {
           user: smtpUser,
           pass: smtpPass,

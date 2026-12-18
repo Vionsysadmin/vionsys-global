@@ -482,6 +482,45 @@ body {
   animation: gloss-orb-drift 10s ease-in-out infinite;
 }
 
+@keyframes vionsys-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vionsys-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes vionsys-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-vionsys-orbit-cw {
+  animation: vionsys-orbit-cw 1.8s linear infinite;
+}
+
+.animate-vionsys-orbit-ccw {
+  animation: vionsys-orbit-ccw 2.6s linear infinite;
+}
+
+.animate-vionsys-progress-slide {
+  animation: vionsys-progress-slide 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* Rich CMS Blog Prose Styling */
 .blog-prose {
   color: var(--foreground-body);
@@ -753,7 +792,10 @@ body {
   .animate-marquee-rtl,
   .animate-marquee-ltr,
   .animate-float-subtle,
-  .animate-gloss-drift {
+  .animate-gloss-drift,
+  .animate-vionsys-orbit-cw,
+  .animate-vionsys-orbit-ccw,
+  .animate-vionsys-progress-slide {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
