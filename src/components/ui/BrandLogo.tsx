@@ -20,7 +20,7 @@ export function BrandLogo({
   return (
     <>
       <Image
-        src="/images/vionsys-logo-dark.webp"
+        src="/images/vionsys-logo.webp"
         alt="Vionsys Digital"
         width={384}
         height={125}
