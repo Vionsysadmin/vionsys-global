@@ -70,10 +70,10 @@ export function ClientsShowcase() {
           <span>VIONSYS CASE STUDIES</span>
         </div>
         <h2 className="ny7-h2">
-          Trusted by Visionary Brands Worldwide
+          Real Projects. Meaningful Results.
         </h2>
         <p className="ny7-body text-sm sm:text-base">
-          Transformation proven through measurable outcomes — explore how Vionsys engineers growth across industries.
+          Explore how our digital solutions help businesses strengthen their brands and achieve measurable growth.
         </p>
       </div>
 

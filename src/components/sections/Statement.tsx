@@ -20,12 +20,12 @@ export function Statement() {
         </div>
 
         <h2 className="ny7-h2 text-balance">
-          VIONSYS Leading Web Design &amp; Digital Marketing{" "}
-          <span className="text-accent">All in One Place.</span>
+          Building Better Digital Experiences Through{" "}
+          <span className="text-accent">Design and Strategy.</span>
         </h2>
 
         <p className="ny7-body text-balance max-w-2xl mx-auto">
-          A leader in the web design industry, we combine cutting-edge graphic design, strategic branding, and powerful e-commerce services to help businesses grow. We build websites that are as functional as they are visually stunning.
+          Vionsys Global brings web design, graphic design, strategic branding and e-commerce solutions together to help businesses build a stronger digital presence. We create visually engaging, user-friendly websites that combine thoughtful design with functionality, helping brands connect with their audience and create better digital experiences.
         </p>
 
         <div className="pt-2">

@@ -20,18 +20,15 @@ export function AgencyStory() {
           </div>
 
           <h2 className="ny7-h2 leading-tight">
-            Proven Web & Marketing Strategies Across Diverse Sectors
+            Good Design. Smart Strategy. Stronger Brands.
           </h2>
 
           <div className="space-y-4 text-base sm:text-lg text-foreground-body leading-relaxed">
             <p>
-              Vionsys Global exists for that moment. <strong className="text-foreground">Vionsys Digital</strong> is a premier website design agency, delivering impactful digital solutions that drive real results.
-            </p>
-            <p>
-              A leader in the web design industry, we combine cutting-edge graphic design, strategic branding, and powerful e-commerce services to help businesses grow.
+              Vionsys Global brings creative thinking and digital expertise together to help businesses build a stronger online presence. As a web design and digital marketing agency, we combine custom website design, graphic design, strategic branding and e-commerce solutions to create digital experiences that support business growth.
             </p>
             <p className="text-sm sm:text-base text-muted">
-              Need the best website designer to elevate your brand? We blend market research, internet marketing services, and creative insight to future-proof your online presence. Powered by VIONSYS, we work with clients across the entire U.S. and globally, building websites that are as functional as they are visually stunning.
+              Every project starts with understanding your brand, audience and business goals. Through market research, thoughtful design and strategic digital marketing, we build websites that look distinctive, perform seamlessly and help businesses stand out across the USA and global markets.
             </p>
           </div>
 
@@ -56,19 +53,19 @@ export function AgencyStory() {
               </div>
 
               <h3 className="text-2xl font-bold text-foreground tracking-tight">
-                Design for Growth, Engineered to Dominate.
+                Where Creative Vision Meets Digital Excellence.
               </h3>
 
               <p className="text-sm text-muted leading-relaxed">
-                Operating with global standards, our VIONSYS team works at the intersection of creative brilliance and measurable business return.
+                Great digital experiences take more than good design. They need the right strategy, technology and attention to detail. Our team brings these elements together to create distinctive websites, build stronger brand identities and deliver digital experiences that move businesses forward.
               </p>
 
               <div className="space-y-3 pt-2">
                 {[
-                  "Over Two Decades of Digital Excellence",
+                  "07+ Years of Digital Experience",
                   "Wix Studio & Modern Web Certified",
-                  "Global Technology & Digital Marketing Leader",
-                  "Rapid 3-Day Project Response Window",
+                  "Global Design & Digital Marketing Expertise",
+                  "3-Day Project Response Window",
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-3 text-xs sm:text-sm text-foreground-body">
                     <svg className="h-4 w-4 text-accent shrink-0" fill="currentColor" viewBox="0 0 20 20">

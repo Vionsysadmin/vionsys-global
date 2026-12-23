@@ -57,10 +57,10 @@ export function Industries() {
             <span>SPECIALIZED SECTORS</span>
           </div>
           <h2 className="ny7-h2">
-            Industry-Specific Expertise, Results-Driven Strategy
+            Tailored Digital Strategies for Every Industry
           </h2>
           <p className="ny7-body text-sm sm:text-base">
-            We understand the nuances and compliance standards of distinct industries, creating tailored web architectures that outperform the competition.
+            Every industry has its own challenges and expectations. Our tailored digital strategies and industry-focused solutions help businesses build stronger online experiences and stay ahead in their markets.
           </p>
         </div>
 
@@ -82,16 +82,12 @@ export function Industries() {
             className="bg-surface border border-border hover:border-accent/50 rounded-2xl p-7 transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1 shadow-sm dark:shadow-none"
           >
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
-                  {ind.tag}
-                </span>
-                <div className="h-1.5 w-1.5 rounded-full bg-foreground/20 group-hover:bg-accent transition-colors" />
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <h3 className="text-xl font-bold text-foreground tracking-wide uppercase group-hover:text-accent transition-colors">
+                  {ind.name}
+                </h3>
+                <div className="h-1.5 w-1.5 rounded-full bg-foreground/20 group-hover:bg-accent transition-colors shrink-0" />
               </div>
-
-              <h3 className="text-xl font-bold text-foreground mb-3 tracking-wide uppercase group-hover:text-accent transition-colors">
-                {ind.name}
-              </h3>
 
               <p className="text-xs sm:text-sm text-muted leading-relaxed mb-6">
                 {ind.desc}

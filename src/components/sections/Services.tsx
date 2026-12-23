@@ -15,35 +15,35 @@ const services: ServiceItem[] = [
   {
     letter: "A",
     title: "WEB DESIGN",
-    description: "We create sleek, responsive websites that reflect your brand and drive results.",
+    description: "Sleek, responsive websites that reflect your brand and enhance user experience.",
     href: "/services/web-design",
     svgType: "fiber",
   },
   {
     letter: "B",
     title: "DIGITAL MARKETING",
-    description: "We help you attract and convert customers through targeted online strategies.",
+    description: "Targeted strategies that attract the right audience and drive conversions.",
     href: "/services/digital-marketing",
     svgType: "network",
   },
   {
     letter: "C",
     title: "WEBSITE DEVELOPMENT",
-    description: "We engineer fast, scalable web applications with clean architecture and ongoing care.",
+    description: "Fast, scalable websites built for performance and reliability.",
     href: "/services/website-development",
     svgType: "shield",
   },
   {
     letter: "D",
     title: "BRANDING & VISUAL IDENTITY",
-    description: "We design logos and visuals that make your brand memorable and consistent.",
+    description: "Distinctive logos and visuals that make your brand recognizable.",
     href: "/services/branding",
     svgType: "geometry",
   },
   {
     letter: "E",
     title: "SEARCH ENGINE OPTIMIZATION (SEO)",
-    description: "We optimize your website to rank higher and get found on search engines.",
+    description: "SEO strategies that improve rankings and make your business easier to find.",
     href: "/services/seo",
     svgType: "circuit",
   },
@@ -476,10 +476,10 @@ export function Services() {
           <span>OUR CORE SERVICES</span>
         </div>
         <h2 className="ny7-h2">
-          Creative & Technical Services Built for Real Growth
+          Creative and Digital Solutions That Help Brands Grow
         </h2>
         <p className="ny7-body">
-          From bespoke web design to full-funnel digital marketing, we engineer digital experiences that convert visitors into loyal clients.
+          From custom website design and strategic branding to SEO and digital marketing, we bring the right expertise together to strengthen your online presence, reach the right audience and support meaningful business growth.
         </p>
       </div>
 

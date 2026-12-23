@@ -33,7 +33,7 @@ const values: Value[] = [
       </svg>
     ),
     title: "Innovation First",
-    description: "We continuously explore emerging technologies to deliver solutions that keep our clients ahead of the curve.",
+    description: "Staying curious about emerging technologies and new ideas to create smarter digital solutions that move businesses forward.",
   },
   {
     icon: (
@@ -42,7 +42,7 @@ const values: Value[] = [
       </svg>
     ),
     title: "Quality Obsessed",
-    description: "Every line of code, every design decision, and every deployment goes through rigorous quality assurance.",
+    description: "Every design, strategy and digital solution is shaped by attention to detail, consistency and a commitment to quality.",
   },
   {
     icon: (
@@ -51,7 +51,7 @@ const values: Value[] = [
       </svg>
     ),
     title: "People Centric",
-    description: "We invest in our team's growth and well-being, knowing that exceptional people create exceptional outcomes.",
+    description: "Strong relationships and continuous learning drive our team to create meaningful experiences and better outcomes.",
   },
   {
     icon: (
@@ -60,7 +60,7 @@ const values: Value[] = [
       </svg>
     ),
     title: "Integrity Always",
-    description: "Transparent communication, honest pricing, and ethical practices form the foundation of every relationship.",
+    description: "Honest communication, transparent processes and ethical practices guide every client relationship.",
   },
 ];
 
@@ -72,10 +72,10 @@ const leaders: Leader[] = [
     role: "Founder & CEO",
     image: "/images/govind-rathod.jpg",
     linkedinUrl: "https://www.linkedin.com/company/vionsys-marketing-solutions/",
-    bio: "As the visionary leader behind Vionsys IT Solutions India Pvt. Ltd., Mr. Govind Rathod guides the company's growth through an unwavering dedication to innovation, emerging technologies, and client-centered digital solutions.",
+    bio: "Leading Vionsys IT Solutions India Pvt. Ltd., Mr. Govind Rathod shapes the company's strategic direction, with a focus on emerging technologies, business innovation and long-term client value. His approach to leadership brings technology and business strategy together to create opportunities for growth and meaningful transformation.",
     visionLabel: "Leadership Vision",
     vision:
-      "Empowering ambitious organizations to turn emerging technology, clear brand strategy, and modern digital engineering into lasting market authority and measurable global impact.",
+      "To help ambitious organizations build lasting market relevance through strategic brand development, emerging technologies and digital innovation, creating a stronger foundation for sustainable growth and global impact.",
     highlights: [
       "Strategic Vision & Innovation",
       "Digital Transformation",
@@ -88,10 +88,10 @@ const leaders: Leader[] = [
     name: "Mr. Pankaj Kandhare",
     role: "Head of Technical Operations",
     image: "/images/pankaj-kandhare.jpg",
-    bio: "Mr. Pankaj Kandhare leads technical operations at Vionsys, combining deep engineering knowledge with a client-focused perspective to align delivery frameworks with business objectives.",
+    bio: "At the forefront of technical operations at Vionsys, Mr. Pankaj Kandhare brings together engineering expertise and business understanding to align technology solutions with client needs and business goals. His focus lies in strengthening technical delivery, refining execution and building solutions that can scale with evolving business requirements.",
     visionLabel: "Expertise & Operations",
     vision:
-      "Uniting scalable software architecture, agile engineering execution, and technical sales strategy to translate bold ideas into resilient, high-performing digital outcomes.",
+      "Combining software architecture, engineering execution and technical sales to turn complex requirements into reliable, scalable digital solutions.",
     highlights: [
       "Technical Operations",
       "Delivery Architecture",
@@ -167,9 +167,14 @@ export function About() {
                 Brand Value
               </span>
             </h1>
-            <p className="text-xs sm:text-[13px] text-foreground-body dark:text-zinc-200/95 leading-[1.65]">
-              We are Vionsys Global a B2B brand strategy and marketing agency that began with a simple but uncomfortable observation: most B2B companies are spending on marketing for brands that buyers have no particular reason to believe in yet. The campaigns run. The budget moves. The results are fine until they are not. We built Vionsys Global to work upstream of that problem. To ask the harder questions first: what does this brand actually stand for, who is it really for, and what would make a buyer choose it before they have compared it to anyone else? When those questions have clear answers, everything the content.
-            </p>
+            <div className="space-y-3 text-xs sm:text-[13px] text-foreground-body dark:text-zinc-200/95 leading-[1.65]">
+              <p className="font-medium text-foreground">
+                Vionsys Global is a B2B brand strategy and marketing agency built on the belief that effective marketing begins with a brand people can trust.
+              </p>
+              <p>
+                Many businesses invest in marketing campaigns without first defining what makes their brand different or why customers should choose them. At Vionsys Global, we take a more strategic approach. We begin by understanding your business, identifying what sets your brand apart and defining how you want to connect with your audience. From brand positioning and content marketing to SEO and digital visibility, every effort works towards building a stronger, more recognisable and consistent brand presence.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -221,10 +226,10 @@ export function About() {
                 Executive Leadership
               </span>
               <h3 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground">
-                From leadership&apos;s desk
+                Leadership That Shapes Our Vision
               </h3>
               <p className="text-xs sm:text-sm text-muted max-w-xl mx-auto">
-                Select a leader profile below to explore their vision, operational expertise, and role at Vionsys Global.
+                Get to know the people behind Vionsys Global, their experience, perspectives and the thinking that drives the work we do.
               </p>
             </div>
 

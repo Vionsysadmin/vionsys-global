@@ -184,21 +184,26 @@ export function AboutImpactStats() {
             </h2>
           </div>
 
-          <div className="lg:col-span-6 lg:border-l lg:border-slate-200 dark:lg:border-white/15 lg:pl-10 xl:pl-12 pt-1">
+          <div className="lg:col-span-6 lg:border-l lg:border-slate-200 dark:lg:border-white/15 lg:pl-10 xl:pl-12 pt-1 space-y-4">
             <p className="text-sm sm:text-[15px] text-slate-600 dark:text-zinc-300 leading-[1.75]">
-              We work across brand strategy, brand identity, content marketing,
-              digital marketing, and AI search visibility not as a menu of
-              services, but as a single integrated system. Every engagement
-              begins with strategy and ends with a brand that earns its own
-              traffic, generates its own authority, and makes the marketing
-              spend work harder every quarter. The clients who stay with us
-              longest and{" "}
+              We bring brand strategy, brand identity, content marketing,
+              digital marketing and AI search visibility together to create a
+              consistent, connected brand experience. Every engagement starts
+              with understanding what makes your business distinct and how it
+              should be positioned in the market. From there, we build a
+              strategy that strengthens brand recognition, improves digital
+              visibility and helps your marketing deliver greater value over
+              time.
+            </p>
+            <p className="text-sm sm:text-[15px] text-slate-600 dark:text-zinc-300 leading-[1.75]">
+              The fact that{" "}
               <span className="font-semibold text-[#f3472e] dark:text-[#ef8229]">
-                85% of them do
+                85% of our clients stay with us
               </span>{" "}
-              are the ones who understand that brand is not a one-time project.
-              It is the ongoing work of becoming the company your best buyers
-              were already looking for.
+              reflects how we approach this work. Building a strong brand takes
+              consistency, clear direction and the willingness to keep evolving.
+              It is an ongoing effort to stay relevant, build trust and give
+              people more reasons to choose your business.
             </p>
           </div>
         </div>

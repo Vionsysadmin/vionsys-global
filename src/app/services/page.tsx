@@ -15,7 +15,12 @@ export default function ServicesPage() {
       <Header />
       <main id="main-content" className="flex-1">
         <ServicesAccordion />
-        <CTA />
+        <CTA
+          eyebrow="READY TO TAKE YOUR BRAND AHEAD?"
+          headline="Let's Build a Stronger Digital Presence for Your Business."
+          description="Whether you're looking to redesign your website, strengthen your brand identity or improve your visibility through SEO and digital marketing, Vionsys Global brings the strategy and creative expertise to help you move forward."
+          primaryCtaLabel="Talk to Our Team"
+        />
       </main>
       <Footer />
     </>

@@ -172,13 +172,12 @@ export default function BlogPage({ searchParams }: BlogPageProps) {
             </div>
 
             <h1 className="animate-fade-up delay-1 ny7-h1 !text-4xl sm:!text-5xl lg:!text-[58px]">
-              Insights, Ideas &amp;{" "}
-              <span className="text-gradient">Innovation</span>
+              The Thinking Behind Digital{" "}
+              <span className="text-gradient">Progress</span>
             </h1>
 
             <p className="animate-fade-up delay-2 ny7-body text-sm sm:text-base max-w-2xl mx-auto">
-              Deep dives into enterprise AI, software architecture, digital
-              strategy, and engineering lessons from the Vionsys Global team.
+              Whether you&apos;re starting with a new website, rethinking your SEO strategy or giving your brand a new direction, Vionsys brings the experience and attention your business deserves.
             </p>
           </div>
         </Section>

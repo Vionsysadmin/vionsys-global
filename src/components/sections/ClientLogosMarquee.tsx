@@ -167,11 +167,10 @@ export function ClientLogosMarquee() {
           <span>TRUSTED PARTNERS &amp; CLIENTS</span>
         </div>
         <h2 id="client-logos-heading" className="ny7-h2 tracking-tight">
-          WHAT DRIVES VIONSYS GLOBAL
+          Growing Brands Through Meaningful Partnerships
         </h2>
         <p className="ny7-body text-sm sm:text-base">
-          Forward-thinking technology teams and global enterprises that collaborate
-          with us to accelerate innovation and measurable growth.
+          We work with businesses across industries to strengthen their brands, improve their digital presence and support their growth through impactful strategy and innovative solutions.
         </p>
       </div>
 

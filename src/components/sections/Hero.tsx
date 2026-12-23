@@ -88,7 +88,7 @@ export function Hero() {
 
           {/* Main Headline */}
           <h1 className="ny7-h1 text-balance">
-            Let&apos;s Tell Your Brand Story Through{" "}
+            Let&apos;s Make Your Brand Stand Out Through{" "}
             <span className="relative inline-grid justify-items-start">
               <span
                 className="col-start-1 row-start-1 invisible select-none pointer-events-none"
@@ -115,7 +115,7 @@ export function Hero() {
 
           {/* Subtitle */}
           <p className="ny7-body max-w-5xl mx-auto text-xs">
-            Vionsys Global exists for that moment. We are a brand strategy and marketing agency working with B2B founders and CMOs in the USA, UAE, UK, and Australia. We build the brands that earn visibility — not just on Google and in search results, but in the conversations, inboxes, and AI queries where your next clients are forming opinions before they ever reach out to anyone.
+            Vionsys Global exists to shape how the world sees your brand. As a brand strategy and marketing agency, we work with B2B businesses across the USA, UAE, UK and Australia to build brands that earn attention and recognition. From Google search results to AI-generated answers and the conversations that influence buying decisions, we help your brand stay visible where it matters.
           </p>
 
           {/* Action Buttons */}
@@ -138,9 +138,9 @@ export function Hero() {
           {/* Floating Trust Pills */}
           <div className="pt-10 grid grid-cols-2 md:grid-cols-3 gap-3 max-w-3xl mx-auto text-center">
             {[
-              { title: "07+ Years", desc: "Digital Experience" },
-              { title: "100%", desc: "Client Satisfaction" },
-              { title: "VIONSYS", desc: "Global Reach" },
+              { title: "07+ Years", desc: "Of Industry Experience" },
+              { title: "100%", desc: "Client Commitment" },
+              { title: "Global Reach", desc: "Across Multiple Markets" },
             ].map((item, idx) => (
               <div
                 key={idx}

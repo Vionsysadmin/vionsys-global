@@ -4,23 +4,23 @@ export function FirmGlimpse() {
   const stats = [
     {
       value: "200+",
-      label: "TRUSTED CUSTOMERS",
-      detail: "Across 15+ major industry sectors",
+      label: "TRUSTED CLIENTS",
+      detail: "Serving businesses across 15+ industry sectors.",
     },
     {
       value: "100%",
-      label: "CUSTOMERS SATISFACTION",
-      detail: "Dedicated long-term client retention",
+      label: "CLIENT SATISFACTION",
+      detail: "Focused on building lasting client relationships.",
     },
     {
       value: "20+",
-      label: "YEARS IN BUSINESS",
-      detail: "Two decades of VIONSYS agency leadership",
+      label: "YEARS OF EXPERIENCE",
+      detail: "Bringing two decades of digital expertise to every project.",
     },
     {
-      value: "3-Day",
-      label: "RESPONSE TIME",
-      detail: "Agile sprints and rapid turnaround",
+      value: "3 DAYS",
+      label: "PROJECT RESPONSE WINDOW",
+      detail: "Keeping communication clear and project discussions moving.",
     },
   ];
 
@@ -39,10 +39,10 @@ export function FirmGlimpse() {
           <span>BY THE NUMBERS</span>
         </div>
         <h2 className="ny7-h2">
-          A Glimpse into Our Firm
+          The Numbers Behind Our Journey
         </h2>
         <p className="ny7-body text-sm sm:text-base">
-          Quantifiable impact built through precision, creative mastery, and client dedication.
+          A track record built on creative expertise, lasting partnerships and a commitment to delivering quality digital solutions.
         </p>
       </div>
 

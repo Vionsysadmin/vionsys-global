@@ -21,7 +21,12 @@ export default function AboutPage() {
         <AboutImpactStats />
         <PurposeAndValues />
         <ClientLogosMarquee />
-        <CTA />
+        <CTA
+          eyebrow="READY TO TAKE YOUR BRAND AHEAD?"
+          headline="Let's Build a Stronger Digital Presence for Your Business."
+          description="Whether you're looking to redesign your website, strengthen your brand identity or improve your visibility through SEO and digital marketing, Vionsys Global brings the strategy and creative expertise to help you move forward."
+          primaryCtaLabel="Schedule a Consultation"
+        />
       </main>
       <Footer />
     </>

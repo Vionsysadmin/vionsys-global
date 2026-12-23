@@ -331,7 +331,7 @@ export function Footer() {
               <BrandLogo size="footer" />
             </Link>
             <p className="text-sm text-muted-subtle leading-relaxed max-w-[290px]">
-              AI infrastructure and enterprise software for organizations that need measurable transformation — not just delivery.
+              Strategic AI infrastructure and enterprise software built around business needs and long-term growth.
             </p>
             <div className="flex items-center gap-2.5 pt-1">
               {socialLinks.map((s) => (

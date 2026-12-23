@@ -26,7 +26,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     shortTitle: "Web Design",
     href: "/services/web-design",
     description:
-      "We create sleek, responsive, conversion-focused websites that reflect your brand authority and turn visitors into loyal clients.",
+      "We design sleek, responsive websites that reflect your brand identity, offer a seamless user experience and make it easier for visitors to connect with your business.",
     deliverables: [
       "Bespoke UI/UX Architecture",
       "Responsive Next.js & Modern Web",
@@ -56,7 +56,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     shortTitle: "Website Development",
     href: "/services/website-development",
     description:
-      "We build and maintain high-speed, scalable websites with clean Next.js architecture, enterprise security, and ongoing care.",
+      "High-performance, scalable websites built with clean Next.js architecture, strong security and ongoing maintenance to support your business as it grows.",
     deliverables: [
       "Next.js & Full-Stack Engineering",
       "Core Web Vitals Speed Tuning",
@@ -71,7 +71,7 @@ const SERVICES_LIST: ServiceDetail[] = [
     shortTitle: "Branding & Identity",
     href: "/services/branding",
     description:
-      "We craft distinctive logos, typography systems, and cohesive brand guidelines that make your business instantly recognizable.",
+      "Distinctive logos, well-defined typography and cohesive brand guidelines that bring your brand together and make it instantly recognisable across platforms.",
     deliverables: [
       "Brand Positioning & Messaging",
       "Logo Systems & Color Architecture",
