@@ -12,7 +12,7 @@ interface CTAProps {
 
 export function CTA({
   eyebrow = "READY TO MAKE A STRONGER DIGITAL IMPACT?",
-  headline = "From website redesigns and SEO to brand strategy and digital marketing, Vionsys Global brings the creative expertise and strategic thinking to help your business grow.",
+  headline = "Vionsys Global brings the creative expertise and strategic thinking to help your business grow.",
   description = "Get in touch today to discuss your goals and explore the right approach for your brand.",
   primaryCtaLabel = "GET STARTED",
   primaryCtaHref = "/contact",

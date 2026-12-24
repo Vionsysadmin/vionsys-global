@@ -3,7 +3,7 @@ import { Section } from "@/components/layout/Section";
 export function FirmGlimpse() {
   const stats = [
     {
-      value: "200+",
+      value: "60+",
       label: "TRUSTED CLIENTS",
       detail: "Serving businesses across 15+ industry sectors.",
     },
@@ -13,7 +13,7 @@ export function FirmGlimpse() {
       detail: "Focused on building lasting client relationships.",
     },
     {
-      value: "20+",
+      value: "07+",
       label: "YEARS OF EXPERIENCE",
       detail: "Bringing two decades of digital expertise to every project.",
     },
@@ -36,7 +36,7 @@ export function FirmGlimpse() {
     >
       <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
         <div className="ny7-tag justify-center">
-          <span>BY THE NUMBERS</span>
+          <span>Our Growth at a Glance</span>
         </div>
         <h2 className="ny7-h2">
           The Numbers Behind Our Journey
